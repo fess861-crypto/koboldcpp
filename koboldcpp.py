@@ -10159,6 +10159,393 @@ def show_gui():
         pass
 
     import customtkinter as ctk
+    # IRON RU: translate presentation only; preserve internal settings and API values.
+    # Set KCPP_GUI_LANG=en before launch to restore English.
+    gui_ru_enabled = os.environ.get("KCPP_GUI_LANG", "ru").lower() == "ru"
+    gui_ru = {
+        "No Results Found": "Ничего не найдено",
+        "Search found no results": "По этому запросу ничего не найдено.",
+        "Invalid Config": "Не удалось открыть настройки",
+        "Could not load config '{path}': {error}": "Не удалось загрузить настройки из «{path}»: {error}",
+        "No Models Selected": "Модель не выбрана",
+        "Error: You need to load at least one AI model to continue.\n\nDo you want help finding a model?": "Чтобы продолжить, выберите хотя бы одну модель.\n\nПомочь найти модель?",
+        "Quick Launch": "Быстрый старт",
+        "Hardware": "Оборудование",
+        "Context": "Контекст",
+        "Loaded Files": "Файлы",
+        "Network": "Сеть",
+        "Online Worker": "Онлайн-узел",
+        "Image Gen": "Изображения",
+        "Audio": "Аудио",
+        "Agent": "Агент",
+        "Admin": "Управление",
+        "Extra": "Дополнительно",
+        "Backend:": "Движок:",
+        "GPU ID:": "Номер GPU:",
+        "GPU Layers:": "Слои GPU:",
+        "Use MMQ": "Использовать MMQ",
+        "Context Size:": "Размер контекста:",
+        "GGUF Text Model:": "Модель GGUF:",
+        "No KV offload": "KV-кэш на CPU",
+        "SplitMode: ": "Деление: ",
+        "Autofit Padding (MB):": "Резерв (МБ):",
+        "Tensor Split:": "Доли тензоров:",
+        "Main GPU:": "Главный GPU:",
+        "Threads:": "Потоки CPU:",
+        "Batch Threads:": "Потоки пакета:",
+        "Device Override": "Выбор устройств",
+        "Batch Size:": "Размер пакета:",
+        "Physical Batch Size:": "Физ. размер пакета:",
+        "Use FlashAttention": "FlashAttention",
+        "Force AutoFit": "Автоподбор",
+        "Use SmartContext": "SmartContext",
+        "Use ContextShift": "Сдвиг контекста",
+        "Use FastForwarding": "Повторное исп. кэша",
+        "Allow SWA": "Разрешить SWA",
+        "SWA Padding Tokens:": "Резерв SWA:",
+        "Use SmartCache": "SmartCache",
+        "CacheSlots:": "Слоты кэша:",
+        "Default Gen Amt:": "Длина ответа:",
+        "Prompt Limit:": "Лимит запроса:",
+        "Default Params:": "Параметры:",
+        "Override": "Заменить",
+        "Override Native Context:": "Исходный контекст:",
+        "RoPE Scale:": "Масштаб RoPE:",
+        "Base:": "База:",
+        "Manual Rope Scale": "Ручной масштаб RoPE",
+        "Custom RoPE Config": "Настроить RoPE",
+        "(Note: QuantKV works best with flash attention)": "(QuantKV лучше работает с FlashAttention)",
+        "Quantize KV Cache:": "Квантизация KV:",
+        "No BOS Token": "Без токена BOS",
+        "Enable Guidance": "Включить Guidance",
+        "Use Jinja": "Шаблон Jinja",
+        "Jinja Thinking:": "Размышление:",
+        "Jinja Kwargs:": "Аргументы Jinja:",
+        "Think Effort:": "Усилие:",
+        "MoE Experts:": "Эксперты MoE:",
+        "MoE CPU Layers:": "Слои MoE на CPU:",
+        "FFN CPU Layers:": "FFN на CPU:",
+        "Override KV:": "Замена KV:",
+        "Override Tensors:": "Замена тензоров:",
+        "Lazy Tensors:": "Ленивые тензоры:",
+        "MoE Cache MiB:": "Кэш MoE, МиБ:",
+        "Text Model:": "Модель текста:",
+        "Text Lora:": "LoRA текста:",
+        "Multiplier: ": "Множитель: ",
+        "Multiplier:": "Множитель:",
+        "Mmproj File:": "Файл mmproj:",
+        "Vision MaxRes:": "Макс. размер:",
+        "V.Min/Max Tok:": "Мин./макс. ток.:",
+        "V.Force CPU": "Vision на CPU",
+        "Draft Model:": "Черновая модель:",
+        "Draft Amount: ": "Черновик: ",
+        "Splits: ": "Доли: ",
+        "Layers: ": "Слои: ",
+        "Use MTP": "Использовать MTP",
+        "Embeds Model:": "Эмбеддинги:",
+        "ECtx: ": "Контекст: ",
+        "Preload Story:": "Загрузка чата:",
+        "SaveData File:": "Файл данных:",
+        "Enable Server Side SaveData File": "Сохранять данные на сервере",
+        "Chat Adapter:": "Адаптер чата:",
+        "Jinja Template:": "Шаблон Jinja:",
+        "Download Dir:": "Папка загрузок:",
+        "Allow Launch Without Models": "Запуск без моделей",
+        "Host: ": "Хост: ",
+        "Port: ": "Порт: ",
+        "Remote Tunnel": "Удалённый туннель",
+        "Quiet Mode": "Тихий режим",
+        "NoCertify Mode (Insecure)": "Без проверки TLS (риск)",
+        "Shared Multiplayer": "Общий чат",
+        "Enable WebSearch": "Поиск в интернете",
+        "SSL Cert:": "Сертификат SSL:",
+        "SSL Key:": "Ключ SSL:",
+        "Password: ": "Пароль: ",
+        "Queue Limit:": "Лимит очереди:",
+        "Max Req. Size (MB):": "Макс. запрос (МБ):",
+        "IP Rate Limiter (s):": "Интервал IP (с):",
+        "Request Timeout (s):": "Таймаут (с):",
+        "Parallel Requests:": "Паралл. запросы:",
+        "Parallel Total Context:": "Общий контекст:",
+        "RPC Mode:": "Режим RPC:",
+        "RPC is disabled and will not be used": "RPC отключён",
+        "RPC Endpoints: ": "Адреса RPC: ",
+        "RPC Host IP: ": "IP хоста RPC: ",
+        "RPC Host Port: ": "Порт RPC: ",
+        "RPC Devices: ": "Устройства RPC: ",
+        "RPC Cache:": "Кэш RPC:",
+        "AI Horde Worker:": "Узел AI Horde:",
+        "Horde Model Name:": "Имя модели:",
+        "Gen. Length:": "Длина ответа:",
+        "Max Context:": "Макс. контекст:",
+        "AI Horde API Key:": "Ключ AI Horde:",
+        "Horde Worker Name:": "Имя узла Horde:",
+        "Register AI Horde API Key": "Получить ключ AI Horde",
+        "Configure for Horde": "Включить Horde",
+        "BeaverNet Worker:": "Узел BeaverNet:",
+        "BeaverNet API Key:": "Ключ BeaverNet:",
+        "Register BeaverNet API Key": "Получить ключ BeaverNet",
+        "Enable BeaverNet Worker": "Включить BeaverNet",
+        "Image Model:": "Модель изображений:",
+        "Clamp Resolution (Hard):": "Жёсткий лимит:",
+        "(Soft):": "Мягкий:",
+        "Runtime LoRAs": "Динамические LoRA",
+        "ImgThreads:": "Потоки:",
+        "ImgGPU:": "GPU:",
+        "Compress Weights: ": "Сжать веса: ",
+        "Image LoRAs:": "LoRA изображений:",
+        "LoRA Dir:": "Папка LoRA:",
+        "Image LLM:": "LLM изображений:",
+        "Clip-1 File:": "Файл CLIP-1:",
+        "Clip-2 File:": "Файл CLIP-2:",
+        "Upscaler:": "Апскейлер:",
+        "Image VAE:": "VAE изображений:",
+        "Audio VAE:": "VAE аудио:",
+        "Automatic VAE (TAE SD)": "Авто VAE (TAE SD)",
+        "VAE Tiling Threshold:": "Порог плиток VAE:",
+        "Model Offload": "Выгрузка модели",
+        "VAE dev:": "VAE на:",
+        "CLIP dev:": "CLIP на:",
+        "VRAM Limiter (MB):": "Лимит VRAM (МБ):",
+        "Transcriber:": "Распознавание:",
+        "STT Aligner:": "Выравнивание STT:",
+        "TTS Model:": "Модель TTS:",
+        "TTS Threads:": "Потоки TTS:",
+        "TTS Max Words:": "Лимит слов TTS:",
+        "TTS Use GPU": "TTS на GPU",
+        "TTS Extra Model (Required for some models):": "Доп. модель TTS (при необходимости):",
+        "TTS Voices Dir:": "Папка голосов:",
+        "MusicLLM:": "LLM музыки:",
+        "MusicEmbeds:": "Эмбеддинги музыки:",
+        "MusicDiffuser:": "Диффузия музыки:",
+        "MusicVAE:": "VAE музыки:",
+        "Music Low VRAM": "Экономия VRAM",
+        "Launch KoboldCpp Agent": "Запустить агент KoboldCpp",
+        "Load Agent Session:": "Сессия агента:",
+        "Enable Model Administration": "Управление моделями",
+        "Admin Password:": "Пароль админа:",
+        "Config Directory (Required):": "Папка конфигов (обязательно):",
+        "Base config .kcpps (Optional, for reloading):": "Базовый .kcpps (необязательно):",
+        "Auto Unload Timeout:": "Таймаут выгрузки:",
+        "SingleInstance Mode": "Один экземпляр",
+        "Router Mode": "Маршрутизатор",
+        "Autoswap Mode": "Автосмена модели",
+        "Autoswap Threshold (MB):": "Порог смены (МБ):",
+        "Extract KoboldCpp Files": "Извлечение файлов",
+        "Export as .kcppt template": "Экспорт .kcppt",
+        "Analyze GGUF/Safetensors File": "Анализ GGUF/Safetensors",
+        "File Extensions Handler": "Ассоциации файлов",
+        "Use Classic FilePicker": "Обычный выбор файла",
+        "Spawn Terminal Logs": "Журнал терминала",
+        "Launch Browser": "Открыть браузер",
+        "Use MMAP": "Использовать mmap",
+        "High Priority": "Высокий приоритет",
+        "Use mlock": "Использовать mlock",
+        "Debug Mode": "Режим отладки",
+        "Keep Foreground": "На переднем плане",
+        "CLI Terminal Only": "Только терминал",
+        "No Op offload": "Операции на CPU",
+        "Browse": "Обзор",
+        "HF Search": "Поиск HF",
+        "Run Benchmark": "Тест скорости",
+        "Pick Premade": "Из шаблонов",
+        "Unpack KoboldCpp To Folder": "Распаковать в папку",
+        "Generate LaunchTemplate": "Создать шаблон",
+        "Analyze Model": "Анализ модели",
+        "Register": "Связать",
+        "Unregister": "Отвязать",
+        "Spawn Terminal": "Терминал",
+        "Launch": "Запуск",
+        "Update": "Обновить",
+        "Save Config": "Сохранить",
+        "Load Config": "Загрузить",
+        "Get Help": "Помощь",
+        "Enter Search String:": "Строка поиска:",
+        "Search Huggingface": "Поиск Hugging Face",
+        "Selected Model:": "Выбранная модель:",
+        "Selected Quant:": "Квантизация:",
+        "Confirm Selection": "Подтвердить",
+        "Helpful Newbie Resources": "Справка для начинающих",
+        "Read the Wiki": "Читать Wiki",
+        "Read Starter Guides": "Руководства",
+        "Search Model on Hugginface": "Найти модель на HF",
+        "Or, Pick an Easy Template for Newbies": "Или выберите простой шаблон",
+        "Load Template": "Загрузить шаблон",
+        "Model File Browser": "Поиск модели",
+        "Select GGUF or GGML Model File": "Выберите модель GGUF/GGML",
+        "Select Lora File": "Выберите LoRA",
+        "Select Audio or Vision mmproj File": "Выберите mmproj для аудио или изображений",
+        "Select a mcp.json configuration file": "Выберите конфигурацию MCP JSON",
+        "Select Embeddings Model File": "Выберите модель эмбеддингов",
+        "Select directory to store all model downloads": "Выберите папку загрузки моделей",
+        "Select a KoboldCpp Agent JSON save file": "Выберите сохранённую сессию агента",
+        "(Set -1 for Auto)": "(-1 — авто)",
+        "(dGPUs only, tensor split sets ratio)": "(дискретные GPU, доли задают пропорции)",
+        "Select a backend to use.\nCUDA runs on Nvidia GPUs, and is much faster.\nVulkan works on all GPUs but is somewhat slower.\nOtherwise, runs on CPU only.\nNoAVX2 and Failsafe modes support older PCs.": "Выберите движок вычислений. CUDA — для совместимых NVIDIA.\nVulkan — для совместимых видеокарт. CPU — без GPU.\nNoAVX2 и Failsafe предназначены для старых ПК.",
+        "Which GPU ID to load the model with.\nNormally your main GPU is #1, but it can vary for multi GPU setups.": "Номер видеокарты для загрузки модели.\nПри нескольких GPU номер может отличаться.",
+        "How many layers to offload onto the GPU.\nUsage varies based on model type and increases with model and context size.\nRequires some trial and error to find the best fit value.\n\nNote: The auto estimation is often inaccurate! Please set layers yourself for best results!": "Число слоёв модели на GPU. 0 — слои на CPU.\nПотребление VRAM зависит от модели и контекста.\nАвтоподбор может ошибаться: проверьте значение вручную.",
+        "How many threads to use.\nRecommended value is your CPU core count, defaults are usually OK.": "Количество потоков CPU.\nНачните с числа физических ядер, затем сравните скорость.",
+        "How many threads to use during batched processing.\nIf left blank, uses same value as regular thread count.": "Потоки для пакетной обработки запроса.\nПустое поле — обычное число потоков.",
+        "How many tokens to process at once per batch.\nLarger values use more memory.": "Число токенов в пакете. Большие значения требуют больше памяти.",
+        "How many tokens to process at once in each physical batch.\nThe default matches Batch Size. Smaller values may use less memory.": "Число токенов в физическом пакете.\nПо умолчанию равно размеру пакета. Уменьшение экономит память.",
+        "What is the maximum context size to support. Model specific. You cannot exceed it.\nLarger contexts require more memory, and not all models support it.": "Максимальный размер контекста в токенах.\nБольшой контекст расходует больше памяти. Учитывайте предел модели.",
+        "Select a GGUF or GGML model file on disk to be loaded.": "Выберите файл модели GGUF или GGML на диске.",
+        "Enable flash attention for GGUF models.": "Включить FlashAttention для моделей GGUF.",
+        "Use mmap to load models if enabled, model will not be unloadable": "Использовать отображение файла модели в память (mmap).\nВ этом режиме выгрузка модели ограничена.",
+        "Launches your default browser after model loading is complete": "Открывает браузер после загрузки модели.",
+        "Uses Context Shifting to reduce reprocessing.\nRecommended. Check the wiki for more info.": "Сдвиг контекста уменьшает повторную обработку.\nРекомендуется. Подробнее в Wiki.",
+        "Use fast forwarding to recycle previous context (always reprocess if disabled).\nRecommended.": "Повторное использование предыдущего контекста.\nРекомендуется.",
+        "Automatically attempt to fit the model in the best possible way. Overrides everything else.\nNot recommended for multi model setups. Experimental.": "Автоматически подбирает размещение модели, переопределяя другие настройки.\nЭкспериментально; не рекомендуется для нескольких моделей.",
+        "Creates a trycloudflare tunnel.\nAllows you to access koboldcpp from other devices over an internet URL.": "Создаёт туннель trycloudflare для доступа из интернета.\nНе включайте без необходимости.",
+        "Prevents all generation related terminal output from being displayed.": "Скрывает вывод генерации в терминале.",
+        "Enables using jinja chat template formatting for chat completions endpoint. Other endpoints are unaffected.": "Использует шаблон Jinja для chat completions. Другие API не меняются.",
+        "Enables mlock, preventing the RAM used to load the model from being paged out.": "Блокирует память модели, препятствуя её вытеснению в файл подкачки.",
+        "How to split the model across multiple GPUs. Layer split is default.": "Способ распределения модели между GPU. По умолчанию — по слоям.",
+        "How much spare allowance in MB should autofit reserve? If it's too little, the load might fail.": "Резерв памяти для автоподбора в МБ. Слишком малый резерв может вызвать ошибку загрузки.",
+        "Enable MMQ mode instead of CuBLAS for prompt processing. Read the wiki. Speed may vary.": "MMQ вместо CuBLAS при обработке запроса. Скорость зависит от оборудования.",
+        "Avoid offloading KV Cache or scratch buffers to VRAM.\nAllows more layers to fit, but may result in a large speed loss.": "Не переносить KV-кэш и рабочие буферы в VRAM. Помещается больше слоёв, но возможна заметная потеря скорости.",
+        "Enable MMQ mode to use finetuned kernels instead of default CuBLAS/HipBLAS for prompt processing.\nRead the wiki. Speed may vary.": "Оптимизированные ядра MMQ вместо CuBLAS/HipBLAS при обработке запроса. Скорость может отличаться.",
+        "When using multiple GPUs this option controls how large tensors should be split across all GPUs.\nUses a comma-separated list of non-negative values that assigns the proportion of data that each GPU should get in order.\nFor example, \"3,2\" will assign 60% of the data to GPU 0 and 40% to GPU 1.": "Распределение тензоров между GPU. Укажите пропорции через запятую, например 3,2 — 60% на GPU 0 и 40% на GPU 1.",
+        "Only for multi-gpu, which GPU ID to set as main?\nIf left blank or -1, uses default value.": "Главный GPU при использовании нескольких видеокарт. Пустое поле или -1 — значение по умолчанию.",
+        "Set llama.cpp compatible device selection override. Comma separated (e.g. Vulkan0,Vulkan1). Overrides normal device choices.": "Выбор устройств в формате llama.cpp через запятую, например Vulkan0,Vulkan1. Переопределяет обычный выбор.",
+        "Uses SmartContext. Now considered outdated and not recommended.\nCheck the wiki for more info.": "Устаревший режим SmartContext. Не рекомендуется; подробнее в Wiki.",
+        "SWA will be enabled automatically on models that support it. SWA saves memory but cannot be used with context shifting.": "SWA автоматически включается для совместимых моделей. Экономит память, но несовместим со сдвигом контекста.",
+        "If the SWA is too small, you can expand it with padding, allowing for greater distance context rewinds.": "Расширяет окно SWA резервными токенами для более глубокого возврата по контексту.",
+        "Enables intelligent context switching by saving KV cache snapshots to RAM. Requires fast forwarding.": "Сохраняет снимки KV-кэша в RAM для переключения контекста. Требуется FastForwarding.",
+        "Number of slots for smartcache": "Число слотов SmartCache.",
+        "How many tokens to generate by default, if not specified. Must be smaller than context size. Usually, your frontend GUI will override this.": "Длина ответа по умолчанию в токенах. Должна быть меньше размера контекста. Интерфейс может переопределять значение.",
+        "If set, restricts max output tokens to this limit regardless of API request. Set to 0 to disable.": "Жёсткий предел токенов ответа независимо от запроса API. 0 — отключить.",
+        "Set default generation parameters for incoming API payloads.\nSpecified as JSON fields: {\"KEY1\":\"VALUE1\", \"KEY2\":\"VALUE2\"...}": "Параметры генерации по умолчанию для API в формате JSON, например {\"temperature\":0.7}.",
+        "Allow the gendefaults parameters to overwrite the original value in API payloads.": "Разрешить параметрам по умолчанию заменять значения, присланные через API.",
+        "Overrides the native trained context of the loaded model with a custom value to be used for Rope scaling.": "Переопределяет исходный размер контекста обучения модели для масштабирования RoPE.",
+        "For Linear RoPE scaling. RoPE frequency scale.": "Масштаб частоты для линейного RoPE.",
+        "For NTK Aware Scaling. RoPE frequency base.": "Базовая частота для NTK-масштабирования RoPE.",
+        "Set RoPE base and scale manually.": "Ручная настройка базы и масштаба RoPE.",
+        "Override the default RoPE configuration with custom RoPE scaling.": "Использовать собственное масштабирование RoPE.",
+        "Enable quantization of KV cache.\nRequires Flash Attention for full effect, otherwise only K cache is quantized.": "Квантизация KV-кэша. Для полной работы требуется FlashAttention; иначе квантуется только K.",
+        "Prevents BOS token from being added at the start of any prompt. Usually NOT recommended for most models.": "Не добавлять токен BOS в начале запроса. Для большинства моделей не рекомендуется.",
+        "Enables the use of Classifier-Free-Guidance, which allows the use of negative prompts. Has performance and memory impact.": "Включает CFG и поддержку негативных запросов. Влияет на скорость и память.",
+        "Enables Jinja chat template formatting, including tool calls. Falls back to universal formatting if Jinja fails.": "Форматирует чат по шаблону Jinja, включая вызовы инструментов. При ошибке используется универсальный формат.",
+        "Tries to enable or disable thinking in Jinja mode. This is a shortcut to setting Jinja Kwargs directly.": "Попытка включить или отключить размышления через Jinja. Сокращённая настройка Jinja Kwargs.",
+        "Set additiona fields for Jinja JSON template parser, must be a valid json object.\nSpecified as JSON fields: {\"KEY1\":\"VALUE1\", \"KEY2\":\"VALUE2\"...}": "Дополнительные поля шаблона Jinja. Укажите корректный JSON-объект.",
+        "Set the default thinking effort, can be overridden by the API.": "Усилие размышлений по умолчанию. Может переопределяться через API.",
+        "Override number of MoE experts.": "Переопределить число экспертов MoE.",
+        "Force Mixture of Experts (MoE) weights of the first N layers to the CPU.\nSetting it higher than GPU layers has no effect.": "Переносит веса MoE первых N слоёв на CPU. Значение выше числа GPU-слоёв не даёт дополнительного эффекта.",
+        "Force dense FFN weights of the first N layers to the CPU.\nSetting it higher than GPU layers has no effect.": "Переносит плотные веса FFN первых N слоёв на CPU. Значение выше числа GPU-слоёв не даёт дополнительного эффекта.",
+        "Override metadata value by key. Separate multiple values with commas. Format is name=type:value. Types: int, float, bool, str": "Замена метаданных по ключу. Несколько значений через запятую: name=type:value. Типы int, float, bool, str.",
+        "Override selected backend for specific tensors matching tensor_name_regex_pattern=buffer_type, same as in llama.cpp.": "Переопределить устройство для тензоров по шаблону tensor_name_regex_pattern=buffer_type, как в llama.cpp.",
+        "Load architecture-marked tensors such as Qwen PLE/ngram embeddings on demand. Auto: lazy for tensors larger than 4 GiB. On: always lazy. Off: keep resident, using more memory.": "Загрузка отмеченных тензоров по требованию. auto — для тензоров больше 4 ГиБ; on — всегда; off — держать в памяти.",
+        "Experimental GPU cache for CPU-resident MoE experts. 0 disables it. Uses additional VRAM; combine with MoE CPU Layers or Autofit. Avoid Low VRAM mode. CLI: --moe-cache-mib.": "Экспериментальный GPU-кэш экспертов MoE, находящихся на CPU. 0 — отключить. Расходует VRAM; используйте с MoE CPU Layers или Autofit. Не сочетайте с Low VRAM.",
+        "Select an optional GGML Text LoRA adapter to use.\nLeave blank to skip.": "Необязательный текстовый адаптер LoRA. Оставьте пустым, чтобы не использовать.",
+        "Scale multiplier for Text LoRA Strength. Default is 1.0": "Множитель силы текстовой LoRA. По умолчанию 1.0.",
+        "Select a mmproj file to use for multimodal models for vision and audio recognition.\nLeave blank to skip.": "Файл mmproj для распознавания изображений и аудио мультимодальной моделью. Необязательно.",
+        "Override the minimum tokens for the MMProj embedding (default -1).": "Минимум токенов эмбеддинга MMProj (по умолчанию -1).",
+        "Override the maximum tokens for the MMProj embedding (default -1).": "Максимум токенов эмбеддинга MMProj (по умолчанию -1).",
+        "Force CLIP for Vision mmproj always on CPU.": "Всегда выполнять CLIP для mmproj на CPU.",
+        "Select a draft text model file to use for speculative decoding.\nLeave blank to skip.": "Необязательная черновая модель для спекулятивного декодирования.",
+        "How many tokens to draft per chunk before verifying results": "Число черновых токенов перед проверкой результата.",
+        "Distribution of draft model layers. Leave blank to follow main model's gpu split. Only works if multi-gpu (All) selected in main model.": "Распределение слоёв черновой модели. Пусто — как у основной. Работает при выборе всех GPU основной модели.",
+        "How many layers to GPU offload for the draft model": "Сколько слоёв черновой модели перенести на GPU.",
+        "Allows using MTP layers for drafting in MTP models.": "Использовать слои MTP для черновой генерации в совместимых моделях.",
+        "Select an embeddings GGUF model that can be used to generate embedding vectors.": "GGUF-модель для вычисления векторов эмбеддингов.",
+        "If set above 0, limits max context for embedding model to save memory.": "Лимит контекста модели эмбеддингов для экономии памяти. 0 — без дополнительного ограничения.",
+        "Uses the GPU for Embeddings.": "Использовать GPU для эмбеддингов.",
+        "Select an optional KoboldAI JSON savefile \nto be served on launch to any client.": "Необязательное сохранение KoboldAI JSON, доступное клиентам при запуске.",
+        "Specify path to mcp.json which contains the Claude Desktop compatible MCP server config.": "Путь к mcp.json с конфигурацией MCP-серверов в формате Claude Desktop.",
+        "Select an optional ChatCompletions Adapter JSON file to force custom instruct tags.": "Необязательный JSON-адаптер ChatCompletions для собственных тегов инструкций.",
+        "Specify a directory to store any downloaded models.": "Папка для скачиваемых моделей.",
+        "Allows running the WebUI with no model loaded.": "Запустить веб-интерфейс без загруженной модели.",
+        "Select a specific host interface to bind to.\n(Defaults to all)": "Сетевой интерфейс для прослушивания. По умолчанию — все.",
+        "Allows insecure SSL connections. Use this if you have cert errors and need to bypass certificate restrictions.": "Разрешить небезопасные SSL-соединения без проверки сертификатов. Используйте только при осознанной необходимости.",
+        "Hosts a shared multiplayer session that others can join.": "Создаёт общий сеанс, к которому могут подключаться другие пользователи.",
+        "Enable the local search engine proxy so Web Searches can be done.": "Включает локальный прокси поисковой системы для интернет-поиска.",
+        "Select your unencrypted .pem SSL certificate file for https.\nCan be generated with OpenSSL.": "Незашифрованный сертификат .pem для HTTPS. Можно создать через OpenSSL.",
+        "Select your unencrypted .pem SSL key file for https.\nCan be generated with OpenSSL.": "Незашифрованный ключ .pem для HTTPS. Можно создать через OpenSSL.",
+        "Require a Bearer API key for generation endpoints.\nNoScript mode is disabled when a key is set.": "Требовать ключ Bearer для API генерации. Режим NoScript отключается при заданном ключе.",
+        "Maximum queued incoming requests.": "Максимальное число входящих запросов в очереди.",
+        "Specify a max request payload size. Any requests to the server larger than this size will be dropped. Do not change if unsure.": "Максимальный размер запроса. Более крупные запросы отклоняются. Не меняйте без необходимости.",
+        "Rate limits each IP to allow a new request once per X seconds. Do not change if unsure.": "Интервал между запросами с одного IP в секундах. Не меняйте без необходимости.",
+        "Timeout in seconds for HTTP requests": "Таймаут HTTP-запросов в секундах.",
+        "Allows multiple requests to be batched and executed in parallel.": "Разрешает пакетную параллельную обработку запросов.",
+        "Optional total number of shared KV cache token cells for parallel requests. Leave blank to use the normal context size. Values below the normal context size are raised to that minimum.": "Общее число ячеек KV-кэша для параллельных запросов. Пусто — обычный контекст. Меньшее значение повышается до размера обычного контекста.",
+        "RPC functionality to connect to remote RPC instances or host one, allowing GPUs to be shared over a network.": "Подключение к RPC-серверам или запуск собственного для совместного использования GPU по сети.",
+        "Specify a comma separated list of remote RPC endpoints to connect to e.g. 127.0.0.1:5551,127.0.0.1:5552": "Адреса удалённых RPC через запятую, например 127.0.0.1:5551,127.0.0.1:5552.",
+        "IP address for RPC server to listen on. Use 0.0.0.0 for all interfaces, 127.0.0.1 for localhost only.": "IP RPC-сервера: 0.0.0.0 — все интерфейсы; 127.0.0.1 — только локально.",
+        "Set specific devices to use for RPC server. Comma separated. Overrides normal RPC device choices.": "Устройства RPC-сервера через запятую. Переопределяет обычный выбор.",
+        "Optional directory for caching large weight tensors received from RPC clients. Leave blank to disable caching. Cache files are never deleted; only use this with trusted clients.": "Папка кэша больших тензоров RPC. Пусто — без кэша. Файлы не удаляются автоматически; используйте только с доверенными клиентами.",
+        "The model name to be displayed on the AI Horde.": "Имя модели, отображаемое в AI Horde.",
+        "The maximum amount to generate per request that this worker will accept jobs for.": "Максимальная длина генерации задания для этого узла.",
+        "The maximum context length that this worker will accept jobs for.\nIf 0, matches main context limit.": "Максимальный контекст заданий узла. 0 — основной лимит.",
+        "Your AI Horde API Key that you have registered.": "Ваш зарегистрированный API-ключ AI Horde.",
+        "Your worker's name to be displayed.": "Отображаемое имя узла.",
+        "Enable the embedded AI Horde worker.": "Включить встроенный узел AI Horde.",
+        "Your BeaverNet provider API key.": "Ключ API поставщика BeaverNet.",
+        "Share this KoboldCpp model through BeaverNet.": "Предоставить модель KoboldCpp через BeaverNet.",
+        "Select a .safetensors or .gguf Image Generation model file on disk to be loaded.": "Файл модели генерации изображений в формате safetensors или GGUF.",
+        "Limit generation steps and output image size for shared use.\nSet to 0 to disable, otherwise value is clamped to the max size limit (min 512px).": "Ограничивает шаги и размер изображений для общего доступа. 0 — отключить; иначе учитывается предел размера (минимум 512 px).",
+        "Square image size restriction, to protect the server against memory crashes.\nAllows width-height tradeoffs, eg. 640 allows 640x640 and 512x768\nLeave at 0 for the default value: 832 for SD1.5/SD2, 1024 otherwise.": "Ограничение площади изображения для защиты от нехватки памяти. 0 — 832 для SD1.5/SD2, иначе 1024.",
+        "Allow using LoRAs in a directory dynamically (syntax is <lora:name:weight>)": "Динамически подключать LoRA из папки. Синтаксис: <lora:name:weight>.",
+        "How many threads to use during image generation.\nIf left blank, uses same value as threads.": "Потоки генерации изображений. Пусто — основное число потоков.",
+        "Which device to use for Image Gen?\nIf left blank or 'main', uses the main device.": "Устройство генерации изображений. Пусто или main — главное устройство.",
+        "Quantizes the SD model weights to save memory.\nHigher levels save more memory, and cause more quality degradation.": "Квантует веса SD для экономии памяти. Чем сильнее, тем больше экономия и снижение качества.",
+        "Select multiple .safetensors or .gguf SD LoRA model files to be loaded. Should be unquantized!": "Выберите неквантованные SD LoRA в формате safetensors или GGUF.",
+        "What mutiplier value to apply the SD LoRA with.": "Множитель силы SD LoRA.",
+        "Select directory containing LoRAs that can be used at runtime.\nSyntax is <lora:name:weight>": "Папка LoRA для динамической загрузки. Синтаксис <lora:name:weight>.",
+        "Select a .safetensors or .gguf text encoder or LLM file for image generation.": "Текстовый кодировщик или LLM для генерации изображений (safetensors/GGUF).",
+        "Select a .safetensors Clip-1 file to be loaded.": "Файл CLIP-1 в формате safetensors.",
+        "Select a .safetensors Clip-2 file to be loaded, or tokenizer json.": "Файл CLIP-2 safetensors или JSON токенизатора.",
+        "PhotoMaker is a model that allows face cloning.\nSelect a .safetensors PhotoMaker file to be loaded (SDXL only).": "Модель PhotoMaker для переноса внешности лица. Выберите safetensors (только SDXL).",
+        "Select an upscaler model file.\nCurrently only ESRGAN is supported.": "Модель увеличения разрешения. Поддерживается ESRGAN.",
+        "Select a .safetensors or .gguf SD VAE file to be loaded.": "Файл SD VAE в формате safetensors/GGUF.",
+        "Select an Audio VAE file for LTX video generation": "Файл Audio VAE для генерации видео LTX.",
+        "Replace VAE with TAESD. May fix bad VAE.": "Заменить VAE на TAESD. Может помочь при проблемах с VAE.",
+        "Use Conv2D Direct operation. May save memory or improve performance.\nMight crash if not supported by the backend.\n": "Прямая операция Conv2D. Может экономить память или ускорять работу; несовместимый движок может завершиться с ошибкой.",
+        "Enable VAE Tiling for images above this size, to save memory.\nSet to 0 to disable VAE tiling.": "Разбивать VAE на плитки для изображений выше указанного размера. 0 — отключить.",
+        "Enable Flash Attention for image diffusion. May save memory or improve performance.": "FlashAttention для диффузии изображений. Может экономить память или ускорять работу.",
+        "Offload image weights in RAM to save VRAM, swap into VRAM when needed.": "Держать веса модели изображений в RAM и переносить в VRAM по необходимости.",
+        "Change VAE device for image generation.": "Устройство VAE для генерации изображений.",
+        "Change CLIP / T5 / LLM device for image generation.": "Устройство CLIP / T5 / LLM для генерации изображений.",
+        "If set, prevent VRAM usage from image gen from using more than this many MB.": "Ограничить VRAM генерации изображений указанным числом МБ.",
+        "Select a Whisper .bin or Audio.cpp ASR .gguf for speech-to-text, or a SheetSage2 .gguf for music-to-ABC transcription.": "Whisper .bin или Audio.cpp ASR .gguf для распознавания речи; SheetSage2 .gguf для перевода музыки в ABC.",
+        "Select a TTS GGUF model file on disk to be loaded for Narration.": "GGUF-модель для синтеза речи.",
+        "How many threads to use during TTS generation.\nIf left blank, uses same value as threads.": "Потоки синтеза речи. Пусто — основное число потоков.",
+        "Max allowed words to generate per TTS request.": "Максимум слов на запрос TTS.",
+        "Uses the GPU for TTS on supported model architectures.": "Использовать GPU для TTS на совместимых архитектурах.",
+        "Select the WavTokenizer used by OuteTTS or the audio projector (mmproj) used by llama.cpp TTS models.": "WavTokenizer для OuteTTS либо аудиопроектор mmproj для TTS моделей llama.cpp.",
+        "Select directory containing voices for voice cloning": "Папка голосов для клонирования голоса.",
+        "Select an ACE-Step LM or YuE2 main GGUF model": "Основная GGUF-модель ACE-Step LM или YuE2.",
+        "Select music embedding model (e.g Qwen3-Embedding-0.6B)": "Модель музыкальных эмбеддингов, например Qwen3-Embedding-0.6B.",
+        "Select music diffusion (DiT) model (e.g acestep-v15-turbo)": "Диффузионная модель музыки DiT, например acestep-v15-turbo.",
+        "Select the music VAE; YuE2 requires its VAE GGUF": "Музыкальный VAE. Для YuE2 нужен его VAE GGUF.",
+        "Unload music models when not in use.": "Выгружать музыкальные модели, когда они не используются.",
+        "Open the local tool-using agent in a new terminal after the KoboldCpp API is ready.": "Открыть локальный агент с инструментами в новом терминале после запуска API KoboldCpp.",
+        "Load the agent's conversation, working directory, and runtime settings from a JSON save file.": "Загрузить диалог, рабочую папку и настройки агента из JSON.",
+        "Enable a admin server, allowing you to remotely relaunch and swap models and configs.": "Включить административный сервер для удалённой перезагрузки и смены моделей и конфигураций.",
+        "Require a password to access admin functions. You are strongly advised to use one for publically accessible instances!": "Требовать пароль для функций администратора. Настоятельно рекомендуется для доступных извне экземпляров.",
+        "Specify a directory to look for .kcpps configs in, which can be used to swap models.": "Папка поиска конфигураций .kcpps для смены моделей.",
+        "Specify a base .kcpps config to apply, if no custom base config is selected during a model swap.": "Базовая конфигурация .kcpps для смены модели, если не выбрана другая.",
+        "Set an idle timeout in seconds after which KoboldCpp will automatically unload the current model.": "Таймаут бездействия в секундах для автоматической выгрузки модели.",
+        "Allows this server to be shut down by another KoboldCpp instance with singleinstance starting on the same port.": "Разрешить другому экземпляру KoboldCpp с singleinstance завершить этот сервер при запуске на том же порту.",
+        "Router mode uses a reverse proxy router, allowing you to easily hotswap models and configs within a single request. Requires admin mode.": "Обратный прокси для горячей смены моделей и конфигураций в одном запросе. Требуется режим администратора.",
+        "Autoswap mode builds on router mode to allow switching of model types within the same config automatically. Requires admin mode and router mode. All models desired must be defined within the same config.": "Автоматическая смена типов моделей внутри одной конфигурации. Требуются режимы администратора и маршрутизатора. Все модели должны быть в одной конфигурации.",
+        "Model families at or below this combined file size remain loaded as sidecars. Only one model family above the threshold is loaded at a time.": "Семейства моделей не больше заданного суммарного размера остаются загруженными дополнительно. Более крупное семейство загружается только одно за раз.",
+        "Unpack KoboldCpp to a local directory to modify its files. You can also launch via koboldcpp.py for faster startup.": "Распаковать KoboldCpp в локальную папку для изменения файлов. Запуск через koboldcpp.py также может ускорить старт.",
+        "Creates a KoboldCpp launch template for others to use.\nEmbeds JSON files directly into exported file when saving.\nWhen loaded, forces the backend to be automatically determined.\nWarning! Not recommended for beginners!": "Создаёт шаблон запуска KoboldCpp. JSON встраиваются в файл; движок при загрузке выбирается автоматически. Не рекомендуется новичкам.",
+        "Reads the metadata, weight types and tensor names in any GGUF or safetensors file.": "Читает метаданные, типы весов и имена тензоров GGUF или safetensors.",
+        "Makes KoboldCpp the default handler for .kcpps, .kcppt, .ggml and .gguf files.": "Назначает KoboldCpp обработчиком файлов .kcpps, .kcppt, .ggml и .gguf.",
+        "Use the classic TKinter file picker instead.": "Использовать классическое окно выбора файлов Tkinter.",
+        "A simple terminal logger that duplicates the command line output.": "Простой журнал, дублирующий вывод командной строки.",
+        "Increases the koboldcpp process priority.\nMay cause lag or slowdown instead. Not recommended.": "Повышает приоритет процесса KoboldCpp. Может вызывать задержки или снижение скорости; не рекомендуется.",
+        "Enables debug mode, with extra info printed to the terminal.": "Выводит дополнительную отладочную информацию в терминал.",
+        "Use direct I/O when loading GGUF models. May improve cold-load times on some storage.": "Прямой ввод-вывод при загрузке GGUF. Может ускорить холодную загрузку с некоторых накопителей.",
+        "Bring KoboldCpp to the foreground every time there is a new generation.": "Выводит KoboldCpp на передний план при новой генерации.",
+        "Does not launch KoboldCpp HTTP server. Instead, enables KoboldCpp from the command line, accepting interactive console input and displaying responses to the terminal.": "Не запускает HTTP-сервер; интерактивный ввод и ответы только в терминале.",
+        "Disable offloading host tensor operations to the GPU for GGUF models.\nModel layer and KV cache offloading are controlled separately.": "Не переносить операции над тензорами на GPU. Размещение слоёв модели и KV-кэша задаётся отдельно.",
+    }
+
+    def gui_tr(value):
+        return gui_ru.get(value, value) if gui_ru_enabled and isinstance(value, str) else value
+
     nextstate = 0 #0=exit, 1=launch
     original_windowwidth = int(590)
     original_windowheight = int(590)
@@ -10258,6 +10645,7 @@ def show_gui():
     # trigger empty tooltip then remove it
     def show_tooltip(event, tooltip_text=None):
         nonlocal gtooltip_box, gtooltip_label
+        tooltip_text = gui_tr(tooltip_text)
         if not gtooltip_box and not gtooltip_label:
             gtooltip_box = ctk.CTkToplevel(root)
             gtooltip_box.configure(fg_color="#ffffe0")
@@ -10500,9 +10888,9 @@ def show_gui():
         tabcontent[name].grid_propagate(False)
         if idx == 0:
             tabcontent[name].grid(row=idx, sticky="nsew")
-        ctk.CTkLabel(tabcontent[name], text= name, font=ctk.CTkFont(None, 14, 'bold')).grid(row=0, padx=12, pady = 5, stick='nw')
+        ctk.CTkLabel(tabcontent[name], text=gui_tr(name), font=ctk.CTkFont(None, 14, 'bold')).grid(row=0, padx=12, pady = 5, stick='nw')
 
-        navbuttons[name] = ctk.CTkButton(navbuttonframe, text=name, width = 100, corner_radius=0 , command = lambda d=name:tabbuttonaction(d), hover_color="#868a94" )
+        navbuttons[name] = ctk.CTkButton(navbuttonframe, text=gui_tr(name), width = 100, corner_radius=0 , command = lambda d=name:tabbuttonaction(d), hover_color="#868a94" )
         navbuttons[name].grid(row=idx)
 
     tabbuttonaction(tabnames[0])
@@ -10511,7 +10899,7 @@ def show_gui():
 
     # helper functions
     def makecheckbox(parent, text, variable=None, row=0, column=0, command=None, padx=8,tooltiptxt=""):
-        temp = ctk.CTkCheckBox(parent, text=text,variable=variable, onvalue=1, offvalue=0)
+        temp = ctk.CTkCheckBox(parent, text=gui_tr(text),variable=variable, onvalue=1, offvalue=0)
         if command is not None and variable is not None:
             variable.trace_add("write", command)
         temp.grid(row=row,column=column, padx=padx, pady=1, stick="nw")
@@ -10532,7 +10920,7 @@ def show_gui():
         return combo, label
 
     def makelabel(parent, text, row, column=0, tooltiptxt="", columnspan=1, padx=8):
-        temp = ctk.CTkLabel(parent, text=text)
+        temp = ctk.CTkLabel(parent, text=gui_tr(text))
         temp.grid(row=row, column=column, padx=padx, pady=1, stick="nw", columnspan=columnspan)
         if tooltiptxt!="":
             temp.bind("<Enter>", lambda event: show_tooltip(event, tooltiptxt))
@@ -10540,7 +10928,7 @@ def show_gui():
         return temp
 
     def makehyperlink(parent, text, url, row, column=0, columnspan=1):
-        link = ctk.CTkLabel(parent, text=text, text_color="#3B8ED0", font=ctk.CTkFont(underline=True), cursor="hand2")
+        link = ctk.CTkLabel(parent, text=gui_tr(text), text_color="#3B8ED0", font=ctk.CTkFont(underline=True), cursor="hand2")
         link.grid(row=row, column=column, columnspan=columnspan, padx=8, pady=1, sticky="nw")
         link.bind("<Button-1>", lambda event: LaunchWebbrowser(url, f"Could not open {url} in a browser."))
         return link
@@ -10548,7 +10936,7 @@ def show_gui():
     def makeslider(parent, label, options, var, row=0, width=160, height=12, set=0, tooltip=""):
         slider_row = ctk.CTkFrame(parent, fg_color="transparent")
         slider_row.grid(row=row, column=0, columnspan=2, padx=8, sticky="w")
-        titleLabel = ctk.CTkLabel(slider_row, text=label)
+        titleLabel = ctk.CTkLabel(slider_row, text=gui_tr(label))
         titleLabel.grid(row=0, column=0, padx=(0, 8), sticky="w")
         if tooltip:
             titleLabel.bind("<Enter>", lambda event: show_tooltip(event, tooltip))
@@ -10599,7 +10987,7 @@ def show_gui():
                 if onchoosefile:
                     onchoosefile(var.get())
         entry = ctk.CTkEntry(parent, width, textvariable=var)
-        button = ctk.CTkButton(parent, 50, text="Browse", command= lambda a=var,b=searchtext:getfilename(a,b))
+        button = ctk.CTkButton(parent, 50, text=gui_tr("Browse"), command= lambda a=var,b=gui_tr(searchtext):getfilename(a,b))
         if singlerow:
             if singlecol:
                 entry.grid(row=row, column=0, padx=((94)+8), pady=2, stick="w")
@@ -10624,7 +11012,7 @@ def show_gui():
         fileinfotxt_var = ctk.StringVar(value="")
         # Create popup window
         popup = ctk.CTkToplevel(root)
-        popup.title("Model File Browser")
+        popup.title(gui_tr("Model File Browser"))
         popup.geometry("400x400")
         searchedmodels = []
         searchedsizes = []
@@ -10717,7 +11105,7 @@ def show_gui():
                             searchedmodels.append(m["id"])
 
                 if len(searchedmodels)==0:
-                    messagebox.showinfo("No Results Found", "Search found no results")
+                    messagebox.showinfo(gui_tr("No Results Found"), gui_tr("Search found no results"))
                 searchbox1.configure(values=searchedmodels)
                 if len(searchedmodels)>0:
                     modelsearch1_var.set(searchedmodels[0])
@@ -10729,24 +11117,24 @@ def show_gui():
                 fileinfotxt_var.set("")
                 print(f"Error: {e}")
 
-        ctk.CTkLabel(popup, text="Enter Search String:").pack(pady=(10, 0))
+        ctk.CTkLabel(popup, text=gui_tr("Enter Search String:")).pack(pady=(10, 0))
         model_search = ctk.CTkEntry(popup, width=300)
         model_search.pack(pady=5)
         model_search.insert(0, "")
 
-        ctk.CTkButton(popup, text="Search Huggingface", command=fetch_search_models).pack(pady=5)
+        ctk.CTkButton(popup, text=gui_tr("Search Huggingface"), command=fetch_search_models).pack(pady=5)
 
-        ctk.CTkLabel(popup, text="Selected Model:").pack(pady=(10, 0))
+        ctk.CTkLabel(popup, text=gui_tr("Selected Model:")).pack(pady=(10, 0))
         searchbox1 = ctk.CTkComboBox(popup, values=[], width=340, variable=modelsearch1_var, state="readonly")
         searchbox1.pack(pady=5)
-        ctk.CTkLabel(popup, text="Selected Quant:").pack(pady=(10, 0))
+        ctk.CTkLabel(popup, text=gui_tr("Selected Quant:")).pack(pady=(10, 0))
         searchbox2 = ctk.CTkComboBox(popup, values=[], width=340, variable=modelsearch2_var, state="readonly")
         searchbox2.pack(pady=5)
         modelsearch1_var.trace_add("write", fetch_search_quants)
         modelsearch2_var.trace_add("write", update_search_quant_file_size)
         ctk.CTkLabel(popup, text="", textvariable=fileinfotxt_var, text_color="#ffff00").pack(pady=(10, 0))
-        ctk.CTkButton(popup, text="Confirm Selection", command=confirm_search_model_choice).pack(pady=5)
-        ctk.CTkButton(popup, text="Get Help", fg_color="#992222", hover_color="#bb3333", command=hfsearch_get_help).pack(pady=5)
+        ctk.CTkButton(popup, text=gui_tr("Confirm Selection"), command=confirm_search_model_choice).pack(pady=5)
+        ctk.CTkButton(popup, text=gui_tr("Get Help"), fg_color="#992222", hover_color="#bb3333", command=hfsearch_get_help).pack(pady=5)
 
         popup.transient(root)
 
@@ -10814,7 +11202,7 @@ def show_gui():
             try:
                 config = read_config_file(filepath)
             except (OSError, ValueError) as ex:
-                show_gui_msgbox("Invalid Config", f"Could not load config '{filepath}': {ex}")
+                show_gui_msgbox(gui_tr("Invalid Config"), gui_tr("Could not load config '{path}': {error}").format(path=filepath, error=ex))
                 return
             import_vars(config)
 
@@ -10857,8 +11245,8 @@ def show_gui():
             quick_layercounter_label.configure(text=f"(Auto) ({max_gpu_layers} Total Layers)")
             layercounter_label.configure(text=f"(Auto) ({max_gpu_layers} Total Layers)")
         elif gpu_be and gpulayers_var.get()=="":
-            quick_layercounter_label.configure(text="(Set -1 for Auto)")
-            layercounter_label.configure(text="(Set -1 for Auto)")
+            quick_layercounter_label.configure(text=gui_tr("(Set -1 for Auto)"))
+            layercounter_label.configure(text=gui_tr("(Set -1 for Auto)"))
         else:
             layercounter_label.grid_remove()
             quick_layercounter_label.grid_remove()
@@ -10884,8 +11272,8 @@ def show_gui():
             except Exception:
                 pass
         else:
-            quick_gpuname_label.configure(text="(dGPUs only, tensor split sets ratio)")
-            gpuname_label.configure(text="(dGPUs only, tensor split sets ratio)")
+            quick_gpuname_label.configure(text=gui_tr("(dGPUs only, tensor split sets ratio)"))
+            gpuname_label.configure(text=gui_tr("(dGPUs only, tensor split sets ratio)"))
 
     gpu_choice_var.trace_add("write", changed_gpu_choice_var)
     gpulayers_var.trace_add("write", changed_gpulayers_estimate)
@@ -11071,7 +11459,7 @@ def show_gui():
     # load model
     makefileentry(quick_tab, "GGUF Text Model:", "Select GGUF or GGML Model File", model_var, 50, 280, onchoosefile=on_picked_model_file,tooltiptxt="Select a GGUF or GGML model file on disk to be loaded.")
     model_var.trace_add("write", gui_changed_modelfile)
-    ctk.CTkButton(quick_tab, width=70, text = "HF Search", command = model_searcher ).grid(row=51,column=1, stick="sw", padx=184, pady=2)
+    ctk.CTkButton(quick_tab, width=70, text = gui_tr("HF Search"), command = model_searcher ).grid(row=51,column=1, stick="sw", padx=184, pady=2)
 
     # Hardware Tab
     hardware_tab = tabcontent["Hardware"]
@@ -11144,7 +11532,7 @@ def show_gui():
     makecheckbox(hardware_tab, "Use FlashAttention", flashattention_var, 100, command=toggleflashattn,  tooltiptxt="Enable flash attention for GGUF models.")
 
     makecheckbox(hardware_tab, "Force AutoFit", autofit_var, 100,0,command=changed_autofit,padx=160, tooltiptxt="Automatically attempt to fit the model in the best possible way. Overrides everything else.\nNot recommended for multi model setups. Experimental.")
-    ctk.CTkButton(hardware_tab , text = "Run Benchmark", command = guibench ).grid(row=110,column=0, stick="nw", padx= 8, pady=2)
+    ctk.CTkButton(hardware_tab , text = gui_tr("Run Benchmark"), command = guibench ).grid(row=110,column=0, stick="nw", padx= 8, pady=2)
 
 
     # Context Tab
@@ -11271,7 +11659,7 @@ def show_gui():
     model_tab = tabcontent["Loaded Files"]
 
     makefileentry(model_tab, "Text Model:", "Select GGUF or GGML Model File", model_var, 1,width=205,singlerow=True, onchoosefile=on_picked_model_file,tooltiptxt="Select a GGUF or GGML model file on disk to be loaded.")
-    ctk.CTkButton(model_tab, width=70, text = "HF Search", command = model_searcher ).grid(row=1,column=0, stick="nw", padx=(370), pady=2)
+    ctk.CTkButton(model_tab, width=70, text = gui_tr("HF Search"), command = model_searcher ).grid(row=1,column=0, stick="nw", padx=(370), pady=2)
     makefileentry(model_tab, "Text Lora:", "Select Lora File",lora_var, 3,width=160,singlerow=True,tooltiptxt="Select an optional GGML Text LoRA adapter to use.\nLeave blank to skip.")
     makelabelentry(model_tab, "Multiplier: ", loramult_var, 3, 50,padx=(390),singleline=True,tooltip="Scale multiplier for Text LoRA Strength. Default is 1.0", labelpadx=(330))
     makefileentry(model_tab, "Mmproj File:", "Select Audio or Vision mmproj File", mmproj_var, 7,width=280,singlerow=True,tooltiptxt="Select a mmproj file to use for multimodal models for vision and audio recognition.\nLeave blank to skip.")
@@ -11326,7 +11714,7 @@ def show_gui():
         fnam = zentk_askopenfilename(title="Pick Premade ChatCompletions Adapter",filetypes=[("JSON Adapter", "*.json")], initialdir=initialDir)
         if fnam:
             chatcompletionsadapter_var.set(fnam)
-    ctk.CTkButton(model_tab, 64, text="Pick Premade", command=pickpremadetemplate).grid(row=24, column=0, padx=(350), pady=2, stick="nw")
+    ctk.CTkButton(model_tab, 64, text=gui_tr("Pick Premade"), command=pickpremadetemplate).grid(row=24, column=0, padx=(350), pady=2, stick="nw")
     makefileentry(model_tab, "Jinja Template:", "Select a custom Jinja chat template", jinjatemplate_var, 30, width=280, filetypes=[("Jinja Template", "*.jinja")], singlerow=True, tooltiptxt="Select a custom Jinja chat template, will overwrite model jinja chat template")
 
     mmproj_var.trace_add("write", gui_changed_modelfile)
@@ -11605,15 +11993,15 @@ def show_gui():
     # extra tab
     extra_tab = tabcontent["Extra"]
     makelabel(extra_tab, "Extract KoboldCpp Files", 3, 0,tooltiptxt="Unpack KoboldCpp to a local directory to modify its files. You can also launch via koboldcpp.py for faster startup.")
-    ctk.CTkButton(extra_tab , text = "Unpack KoboldCpp To Folder", command = unpack_to_dir ).grid(row=3,column=0, stick="w", padx=(210), pady=2)
+    ctk.CTkButton(extra_tab , text = gui_tr("Unpack KoboldCpp To Folder"), command = unpack_to_dir ).grid(row=3,column=0, stick="w", padx=(210), pady=2)
     makelabel(extra_tab, "Export as .kcppt template", 4, 0,tooltiptxt="Creates a KoboldCpp launch template for others to use.\nEmbeds JSON files directly into exported file when saving.\nWhen loaded, forces the backend to be automatically determined.\nWarning! Not recommended for beginners!")
-    ctk.CTkButton(extra_tab , text = "Generate LaunchTemplate", command = kcpp_export_template ).grid(row=4,column=0, stick="w", padx=(210), pady=2)
+    ctk.CTkButton(extra_tab , text = gui_tr("Generate LaunchTemplate"), command = kcpp_export_template ).grid(row=4,column=0, stick="w", padx=(210), pady=2)
     makelabel(extra_tab, "Analyze GGUF/Safetensors File", 6, 0,tooltiptxt="Reads the metadata, weight types and tensor names in any GGUF or safetensors file.")
-    ctk.CTkButton(extra_tab , text = "Analyze Model", command = analyze_gguf_model_wrapper ).grid(row=6,column=0, stick="w", padx=(210), pady=2)
+    ctk.CTkButton(extra_tab , text = gui_tr("Analyze Model"), command = analyze_gguf_model_wrapper ).grid(row=6,column=0, stick="w", padx=(210), pady=2)
     if os.name == 'nt':
         makelabel(extra_tab, "File Extensions Handler", 10, 0,tooltiptxt="Makes KoboldCpp the default handler for .kcpps, .kcppt, .ggml and .gguf files.")
-        ctk.CTkButton(extra_tab , text = "Register", width=90, command = register_koboldcpp ).grid(row=10,column=0, stick="w", padx= (210), pady=2)
-        ctk.CTkButton(extra_tab , text = "Unregister", width=90, command = unregister_koboldcpp ).grid(row=10,column=0, stick="w", padx= (304), pady=2)
+        ctk.CTkButton(extra_tab , text = gui_tr("Register"), width=90, command = register_koboldcpp ).grid(row=10,column=0, stick="w", padx= (210), pady=2)
+        ctk.CTkButton(extra_tab , text = gui_tr("Unregister"), width=90, command = unregister_koboldcpp ).grid(row=10,column=0, stick="w", padx= (304), pady=2)
     if sys.platform == "linux":
         def togglezenity(a,b,c):
             global zenity_permitted
@@ -11647,7 +12035,7 @@ def show_gui():
             print(f"Spawn Extra Terminal Failed: {e}")
     if sys.platform == "linux":
         makelabel(extra_tab, "Spawn Terminal Logs", 12, 0,tooltiptxt="A simple terminal logger that duplicates the command line output.")
-        ctk.CTkButton(extra_tab , text = "Spawn Terminal", command = showtermlogs ).grid(row=12,column=0, stick="w", padx= 210, pady=2)
+        ctk.CTkButton(extra_tab , text = gui_tr("Spawn Terminal"), command = showtermlogs ).grid(row=12,column=0, stick="w", padx= 210, pady=2)
 
     # refresh
     runopts_var.trace_add("write", changerunmode)
@@ -11672,7 +12060,7 @@ def show_gui():
     def guilaunch():
         if model_var.get() == "" and sd_model_var.get() == "" and whisper_model_var.get() == "" and tts_model_var.get() == "" and embeddings_model_var.get() == "" and musicdiffusion_var.get() == "" and musicllm_var.get() == "" and nomodel.get()!=1 and rpcmode_var.get()!="host":
             # prevent launch without at least one valid model
-            givehelp = show_gui_yesnobox("No Models Selected","Error: You need to load at least one AI model to continue.\n\nDo you want help finding a model?")
+            givehelp = show_gui_yesnobox(gui_tr("No Models Selected"), gui_tr("Error: You need to load at least one AI model to continue.\n\nDo you want help finding a model?"))
             if givehelp == 'yes':
                 display_help()
             return
@@ -12298,7 +12686,7 @@ def show_gui():
         try:
             config = read_config_file(filename)
         except (OSError, ValueError) as ex:
-            show_gui_msgbox("Invalid Config", f"Could not load config '{filename}': {ex}")
+            show_gui_msgbox(gui_tr("Invalid Config"), gui_tr("Could not load config '{path}': {error}").format(path=filename, error=ex))
             return
         import_vars(config)
         pass
@@ -12359,16 +12747,16 @@ def show_gui():
             if data is not None:
                 import_vars(data)
             popup.destroy()
-        ctk.CTkLabel(popup, text="Helpful Newbie Resources").pack(pady=(5, 0))
-        ctk.CTkButton(popup, text="Read the Wiki", command=display_wiki).pack(pady=5)
-        ctk.CTkButton(popup, text="Read Starter Guides", command=display_starter_guides).pack(pady=5)
-        ctk.CTkButton(popup, text="Search Model on Hugginface", command=display_hf).pack(pady=5)
-        ctk.CTkLabel(popup, text="Or, Pick an Easy Template for Newbies").pack(pady=(12, 0))
+        ctk.CTkLabel(popup, text=gui_tr("Helpful Newbie Resources")).pack(pady=(5, 0))
+        ctk.CTkButton(popup, text=gui_tr("Read the Wiki"), command=display_wiki).pack(pady=5)
+        ctk.CTkButton(popup, text=gui_tr("Read Starter Guides"), command=display_starter_guides).pack(pady=5)
+        ctk.CTkButton(popup, text=gui_tr("Search Model on Hugginface"), command=display_hf).pack(pady=5)
+        ctk.CTkLabel(popup, text=gui_tr("Or, Pick an Easy Template for Newbies")).pack(pady=(12, 0))
         templatecatbox = ctk.CTkComboBox(popup, values=[NEWB_TEMPLATE_LBL,POPULAR_TEMPLATE_LBL], width=280, variable=templatecatbox_var, state="readonly")
         templatecatbox.pack(pady=5)
         templatechoicebox = ctk.CTkComboBox(popup, values=[], width=280, variable=templatedchoice_var, state="readonly")
         templatechoicebox.pack(pady=5)
-        ctk.CTkButton(popup, text="Load Template", command=load_easy_template).pack(pady=5)
+        ctk.CTkButton(popup, text=gui_tr("Load Template"), command=load_easy_template).pack(pady=5)
         newbdesc1 = ctk.CTkLabel(popup, text="LowSpec = Recommend 6GB VRAM\nMidSpec = Recommend 12GB VRAM\nHighSpec = Recommend 24GB VRAM")
         newbdesc1.pack(pady=(10, 0))
         newbdesc2 = ctk.CTkLabel(popup, text="Quickly get started with basic templates.\nSelect your desired use case.")
@@ -12388,12 +12776,12 @@ def show_gui():
     def display_updates():
         LaunchWebbrowser("https://github.com/LostRuins/koboldcpp/releases/latest","Cannot launch updates in browser.")
 
-    ctk.CTkButton(tabs , text = "Launch", fg_color="#2f8d3c", hover_color="#2faa3c", command = guilaunch, width=100, height = 35 ).grid(row=1,column=1, stick="se", padx=(25), pady=5)
+    ctk.CTkButton(tabs , text = gui_tr("Launch"), fg_color="#2f8d3c", hover_color="#2faa3c", command = guilaunch, width=100, height = 35 ).grid(row=1,column=1, stick="se", padx=(25), pady=5)
 
-    ctk.CTkButton(tabs , text = "Update", fg_color="#9900cc", hover_color="#aa11dd", command = display_updates, width=90, height = 35 ).grid(row=1,column=0, stick="sw", padx= 5, pady=5)
-    ctk.CTkButton(tabs , text = "Save Config", fg_color="#084a66", hover_color="#085a88", command = save_config_gui, width=60, height = 35 ).grid(row=1,column=1, stick="sw", padx= 5, pady=5)
-    ctk.CTkButton(tabs , text = "Load Config", fg_color="#084a66", hover_color="#085a88", command = load_config_gui, width=60, height = 35 ).grid(row=1,column=1, stick="sw", padx= (92), pady=5)
-    ctk.CTkButton(tabs , text = "Get Help", fg_color="#992222", hover_color="#bb3333", command = display_help, width=70, height = 35 ).grid(row=1,column=1, stick="sw", padx= (180), pady=5)
+    ctk.CTkButton(tabs , text = gui_tr("Update"), fg_color="#9900cc", hover_color="#aa11dd", command = display_updates, width=90, height = 35 ).grid(row=1,column=0, stick="sw", padx= 5, pady=5)
+    ctk.CTkButton(tabs , text = gui_tr("Save Config"), fg_color="#084a66", hover_color="#085a88", command = save_config_gui, width=60, height = 35 ).grid(row=1,column=1, stick="sw", padx= 5, pady=5)
+    ctk.CTkButton(tabs , text = gui_tr("Load Config"), fg_color="#084a66", hover_color="#085a88", command = load_config_gui, width=60, height = 35 ).grid(row=1,column=1, stick="sw", padx= (92), pady=5)
+    ctk.CTkButton(tabs , text = gui_tr("Get Help"), fg_color="#992222", hover_color="#bb3333", command = display_help, width=70, height = 35 ).grid(row=1,column=1, stick="sw", padx= (180), pady=5)
 
     # start a thread that tries to get actual gpu names and layer counts
     gpuinfo_thread = threading.Thread(target=auto_set_backend_gui)

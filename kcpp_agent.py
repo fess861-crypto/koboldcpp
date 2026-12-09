@@ -1485,7 +1485,7 @@ def confirm_tool_call(
                 "or press Esc to halt."
             )
         else:
-            print("Enter y to approve, n to deny and continue, or press Esc to halt.")
+            print("Введите y для разрешения, n для отказа и продолжения или Esc для остановки.")
 
 
 def print_tool_result(name: str, result: str, verbose: bool) -> None:
@@ -2157,14 +2157,14 @@ def recover_connection(
 ) -> tuple[str, str, str] | None:
     """Offer retry, connection settings, or cancellation after a failure."""
     while True:
-        print("\n" + color("Connection unavailable:", ANSI_RED) + f" {reason}")
-        print(f"Current endpoint: {current_url}")
-        print("  [R] Retry current connection")
-        print("  [W] Open connection wizard")
-        print("  [C] Cancel")
+        print("\n" + color("Соединение недоступно:", ANSI_RED) + f" {reason}")
+        print(f"Текущий сервер: {current_url}")
+        print("  [R] Повторить соединение")
+        print("  [W] Мастер подключения")
+        print("  [C] Отмена")
         try:
             drain_terminal_input()
-            answer = input("Choose [r/w/c]: ").strip().lower()
+            answer = input("Выберите [r/w/c]: ").strip().lower()
         except (EOFError, KeyboardInterrupt):
             print()
             return None
@@ -2182,32 +2182,32 @@ def recover_connection(
                 return current_url, api_key, model or (models[0] if models else "local-model")
             reason = detail
             continue
-        print("Choose r, w, or c.")
+        print("Выберите r, w или c.")
 
 
 def prompt_for_connection(
     current_url: str, current_key: str, current_model: str, timeout: int
 ) -> tuple[str, str, str] | None:
     """Collect and check connection settings before applying any of them."""
-    print("\nConnect to a model endpoint. Press Enter to accept a default, or type /cancel.")
+    print("\nПодключение к серверу модели. Enter — значение по умолчанию, /cancel — отмена.")
     try:
         while True:
             drain_terminal_input()
-            requested_url = input(f"Endpoint URL [{current_url}]: ").strip()
+            requested_url = input(f"URL сервера [{current_url}]: ").strip()
             if requested_url.lower() == "/cancel":
-                print("Connection unchanged.\n")
+                print("Настройки подключения не изменены.\n")
                 return None
             try:
                 candidate_url = normalize_base_url(requested_url or current_url)
                 break
             except ValueError as exc:
-                print(f"Invalid endpoint: {exc}")
+                print(f"Некорректный сервер: {exc}")
 
         key_status = "set" if current_key else "not set"
         drain_terminal_input()
         requested_key = getpass.getpass(f"API key [{key_status}; Enter to keep]: ")
         if requested_key.strip().lower() == "/cancel":
-            print("Connection unchanged.\n")
+            print("Настройки подключения не изменены.\n")
             return None
         candidate_key = requested_key if requested_key else current_key
 
@@ -2217,21 +2217,21 @@ def prompt_for_connection(
             return None
         print(f"Endpoint responded: {candidate_url} ({detail}).")
         if models:
-            print("Available models:")
+            print("Доступные модели:")
             for model_id in models:
                 print(f"  {model_id}")
             default_model = current_model if current_model in models else models[0]
         else:
-            print("No model names available. Enter a model name manually if needed.")
+            print("Список моделей недоступен. При необходимости введите имя модели вручную.")
             default_model = current_model or "local-model"
         drain_terminal_input()
-        requested_model = input(f"Model [{default_model}]: ").strip()
+        requested_model = input(f"Модель [{default_model}]: ").strip()
         if requested_model.lower() == "/cancel":
-            print("Connection unchanged.\n")
+            print("Настройки подключения не изменены.\n")
             return None
         candidate_model = requested_model or default_model
     except (EOFError, KeyboardInterrupt):
-        print("\nConnection unchanged.\n")
+        print("\nНастройки подключения не изменены.\n")
         return None
 
     return candidate_url, candidate_key, candidate_model
@@ -2268,23 +2268,23 @@ def prompt_for_mcp(
         if is_local_endpoint(base_url)
         else "currently off because the model endpoint is not loopback"
     )
-    print("\nConfigure MCP:")
+    print("\nНастройка MCP:")
     print(f"  1. Automatic - {derived_url} ({automatic_note})")
-    print("  2. Custom Streamable HTTP URL")
-    print("  3. Off")
-    print("  4. Cancel")
+    print("  2. Свой URL Streamable HTTP")
+    print("  3. Отключить")
+    print("  4. Отмена")
     try:
         drain_terminal_input()
-        choice = input(f"Choice [{current_choice}]: ").strip().lower() or current_choice
+        choice = input(f"Выбор [{current_choice}]: ").strip().lower() or current_choice
         if choice in {"4", "c", "cancel", "/cancel"}:
-            print("MCP settings unchanged.\n")
+            print("Настройки MCP не изменены.\n")
             return None
         if choice in {"1", "a", "auto", "automatic"}:
             return True, None, ""
         if choice in {"3", "off"}:
             return False, None, ""
         if choice not in {"2", "custom"}:
-            print("MCP settings unchanged: choose 1, 2, 3, or 4.\n")
+            print("Настройки MCP не изменены: выберите 1, 2, 3 или 4.\n")
             return None
 
         default_url = endpoint if not follows_model and endpoint else derived_url
@@ -2292,13 +2292,13 @@ def prompt_for_mcp(
             drain_terminal_input()
             requested_url = input(f"MCP URL [{default_url}]: ").strip()
             if requested_url.lower() == "/cancel":
-                print("MCP settings unchanged.\n")
+                print("Настройки MCP не изменены.\n")
                 return None
             try:
                 candidate_url = normalize_mcp_url(requested_url or default_url)
                 break
             except ValueError as exc:
-                print(f"Invalid MCP endpoint: {exc}")
+                print(f"Некорректный сервер MCP: {exc}")
 
         if not url_targets_loopback(candidate_url):
             print(
@@ -2306,9 +2306,9 @@ def prompt_for_mcp(
                 "content to the model."
             )
             drain_terminal_input()
-            answer = input("Enable this remote MCP server? [y/N]: ").strip().lower()
+            answer = input("Разрешить этот удалённый MCP-сервер? [y/N]: ").strip().lower()
             if answer not in {"y", "yes"}:
-                print("MCP settings unchanged.\n")
+                print("Настройки MCP не изменены.\n")
                 return None
 
         same_custom_endpoint = not follows_model and endpoint == candidate_url
@@ -2316,11 +2316,11 @@ def prompt_for_mcp(
             key_prompt = "MCP bearer API key [set; Enter to keep, '-' to clear]: "
         else:
             key_prompt = "MCP bearer API key [optional; Enter for none]: "
-        print("Custom MCP API keys are kept only for this run and are not saved.")
+        print("Ключи API сторонних MCP используются только в этом сеансе и не сохраняются.")
         drain_terminal_input()
         requested_key = getpass.getpass(key_prompt)
         if requested_key.strip().lower() == "/cancel":
-            print("MCP settings unchanged.\n")
+            print("Настройки MCP не изменены.\n")
             return None
         if same_custom_endpoint and api_key and not requested_key:
             candidate_key = api_key
@@ -2329,7 +2329,7 @@ def prompt_for_mcp(
         else:
             candidate_key = requested_key
     except (EOFError, KeyboardInterrupt):
-        print("\nMCP settings unchanged.\n")
+        print("\nНастройки MCP не изменены.\n")
         return None
 
     return False, candidate_url, candidate_key
@@ -2352,7 +2352,7 @@ def print_confirmation_settings(mode: str, overrides: dict[str, str]) -> None:
     for name, setting in sorted(overrides.items()):
         print(f"  {name}: {setting}")
     if not overrides:
-        print("  No per-tool overrides.")
+        print("  Нет индивидуальных настроек.")
     print()
 
 
@@ -2551,7 +2551,7 @@ def print_session_loaded(path: Path, messages: list[dict[str, Any]]) -> None:
     message_count, user_turns, character_count = session_history_stats(messages)
     turn_label = "turn" if user_turns == 1 else "turns"
     message_label = "message" if message_count == 1 else "messages"
-    print(f"Session loaded: {path}")
+    print(f"Сеанс загружен: {path}")
     print(
         f"History: {user_turns:,} user {turn_label}, {message_count:,} {message_label}, "
         f"{character_count:,} characters"
@@ -2573,26 +2573,26 @@ def print_runtime_status(
     request_timeout: int = DEFAULT_REQUEST_TIMEOUT,
 ) -> None:
     max_tokens_status = str(max_tokens) if max_tokens is not None else "server default"
-    print(color("Current status:", ANSI_BOLD_CYAN))
-    print(color("Model:", ANSI_CYAN) + f" {model}")
-    print(color("Endpoint:", ANSI_CYAN) + f" {base_url}")
-    print(color("Working directory:", ANSI_CYAN) + f" {Path.cwd()}")
-    print(color("Max output tokens:", ANSI_CYAN) + f" {max_tokens_status}")
-    print(color("Request timeout:", ANSI_CYAN) + f" {request_timeout} seconds")
-    print(color("Reasoning effort:", ANSI_CYAN) + f" {reasoning_effort or 'default'}")
-    print(color("Max agent steps:", ANSI_CYAN) + f" {max_agent_steps}")
+    print(color("Текущее состояние:", ANSI_BOLD_CYAN))
+    print(color("Модель:", ANSI_CYAN) + f" {model}")
+    print(color("Сервер:", ANSI_CYAN) + f" {base_url}")
+    print(color("Рабочая папка:", ANSI_CYAN) + f" {Path.cwd()}")
+    print(color("Лимит токенов ответа:", ANSI_CYAN) + f" {max_tokens_status}")
+    print(color("Таймаут запроса:", ANSI_CYAN) + f" {request_timeout} seconds")
+    print(color("Усилие размышлений:", ANSI_CYAN) + f" {reasoning_effort or 'default'}")
+    print(color("Лимит шагов агента:", ANSI_CYAN) + f" {max_agent_steps}")
     autocompact_status = (
         f"{autocompact_tokens:,} context tokens"
         if autocompact_tokens is not None else "off"
     )
-    print(color("Automatic compaction:", ANSI_CYAN) + f" {autocompact_status}")
+    print(color("Автосжатие:", ANSI_CYAN) + f" {autocompact_status}")
     print(color("MCP:", ANSI_CYAN) + f" {mcp_status}")
-    print(color("Default confirmation:", ANSI_CYAN) + f" {confirmation_status(confirmation_mode)}")
+    print(color("Подтверждение по умолчанию:", ANSI_CYAN) + f" {confirmation_status(confirmation_mode)}")
     if tool_confirmation:
         settings = ", ".join(f"{name}={mode}" for name, mode in sorted(tool_confirmation.items()))
-        print(color("Confirmation overrides:", ANSI_CYAN) + f" {settings}")
-    print(color("Reasoning display:", ANSI_CYAN) + f" {toggle_status(show_reasoning)}")
-    print(color("Verbose tool display:", ANSI_CYAN) + f" {toggle_status(verbose)}")
+        print(color("Индивидуальные подтверждения:", ANSI_CYAN) + f" {settings}")
+    print(color("Отображение размышлений:", ANSI_CYAN) + f" {toggle_status(show_reasoning)}")
+    print(color("Подробный вывод инструментов:", ANSI_CYAN) + f" {toggle_status(verbose)}")
 
 
 def print_runtime_help(
@@ -2610,40 +2610,40 @@ def print_runtime_help(
     request_timeout: int = DEFAULT_REQUEST_TIMEOUT,
 ) -> None:
     rows = (
-        ("/help", "Show this help"),
-        ("/paste", "Enter multiline input; finish with /end."),
-        ("/attach IMAGE", "Attach a JPEG, PNG, WebP, or GIF to the next user turn"),
-        ("/save FILE", "Save conversation and settings as JSON"),
-        ("/load FILE", "Load conversation and settings from JSON"),
-        ("/clear", "Clear history and refresh MCP tools"),
-        ("/tools", "List tools and confirmation settings (/tool is an alias)"),
-        ("/tools NAME on|off", "Enable or disable a tool. Warning: changing its state clears the conversation history"),
-        ("/compact", "Summarize history to save context space"),
-        ("/usage", "Show token usage for the latest model request"),
-        ("/autocompact [N|off]", "Show, set, or disable automatic compaction by context tokens"),
-        ("/maxsteps [N]", "Show or set the maximum model turns per user message (N >= 1)"),
-        ("/timeout [SECONDS]", "Show or set the request timeout in seconds (SECONDS >= 1)"),
-        ("/workdir", "Show the current working directory"),
-        ("/workdir PATH", "Set the working directory. Warning: this clears the conversation history"),
-        ("/mcp", "Configure the MCP endpoint or turn MCP off"),
-        ("/confirm", "Show global default confirmation and tool overrides"),
-        ("/confirm on|off|auto", "Set global default: always ask, always approve, or auto (approve only within workdir)"),
-        ("/confirm NAME", "Show a tool's confirmation setting"),
-        ("/confirm NAME on|off|auto", "Override confirmation for a tool. Overrides win over the default"),
-        ("/confirm NAME default", "Remove the tool's override"),
-        ("/reasoning", "Show reasoning display status"),
-        ("/reasoning on", "Display model reasoning"),
-        ("/reasoning off", "Hide model reasoning"),
-        ("/reasoningeffort", "Show the reasoning effort override"),
-        ("/reasoningeffort EFFORT", "Set default|none|minimal|low|medium|high|xhigh|max"),
-        ("/verbose", "Show verbose display status"),
-        ("/verbose on", "Expand arguments and show result contents"),
-        ("/verbose off", "Use compact tool displays"),
-        ("/connect", "Set endpoint, API key, and model interactively"),
-        ("/exit or /quit", "Stop the agent"),
+        ("/help", "Показать справку"),
+        ("/paste", "Многострочный ввод; завершите командой /end."),
+        ("/attach IMAGE", "Прикрепить JPEG, PNG, WebP или GIF к следующему запросу"),
+        ("/save FILE", "Сохранить диалог и настройки в JSON"),
+        ("/load FILE", "Загрузить диалог и настройки из JSON"),
+        ("/clear", "Очистить историю и обновить инструменты MCP"),
+        ("/tools", "Список инструментов и настроек подтверждения (/tool — псевдоним)"),
+        ("/tools NAME on|off", "Включить или отключить инструмент. Изменение очищает историю диалога"),
+        ("/compact", "Сжать историю для экономии контекста"),
+        ("/usage", "Показать расход токенов последнего запроса"),
+        ("/autocompact [N|off]", "Настроить или отключить автосжатие контекста"),
+        ("/maxsteps [N]", "Показать или задать лимит шагов на запрос (N >= 1)"),
+        ("/timeout [SECONDS]", "Показать или задать таймаут в секундах (SECONDS >= 1)"),
+        ("/workdir", "Показать рабочую папку"),
+        ("/workdir PATH", "Задать рабочую папку. Внимание: история будет очищена"),
+        ("/mcp", "Настроить сервер MCP или отключить MCP"),
+        ("/confirm", "Показать общие и индивидуальные настройки подтверждения"),
+        ("/confirm on|off|auto", "Общий режим: всегда спрашивать, всегда разрешать или авто (разрешать в рабочей папке)"),
+        ("/confirm NAME", "Показать настройку подтверждения инструмента"),
+        ("/confirm NAME on|off|auto", "Задать индивидуальный режим подтверждения инструмента"),
+        ("/confirm NAME default", "Удалить индивидуальную настройку"),
+        ("/reasoning", "Показать статус отображения размышлений"),
+        ("/reasoning on", "Показывать размышления модели"),
+        ("/reasoning off", "Скрывать размышления модели"),
+        ("/reasoningeffort", "Показать усилие размышлений"),
+        ("/reasoningeffort EFFORT", "Задать усилие: default|none|minimal|low|medium|high|xhigh|max"),
+        ("/verbose", "Показать статус подробного вывода"),
+        ("/verbose on", "Разворачивать аргументы и показывать результаты"),
+        ("/verbose off", "Компактно показывать инструменты"),
+        ("/connect", "Настроить сервер, ключ API и модель"),
+        ("/exit or /quit", "Завершить работу агента"),
     )
     command_width = max(len(command) for command, _ in rows)
-    print("\n" + color("Runtime commands:", ANSI_BOLD_CYAN))
+    print("\n" + color("Доступные команды:", ANSI_BOLD_CYAN))
     for command, description in rows:
         print(f"  {command:<{command_width}}  {description}")
     print()
@@ -2695,15 +2695,15 @@ def autocompaction_due(
 def print_quota(usage: dict[str, int] | None) -> None:
     """Display the latest request usage without implying an account quota."""
     if usage is None:
-        print("Token usage is unavailable. You may need to send a message first.\n")
+        print("Расход токенов недоступен. Сначала отправьте сообщение.\n")
         return
 
-    print(color("Latest model request:", ANSI_BOLD_CYAN))
-    print(color("Context input:", ANSI_CYAN) + f" {usage['prompt_tokens']:,} tokens")
+    print(color("Последний запрос модели:", ANSI_BOLD_CYAN))
+    print(color("Входной контекст:", ANSI_CYAN) + f" {usage['prompt_tokens']:,} tokens")
     if "completion_tokens" in usage:
-        print(color("Generated output:", ANSI_CYAN) + f" {usage['completion_tokens']:,} tokens")
+        print(color("Сгенерированный ответ:", ANSI_CYAN) + f" {usage['completion_tokens']:,} tokens")
     if "total_tokens" in usage:
-        print(color("Total request usage:", ANSI_CYAN) + f" {usage['total_tokens']:,} tokens")
+        print(color("Общий расход токенов:", ANSI_CYAN) + f" {usage['total_tokens']:,} tokens")
     print("Type " + color("/compact", ANSI_YELLOW) + " to summarize and compress current context.\n")
 
 
@@ -2806,8 +2806,8 @@ def run_agent(
     mcp_api_key = ""  # Custom MCP credentials are intentionally never saved.
     show_reasoning = session["show_reasoning"] if session is not None else False
     verbose = session["verbose"] if session is not None else False
-    print(color("***\nWelcome to KoboldCpp Agent", ANSI_BOLD_CYAN))
-    print(f"Connecting to {base_url}, please wait...")
+    print(color("***\nДобро пожаловать в агент KoboldCpp", ANSI_BOLD_CYAN))
+    print(f"Подключение к {base_url}...")
     print(color("***", ANSI_BOLD_CYAN) + "\n")
     reachable, detail, models = probe_endpoint(base_url, api_key, request_timeout)
     if not reachable:
@@ -2815,7 +2815,7 @@ def run_agent(
             base_url, api_key, model, request_timeout, detail
         )
         if connection is None:
-            print("No reachable endpoint selected. Exiting.")
+            print("Нет доступного сервера. Выход.")
             return
         base_url, api_key, model = connection
     else:
@@ -2869,18 +2869,18 @@ def run_agent(
                 mcp_tools, mcp_tool_names, warnings = discover_mcp_tools(client)
                 all_tools.extend(mcp_tools)
                 for warning in warnings:
-                    print(color("MCP warning:", ANSI_YELLOW) + f" {warning}")
+                    print(color("Предупреждение MCP:", ANSI_YELLOW) + f" {warning}")
                 if mcp_tools:
-                    print(color("MCP tools:", ANSI_CYAN) + f" {len(mcp_tools)} loaded")
+                    print(color("Инструменты MCP:", ANSI_CYAN) + f" {len(mcp_tools)} loaded")
             except Exception as exc:
-                print(color("MCP unavailable:", ANSI_YELLOW) + f" {exc}")
+                print(color("MCP недоступен:", ANSI_YELLOW) + f" {exc}")
         available_tools = [
             tool for tool in all_tools
             if tool["function"]["name"] not in disabled_tools
         ]
         known_names = {tool["function"]["name"] for tool in all_tools}
         for name in sorted(tool_confirmation.keys() - known_names):
-            print(color("Confirmation warning:", ANSI_YELLOW) +
+            print(color("Предупреждение о подтверждении:", ANSI_YELLOW) +
                   f" {name} is unavailable. Its override is retained but has no effect until the tool is available.")
 
     refresh_mcp_tools()
@@ -2939,21 +2939,21 @@ def run_agent(
         mcp_status_text(base_url, mcp_follows_model, mcp_endpoint, mcp_api_key),
         request_timeout,
     )
-    print("\nKoboldCpp Agent has full shell access, exercise caution when approving commands.")
+    print("\nАгент KoboldCpp имеет полный доступ к командной оболочке. Подтверждайте команды с осторожностью.")
     print("Type " + color("/help", ANSI_YELLOW) + " for runtime commands.\n")
 
     while True:
         try:
             drain_terminal_input()
-            user_text = input(input_prompt("User>")).strip()
+            user_text = input(input_prompt("Вы>")).strip()
         except (EOFError, KeyboardInterrupt):
-            print("\nExiting.")
+            print("\nВыход.")
             return
 
         if not user_text:
             continue
         if user_text.lower() in {"exit", "quit", "/exit", "/quit"}:
-            print("Exiting.")
+            print("Выход.")
             return
         command_parts = user_text.split(maxsplit=1)
         command = command_parts[0].lower()
@@ -2967,7 +2967,7 @@ def run_agent(
             if pasted_text is None:
                 continue
             if not pasted_text.strip():
-                print("Paste was empty.\n")
+                print("Вставленный текст пуст.\n")
                 continue
             user_text = pasted_text
             command = ""
@@ -2999,7 +2999,7 @@ def run_agent(
                 )
                 resolved_path = path.resolve()
             except (OSError, ValueError) as exc:
-                print(f"Cannot attach image: {exc}\n")
+                print(f"Не удалось прикрепить изображение: {exc}\n")
                 continue
             pending_attachments.append({
                 "type": "image_url",
@@ -3020,7 +3020,7 @@ def run_agent(
                 except (ValueError, argparse.ArgumentTypeError):
                     print("Usage: /maxsteps [N] (N must be a positive integer)\n")
                     continue
-            print(f"Max agent steps: {max_agent_steps}\n")
+            print(f"Лимит шагов агента: {max_agent_steps}\n")
             continue
         if command == "/timeout":
             if command_arg:
@@ -3029,7 +3029,7 @@ def run_agent(
                 except (ValueError, argparse.ArgumentTypeError):
                     print("Usage: /timeout [SECONDS] (SECONDS must be a positive integer)\n")
                     continue
-            print(f"Request timeout: {request_timeout} seconds.\n")
+            print(f"Таймаут запроса: {request_timeout} с.\n")
             continue
         if command == "/usage":
             if command_arg:
@@ -3048,7 +3048,7 @@ def run_agent(
                         print("Usage: /autocompact [N|off] (N must be a positive integer)\n")
                         continue
             if autocompact_tokens is None:
-                print("Automatic compaction is off.\n")
+                print("Автосжатие отключено.\n")
             else:
                 print(
                     "Automatic compaction threshold: "
@@ -3080,7 +3080,7 @@ def run_agent(
                     workdir=Path.cwd(),
                 )
             except (OSError, TypeError, ValueError) as exc:
-                print(f"Cannot save session: {exc}\n")
+                print(f"Не удалось сохранить сеанс: {exc}\n")
                 continue
             print(f"\nSession saved: {path.resolve()}\n")
             continue
@@ -3091,7 +3091,7 @@ def run_agent(
                 session = load_session_file(path)
                 os.chdir(session["workdir"])
             except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
-                print(f"Cannot load session: {exc}\n")
+                print(f"Не удалось загрузить сеанс: {exc}\n")
                 continue
             messages[:] = session["messages"]
             pending_attachments.clear()
@@ -3132,7 +3132,7 @@ def run_agent(
         if command in {"/tool", "/tools"}:
             parts = command_arg.split()
             if not parts:
-                print("\nAvailable tools:")
+                print("\nДоступные инструменты:")
                 for tool in all_tools:
                     name = tool["function"]["name"]
                     source = "MCP" if name in mcp_tool_names else "built-in"
@@ -3147,7 +3147,7 @@ def run_agent(
             name, setting = parts[0], parts[1].lower()
             known_names = {tool["function"]["name"] for tool in all_tools}
             if name not in known_names:
-                print(f"Unknown tool: {name}. Use /tools to list available tools.\n")
+                print(f"Неизвестный инструмент: {name}. Используйте /tools.\n")
                 continue
             currently_disabled = name in disabled_tools
             should_disable = setting == "off"
@@ -3171,20 +3171,20 @@ def run_agent(
             last_usage = None
             pending_interruption = False
             refresh_mcp_tools()
-            print("Conversation cleared.\n")
+            print("История диалога очищена.\n")
             continue
         if command == "/compact":
             if command_arg:
                 print("Usage: /compact\n")
                 continue
             if len(messages) == 1:
-                print("Nothing to compact.\n")
+                print("Нечего сжимать.\n")
                 continue
             compact_current_session(automatic=False)
             continue
         if command == "/workdir":
             if not command_arg:
-                print(f"Working directory: {Path.cwd()}\n")
+                print(f"Рабочая папка: {Path.cwd()}\n")
                 continue
             requested = command_arg
             if len(requested) >= 2 and requested[0] == requested[-1] and requested[0] in "\"'":
@@ -3195,14 +3195,14 @@ def run_agent(
                     raise NotADirectoryError(f"Not a directory: {target}")
                 os.chdir(target)
             except OSError as exc:
-                print(f"Cannot change working directory: {exc}\n")
+                print(f"Не удалось изменить рабочую папку: {exc}\n")
                 continue
             messages[:] = [{"role": "system", "content": system_prompt(disabled_tools)}]
             pending_attachments.clear()
             last_usage = None
             pending_interruption = False
             refresh_mcp_tools()
-            print(f"Working directory: {Path.cwd()}")
+            print(f"Рабочая папка: {Path.cwd()}")
             print("Conversation cleared (/clear fresh session).\n")
             continue
         if command == "/mcp":
@@ -3234,7 +3234,7 @@ def run_agent(
                 name = parts[0]
                 known_names = {tool["function"]["name"] for tool in all_tools}
                 if name not in known_names and name not in tool_confirmation:
-                    print(f"Unknown tool: {name}. Use /tools to list available tools.\n")
+                    print(f"Неизвестный инструмент: {name}. Используйте /tools.\n")
                     continue
                 if len(parts) == 2:
                     setting = parts[1].lower()
@@ -3258,10 +3258,10 @@ def run_agent(
                 print(f"Reasoning display is {state}.\n")
             elif setting == "on":
                 show_reasoning = True
-                print("Reasoning display enabled.\n")
+                print("Отображение размышлений включено.\n")
             elif setting == "off":
                 show_reasoning = False
-                print("Reasoning display disabled.\n")
+                print("Отображение размышлений отключено.\n")
             else:
                 print("Usage: /reasoning [on|off]\n")
             continue
@@ -3271,7 +3271,7 @@ def run_agent(
                 print(f"Reasoning effort: {reasoning_effort or 'default'}.\n")
             elif setting == "default":
                 reasoning_effort = None
-                print("Reasoning effort reset to default (parameter omitted).\n")
+                print("Усилие размышлений сброшено (параметр не передаётся).\n")
             elif setting in REASONING_EFFORTS:
                 reasoning_effort = setting
                 print(f"Reasoning effort set to {reasoning_effort}.\n")
@@ -3288,10 +3288,10 @@ def run_agent(
                 print(f"Verbose tool display is {state}.\n")
             elif setting == "on":
                 verbose = True
-                print("Verbose tool display enabled.\n")
+                print("Подробный вывод инструментов включён.\n")
             elif setting == "off":
                 verbose = False
-                print("Verbose tool display disabled.\n")
+                print("Подробный вывод инструментов отключён.\n")
             else:
                 print("Usage: /verbose [on|off]\n")
             continue
@@ -3310,14 +3310,14 @@ def run_agent(
                 print(f"Connection updated. Model: {model}; API key: {'set' if api_key else 'not set'}.\n")
             continue
         if command in {"/model", "/apikey", "/endpoint"}:
-            print("Use /connect to set the endpoint, API key, and model.\n")
+            print("Команда /connect позволяет задать сервер, ключ API и модель.\n")
             continue
         if (
             not literal_input
             and user_text.startswith("/")
             and not user_text.startswith("//")
         ):
-            print(f"Unknown command: {command}. Type /help for available commands.\n")
+            print(f"Неизвестная команда: {command}. Список команд: /help.\n")
             continue
 
         attachments = pending_attachments
@@ -3376,7 +3376,7 @@ def run_agent(
                 )
             except AgentInterrupted:
                 pending_interruption = True
-                print("\nInterrupted. Enter new instruction.\n")
+                print("\nПрервано. Введите новую инструкцию.\n")
                 break
             except EndpointUnavailableError as exc:
                 connection = recover_connection(
@@ -3384,7 +3384,7 @@ def run_agent(
                 )
                 if connection is None:
                     pending_interruption = True
-                    print("Request stopped. Enter a new instruction.\n")
+                    print("Запрос остановлен. Введите новую инструкцию.\n")
                     break
                 previous_url, previous_key = base_url, api_key
                 base_url, api_key, model = connection
@@ -3429,7 +3429,7 @@ def run_agent(
             reasoning = reasoning_text(assistant)
             if show_reasoning and reasoning:
                 reasoning = limit_text(reasoning, "reasoning")
-                print("\n" + color("Reasoning>", ANSI_BLUE) + f" {reasoning}\n")
+                print("\n" + color("Размышления>", ANSI_BLUE) + f" {reasoning}\n")
 
             tool_calls = assistant.get("tool_calls") or []
             if not isinstance(tool_calls, list):
@@ -3446,7 +3446,7 @@ def run_agent(
                 break
             content = assistant.get("content") or ""
             if content:
-                print("\n" + color("Agent>", ANSI_GREEN) + f" {content}\n")
+                print("\n" + color("Агент>", ANSI_GREEN) + f" {content}\n")
             if not tool_calls:
                 if should_autocompact:
                     compact_current_session(
@@ -3513,7 +3513,7 @@ def run_agent(
                                     and not reviewed_safe
                                     and manual_reason is None
                                 ):
-                                    print("Automatic review requests confirmation.")
+                                    print("Автоматическая проверка требует подтверждения.")
                             auto_approve = (
                                 effective_mode == "off"
                                 or automatic_approval is not None
@@ -3588,7 +3588,7 @@ def run_agent(
                         automatic=True,
                         trigger_tokens=last_usage["prompt_tokens"],
                     )
-                print("\nInterrupted. Enter new instruction.\n")
+                print("\nПрервано. Введите новую инструкцию.\n")
                 break
             if should_autocompact:
                 compact_current_session(
@@ -3597,7 +3597,7 @@ def run_agent(
                     trigger_tokens=last_usage["prompt_tokens"],
                 )
         else:
-            print(f"Agent stopped: reached the limit of {max_agent_steps} consecutive tool/model turns.\n")
+            print(f"Агент остановлен: достигнут лимит {max_agent_steps} последовательных шагов.\n")
 
 
 def parse_args() -> argparse.Namespace:
@@ -3781,7 +3781,7 @@ def main() -> None:
             ),
         )
     except KeyboardInterrupt:
-        print("\nExiting.")
+        print("\nВыход.")
     except Exception as exc:
         label = color("Fatal error:", ANSI_RED, stderr=True)
         print(f"{label} {exc}", file=sys.stderr)
