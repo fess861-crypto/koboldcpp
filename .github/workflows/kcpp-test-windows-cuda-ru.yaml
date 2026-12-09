@@ -48,39 +48,31 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Expand-Archive w64devkit.zip -DestinationPath .
           "$(Get-Location)\w64devkit\bin" | Out-File -Append -FilePath $env:GITHUB_PATH -Encoding utf8
-      - name: Build CPU and Vulkan backends
-        shell: pwsh
-        run: make LLAMA_VULKAN=1 LLAMA_PORTABLE=1 -j 2
-      - name: Visual Studio 2019 Reinstall
-        shell: cmd
-        run: |
-          @echo off
-          curl -fLO https://download.visualstudio.microsoft.com/download/pr/1fbe074b-8ae1-4e9b-8e83-d1ce4200c9d1/61098e228df7ba3a6a8b4e920a415ad8878d386de6dd0f23f194fe1a55db189a/vs_Enterprise.exe
-          if errorlevel 1 exit /b %errorlevel%
-          start "" /wait vs_Enterprise.exe --quiet --wait --norestart --add Microsoft.VisualStudio.Workload.VCTools --add Microsoft.VisualStudio.Component.Windows10SDK.19041
-          if "%errorlevel%"=="3010" exit /b 0
-          exit /b %errorlevel%
-
       - uses: Jimver/cuda-toolkit@v0.2.35
         id: cuda-toolkit
         with:
-          cuda: '12.1.0'
+          cuda: '12.8.1'
           use-github-cache: false
 
-      - name: Build CUDA 12.1 with Pascal support
+      - name: Build CUDA 12.8 with Pascal support
         shell: pwsh
         run: |
           nvcc --version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          cmake -S . -B build-cuda-ru -G "Visual Studio 16 2019" -A x64 -T "cuda=12.1" -DLLAMA_CUBLAS=ON -DKCPP_CUDA_EXPECTED_VERSION=12.1 -DCMAKE_SYSTEM_VERSION=10.0.19041.0
+          cmake -S . -B build-cuda-ru -G "Visual Studio 17 2022" -A x64 -T "cuda=12.8" -DLLAMA_CUBLAS=ON -DKCPP_CUDA_EXPECTED_VERSION=12.8 "-DCMAKE_CUDA_ARCHITECTURES=61-real"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          cmake --build build-cuda-ru --config Release -j 2
+          cmake --build build-cuda-ru --config Release --target koboldcpp_cublas -j 2
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-Item koboldcpp_cublas.dll -ErrorAction Stop
+          $images = cuobjdump --list-elf koboldcpp_cublas.dll | Out-String
+          if ($LASTEXITCODE -ne 0 -or $images -notmatch 'sm_61') { throw "Missing native Pascal 6.1 CUDA code" }
           $bin = Join-Path $env:CUDA_PATH bin
           foreach ($dll in @("cublas64_12.dll","cublasLt64_12.dll","cudart64_12.dll")) {
             Copy-Item (Join-Path $bin $dll) . -ErrorAction Stop
           }
+      - name: Build CPU and Vulkan backends
+        shell: pwsh
+        run: make LLAMA_VULKAN=1 LLAMA_PORTABLE=1 -j 2
       - name: Package localized CUDA executable
         shell: cmd
         run: call make_pyinstaller_cuda.bat
