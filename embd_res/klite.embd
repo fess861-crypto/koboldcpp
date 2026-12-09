@@ -5999,7 +5999,7 @@ Current version indicated by LITEVER below.
 				let pending_oai_api_type = get_saved_oai_api_type();
 				if((!localflag && pending_eptype>0) || (localflag && pending_eptype==2))
 				{
-					msgboxYesNo("Reconnect to previous custom endpoint?","Custom Endpoint Reconnect",()=>{
+					msgboxYesNo("Переподключиться к предыдущему серверу?","Переподключение к серверу",()=>{
 						document.getElementById("customapidropdown").value = (pending_eptype).toString();
 						if(pending_custmodel)
 						{
@@ -6878,10 +6878,10 @@ Current version indicated by LITEVER below.
 					db.close();
 					save_backup_file();
 				};
-				request.onerror = () => { db.close(); msgbox("Unable to read browser storage.", "Backup Failed"); };
-			}).catch(error => msgbox(error.message || "Unable to read browser storage.", "Backup Failed"));
+				request.onerror = () => { db.close(); msgbox("Не удалось прочитать хранилище браузера.", "Ошибка резервного копирования"); };
+			}).catch(error => msgbox(error.message || "Не удалось прочитать хранилище браузера.", "Ошибка резервного копирования"));
 		} catch(error) {
-			msgbox(error.message || "Unable to create a backup file.", "Backup Failed");
+			msgbox(error.message || "Не удалось создать файл резервной копии.", "Ошибка резервного копирования");
 		}
 	}
 	function restore_browser_backup(input)
@@ -6890,7 +6890,7 @@ Current version indicated by LITEVER below.
 		input.value = "";
 		if(!file) return;
 		const reader = new FileReader();
-		reader.onerror = () => msgbox("Unable to read this backup file.", "Backup Restore Failed");
+		reader.onerror = () => msgbox("Не удалось прочитать файл резервной копии.", "Ошибка восстановления копии");
 		reader.onload = () => {
 			let backup;
 			try {
@@ -6901,10 +6901,10 @@ Current version indicated by LITEVER below.
 				for(let i = 0; i < keys.length; i++)
 					if(!keys[i] || typeof backup.data[keys[i]] !== "string") throw new Error("The backup contains invalid saved data.");
 			} catch(error) {
-				msgbox(error.message || "Unable to read this backup file.", "Backup Restore Failed");
+				msgbox(error.message || "Не удалось прочитать файл резервной копии.", "Ошибка восстановления копии");
 				return;
 			}
-			if(!confirm("Restore this backup? WARNING: Restoring a backup is permanent and destructive. It will replace ALL KoboldAI Lite data saved in this browser, including settings, autosaves, and save slots. This cannot be undone.")) return;
+			if(!confirm("Восстановить резервную копию? ВНИМАНИЕ: будут заменены ВСЕ данные KoboldAI Lite в браузере, включая настройки и сохранения. Отменить это действие нельзя.")) return;
 			const oldLocalStorage = [];
 			try {
 				for(let i = 0; i < localStorage.length; i++)
@@ -6913,15 +6913,15 @@ Current version indicated by LITEVER below.
 					if(key && key.startsWith(STORAGE_PREFIX)) oldLocalStorage.push([key, localStorage.getItem(key)]);
 				}
 			} catch(error) {
-				msgbox(error.message || "Unable to read current browser storage.", "Backup Restore Failed");
+				msgbox(error.message || "Не удалось прочитать текущее хранилище браузера.", "Ошибка восстановления копии");
 				return;
 			}
 			const finish_restore = () => {
 				warn_unsaved = false;
-				alert("Backup restored. KoboldAI Lite will now reload.");
+				alert("Копия восстановлена. KoboldAI Lite будет перезагружен.");
 				window.location.reload();
 			};
-			const fail_restore = error => msgbox(error.message || "Unable to restore this backup. Check that the browser has enough storage space.", "Backup Restore Failed");
+			const fail_restore = error => msgbox(error.message || "Не удалось восстановить копию. Проверьте свободное место в хранилище браузера.", "Ошибка восстановления копии");
 			if(!window.indexedDB)
 			{
 				try {
@@ -7394,7 +7394,7 @@ Current version indicated by LITEVER below.
 				fetch_horde_models((mdls) => {
 					//can we find the model that's used? if yes load it, otherwise load the first one
 					if (mdls.length == 0 && !localflag) {
-						msgbox("No models available. Unable to load.");
+						msgbox("Нет доступных моделей. Загрузка невозможна.");
 					}
 					else {
 						if (!localflag) {
@@ -7453,7 +7453,7 @@ Current version indicated by LITEVER below.
 			return true;
 
 		} else {
-			msgbox("Could not import from URL or TextData. Is it valid?");
+			msgbox("Не удалось импортировать URL или TextData. Проверьте данные.");
 			return false;
 		}
 
@@ -7541,7 +7541,7 @@ Current version indicated by LITEVER below.
 			//makes sure a delayed response doesnt arrive late and mess up
 			if (data && data.results != null && data.results.length > 0 && data.results[0].text) {
 				let recovered = data.results[0].text;
-				msgbox(recovered,"Recovered Last Response");
+				msgbox(recovered,"Восстановленный последний ответ");
 			}
 		})
 		.catch((error) => {
@@ -7582,12 +7582,12 @@ Current version indicated by LITEVER below.
 				clear_poll_flags();
 				render_gametext();
 
-				msgbox("Error occurred during text generation: " + format_json_error(data),"Error Encountered",false,false,
+				msgbox("Ошибка генерации текста: " + format_json_error(data),"Возникла ошибка",false,false,
 				()=>{
 					if(is_using_kcpp_with_streaming() && data.detail && data.detail.type=="service_unavailable")
 					{
 						//offer to abort
-						msgboxYesNo("Attempt to abort existing request?","Send Abort Command?",()=>{
+						msgboxYesNo("Прервать текущий запрос?","Отправить команду остановки?",()=>{
 							lastcheckgenkey = "";
 							kai_poll_recoverykey = "";
 							abort_generation();
@@ -7609,9 +7609,9 @@ Current version indicated by LITEVER below.
 				flush_streaming_text();
 				if(kai_poll_recoverykey!="")
 				{
-					msgbox(`Error while submitting prompt: ${error}<br><br><a href="#" onclick="show_last_incomplete_kai_syncpoll_request()" class="color_blueurl">Click Here</a> to attempt to recover the last response. This is not guaranteed to work.`,"Error Encountered",true);
+					msgbox(`Error while submitting prompt: ${error}<br><br><a href="#" onclick="show_last_incomplete_kai_syncpoll_request()" class="color_blueurl">Click Here</a> to attempt to recover the last response. This is not guaranteed to work.`,"Возникла ошибка",true);
 				}else{
-					msgbox("Error while submitting prompt: " + error);
+					msgbox("Ошибка отправки запроса: " + error);
 				}
 				on_error_feedback();
 			}
@@ -7705,7 +7705,7 @@ Current version indicated by LITEVER below.
 					if(resp.status==503)
 					{
 						finish_actions();
-						msgbox("Error while submitting prompt: Server appears to be busy.");
+						msgbox("Ошибка отправки запроса: сервер, вероятно, занят.");
 						on_error_feedback();
 					}
 					else
@@ -7749,7 +7749,7 @@ Current version indicated by LITEVER below.
 					if(error.name!="AbortError") //aborts are silent. slightly diff logic
 					{
 						flush_streaming_text();
-						msgbox("Error while submitting prompt: " + error);
+						msgbox("Ошибка отправки запроса: " + error);
 						on_error_feedback();
 					}
 					clear_poll_flags();
@@ -7762,7 +7762,7 @@ Current version indicated by LITEVER below.
 			if(error.name!="AbortError") //aborts are silent. slightly diff logic
 			{
 				flush_streaming_text();
-				msgbox("Error while submitting prompt: " + error);
+				msgbox("Ошибка отправки запроса: " + error);
 				on_error_feedback();
 			}
 			clear_poll_flags();
@@ -7974,7 +7974,7 @@ Current version indicated by LITEVER below.
 					console.error("error occurred in Gemini generation");
 					clear_poll_flags();
 					render_gametext();
-					msgbox("Error occurred during text generation: " + format_json_error(data));
+					msgbox("Ошибка генерации текста: " + format_json_error(data));
 					on_error_feedback();
 				}
 			}
@@ -7984,7 +7984,7 @@ Current version indicated by LITEVER below.
 				console.error("error occurred in OAI generation");
 				clear_poll_flags();
 				render_gametext();
-				msgbox("Error occurred during text generation: " + format_json_error(data));
+				msgbox("Ошибка генерации текста: " + format_json_error(data));
 				on_error_feedback();
 			}
 		})
@@ -7992,7 +7992,7 @@ Current version indicated by LITEVER below.
 			console.error('Error:', error);
 			clear_poll_flags();
 			render_gametext();
-			msgbox("Error while submitting prompt: " + error);
+			msgbox("Ошибка отправки запроса: " + error);
 			on_error_feedback();
 		});
 	}
@@ -8025,7 +8025,7 @@ Current version indicated by LITEVER below.
 				console.error("Responses API error: " + responses_stream_error);
 				clear_poll_flags();
 				render_gametext();
-				msgbox("Error occurred during text generation: " + responses_stream_error);
+				msgbox("Ошибка генерации текста: " + responses_stream_error);
 				on_error_feedback();
 				return;
 			}
@@ -8426,7 +8426,7 @@ Current version indicated by LITEVER below.
 					//handle gen failures
 					if(resp.status==503)
 					{
-						msgbox("Error while submitting prompt: Server appears to be busy.");
+						msgbox("Ошибка отправки запроса: сервер, вероятно, занят.");
 						on_error_feedback();
 					}
 				},
@@ -8435,7 +8435,7 @@ Current version indicated by LITEVER below.
 					if(error.name!="AbortError") //aborts are silent. slightly diff logic
 					{
 						flush_streaming_text();
-						msgbox("Error while submitting prompt: " + error);
+						msgbox("Ошибка отправки запроса: " + error);
 						on_error_feedback();
 					}
 					clear_poll_flags();
@@ -8448,7 +8448,7 @@ Current version indicated by LITEVER below.
 			if(error.name!="AbortError") //aborts are silent. slightly diff logic
 			{
 				flush_streaming_text();
-				msgbox("Error while submitting prompt: " + error);
+				msgbox("Ошибка отправки запроса: " + error);
 				on_error_feedback();
 			}
 			clear_poll_flags();
@@ -8967,7 +8967,7 @@ Current version indicated by LITEVER below.
 				}
 			}).catch((error) => {
 				console.error(error);
-				msgbox("Failed to connect to AI Horde Service!\nPlease check your network connection.<br><br>You may still be able to connect to an alternative service, <a href='#' class='color_blueurl' onclick='hide_popups();display_endpoint_container()'>click here to view options</a>.","Error Encountered",true);
+				msgbox("Failed to connect to AI Horde Service!\nPlease check your network connection.<br><br>You may still be able to connect to an alternative service, <a href='#' class='color_blueurl' onclick='hide_popups();display_endpoint_container()'>click here to view options</a>.","Возникла ошибка",true);
 				document.body.classList.remove("connected");
 				document.getElementById("connectstatus").innerHTML = "Offline Mode";
 				document.getElementById("connectstatus").classList.remove("color_connected");
@@ -9263,13 +9263,13 @@ Current version indicated by LITEVER below.
 					clean_tools.push(clean);
 				}
 				if(has_unknown_attributes){ //for security, we destroy them (but alert the user)
-					msgbox("Warning: Found unknown attributes in your custom tools JSON (not imported).","Custom Tools Import Warning");
+					msgbox("В JSON инструментов обнаружены неизвестные атрибуты (не импортированы).","Предупреждение импорта инструментов");
 				}
 				customtools_snapshot = clean_tools;
 				show_customtools();
 			}
 			catch (e) {
-				msgbox("Custom Tools File Import Failed: "+e);
+				msgbox("Ошибка импорта файла инструментов: "+e);
 				return;
 			}
 		});
@@ -9422,19 +9422,19 @@ Current version indicated by LITEVER below.
 			let newname = document.getElementById("customtooleditor_name").value;
 			if(!newname)
 			{
-				msgbox("Tool name cannot be empty!");
+				msgbox("Имя инструмента не может быть пустым!");
 				return;
 			}
 			if(!customtool_is_valid_name(newname))
 			{
-				msgbox("Tool name must start with a letter or underscore, and may contain letters, numbers, underscores, or hyphens.");
+				msgbox("Имя инструмента должно начинаться с буквы или подчёркивания; допустимы буквы, цифры, подчёркивания и дефисы.");
 				return;
 			}
 			let namematch = customtools_snapshot.findIndex(tool => tool.name.toLowerCase()===newname.toLowerCase());
 			let idx = customtools_snapshot[customtools_snapshot.length-1].tmp_origidx;
 			if(![-1,customtools_snapshot.length-1,idx].includes(namematch))
 			{
-				msgbox("Duplicate tool names are not allowed!");
+				msgbox("Повторяющиеся имена инструментов недопустимы!");
 				return;
 			}
 			let newparameters = document.getElementById("customtooleditor_editparametersjsondirectly").checked;
@@ -9445,7 +9445,7 @@ Current version indicated by LITEVER below.
 					newparameters = JSON.parse(document.getElementById("customtooleditor_parametersjson").value);
 					if(!newparameters || (typeof newparameters !== "object"))
 					{
-						msgbox("Must specify a parameters JSON object!");
+						msgbox("Укажите объект параметров JSON!");
 						return;
 					}
 					let schemaerr = customtool_schema_error({parameters:newparameters});
@@ -9455,7 +9455,7 @@ Current version indicated by LITEVER below.
 						return;
 					}
 				} catch(e) {
-					msgbox("Error parsing parameters JSON: "+e.message);
+					msgbox("Ошибка разбора параметров JSON: "+e.message);
 					return;
 				}
 			}
@@ -10371,7 +10371,7 @@ Current version indicated by LITEVER below.
 				}
 			}).catch((error) => {
 				console.log("Error: " + error);
-				msgbox("The shared URL provided is invalid or expired.");
+				msgbox("Общедоступная ссылка недействительна или устарела.");
 			});
 			//purge url params
 			window.history.replaceState(null, null, window.location.pathname);
@@ -10400,7 +10400,7 @@ Current version indicated by LITEVER below.
 			avoidwelcome = true;
 			window.history.replaceState(null, null, window.location.pathname);
 			if (localsettings.persist_session && !safe_to_overwrite()) {
-				msgboxYesNo("You already have an existing persistent story. Do you want to overwrite it?","Overwrite Story Warning",()=>{
+				msgboxYesNo("Уже существует сохранённая история. Заменить её?","Предупреждение о замене истории",()=>{
 					localsettings.opmode = 4;
 					restart_new_game(false);
 					document.getElementById("input_text").value = foundQuery;
@@ -10455,7 +10455,7 @@ Current version indicated by LITEVER below.
 		fetch_horde_models((mdls) => {
 			//can we find the model that's used? if yes load it, otherwise load the first one
 			if (mdls.length == 0 && !localflag) {
-				msgbox("No models available. Unable to load.");
+				msgbox("Нет доступных моделей. Загрузка невозможна.");
 			}
 			else
 			{
@@ -11463,13 +11463,13 @@ Current version indicated by LITEVER below.
 			document.getElementById("shareastext").classList.remove("hidden");
 			cstoryjson = generate_compressed_story(localsettings.save_images,localsettings.export_settings,localsettings.export_settings);
 			console.log("Export Len: " + cstoryjson.length);
-			document.getElementById("sharecontainertitle").innerText = "Share Story as TextData";
+			document.getElementById("sharecontainertitle").innerText = "Поделиться историей как TextData";
 			document.getElementById("sharestorytext").innerHTML = "<p>"+cstoryjson+"</p>";
 		}
 		else if(sharetype==1) //url share
 		{
 			document.getElementById("shareasurl").classList.remove("hidden");
-			document.getElementById("sharecontainertitle").innerText = "Share Story as URL";
+			document.getElementById("sharecontainertitle").innerText = "Поделиться историей по URL";
 		}
 		else
 		{
@@ -11477,7 +11477,7 @@ Current version indicated by LITEVER below.
 			cstoryjson = share_plaintext();
 			cstoryjson = replaceAll(cstoryjson,"\n","<br>",false);
 			console.log("Export Len: " + cstoryjson.length);
-			document.getElementById("sharecontainertitle").innerText = "Share Story as Plaintext";
+			document.getElementById("sharecontainertitle").innerText = "Поделиться историей как текстом";
 			document.getElementById("sharestorytext").innerHTML = "<p>"+cstoryjson+"</p>";
 		}
 		document.getElementById("choosesharecontainer").classList.add("hidden");
@@ -11505,7 +11505,7 @@ Current version indicated by LITEVER below.
 		}
 		let cstoryjson = generate_compressed_story(localsettings.save_images,localsettings.export_settings,localsettings.export_settings);
 
-		msgboxYesNo("Really upload current story? This action cannot be undone.","Confirm Upload Story",()=>{
+		msgboxYesNo("Загрузить текущую историю на сервер? Отменить действие нельзя.","Подтверждение загрузки истории",()=>{
 			let expiry = document.getElementById("dpaste_duration").value;
 			console.log("Export Len: " + cstoryjson.length);
 			const params = new URLSearchParams();
@@ -11925,7 +11925,7 @@ Current version indicated by LITEVER below.
 					}
 					else if(to_groupchat)
 					{
-						msgbox("Could not import selected file as a group chat participant. Please select a KoboldAI save, Tavern character card, Risu card, or compatible Ooba character file.");
+						msgbox("Не удалось импортировать участника чата. Выберите сохранение KoboldAI, карточку Tavern или Risu либо совместимый файл Ooba.");
 					}
 					else if(new_loaded_storyobj.scenarioVersion>1 && new_loaded_storyobj.scenarioVersion<10)
 					{
@@ -11940,7 +11940,7 @@ Current version indicated by LITEVER below.
 						current_wi = load_aid_wi(new_loaded_storyobj);
 					}
 					else {
-						msgbox("Could not load selected json file. Does not appear to be a KoboldAI story or compatible format.");
+						msgbox("Не удалось загрузить JSON: файл не похож на сохранение KoboldAI или совместимый формат.");
 					}
 				}
 			} catch (e) {
@@ -11985,7 +11985,7 @@ Current version indicated by LITEVER below.
 
 					if(to_groupchat)
 					{
-						msgbox("Could not import selected file as a group chat participant. Please select a KoboldAI save, Tavern character card, Risu card, or compatible Ooba character file.");
+						msgbox("Не удалось импортировать участника чата. Выберите сохранение KoboldAI, карточку Tavern или Risu либо совместимый файл Ooba.");
 						return;
 					}
 
@@ -12026,7 +12026,7 @@ Current version indicated by LITEVER below.
 							true
 						);
 					} else {
-						msgbox("Could not load selected file. Is it valid?\n\nIf you are trying to attach files to the current session, please drop them into the input box instead.");
+						msgbox("Не удалось загрузить файл. Проверьте его формат.\n\nЧтобы прикрепить файл к текущему сеансу, перетащите его в поле ввода.");
 					}
 				}
 
@@ -12043,7 +12043,7 @@ Current version indicated by LITEVER below.
 	{
 		let input = document.getElementById("input_text");
 		if (!localsettings.no_warn_unsaved && (warn_unsaved || (input && input.value !== ""))) {
-			msgboxYesNo("Unsaved changes will be lost, proceed?", "Confirm Load", onProceed, null);
+			msgboxYesNo("Несохранённые изменения будут потеряны. Продолжить?", "Подтверждение загрузки", onProceed, null);
 		} else {
 			onProceed();
 		}
@@ -12804,7 +12804,7 @@ Current version indicated by LITEVER below.
 			//check if it's a world info only card, if so, do not restart game
 			if(combinedmem.trim()=="" && greeting=="" && has_tav_wi_check)
 			{
-				msgboxYesNo("Import World Info / Lorebook into TextDB?\n\nYes = TextDB Used\nNo = World Info Used\n\nIf unsure, select 'No'.","Import World Info / Lorebook Mode", ()=>{
+				msgboxYesNo("Импортировать сведения о мире / Lorebook в TextDB?\n\nДа — TextDB\nНет — сведения о мире\n\nЕсли не уверены, выберите «Нет».","Режим импорта сведений о мире", ()=>{
 					importLorebookAsTextDB(obj); //can't fail since same wi check is done beforehand
 					documentdb_data = document.getElementById("documentdb_data").value; //save to db
 				},()=>{
@@ -12864,7 +12864,7 @@ Current version indicated by LITEVER below.
 
 		if(localsettings.import_tavern_prompt)
 		{
-			msgboxYesNo("Import Character Card in Instruct Mode?\n\nYes = Instruct Mode Used\nNo = Chat Mode Used\n\nIf unsure, select 'No'.","Import Tavern Card Mode", ()=>{
+			msgboxYesNo("Импортировать карточку персонажа в режиме инструкций?\n\nДа — инструкции\nНет — чат\n\nЕсли не уверены, выберите «Нет».","Режим импорта карточки Tavern", ()=>{
 				load_tav_obj_confirm_p1(false);
 			},()=>{
 				load_tav_obj_confirm_p1(true);
@@ -13109,7 +13109,7 @@ Current version indicated by LITEVER below.
 
 		}else{
 			leave_multiplayer();
-			msgbox("Multiplayer is not available or not enabled on this backend","No Multiplayer Detected");
+			msgbox("Общий чат недоступен или отключён на этом сервере.","Общий чат не найден");
 		}
 	}
 
@@ -13163,11 +13163,11 @@ Current version indicated by LITEVER below.
 				}
 			}else{
 				leave_multiplayer();
-				msgbox("Multiplayer Error: " + JSON.stringify(vals)+"\n\nYou can reconnect by clicking 'Join Multiplayer'.","Disconnected from Multiplayer");
+				msgbox("Multiplayer Error: " + JSON.stringify(vals)+"\n\nYou can reconnect by clicking 'Join Multiplayer'.","Общий чат отключён");
 			}
 		}).catch(error => {
 			leave_multiplayer();
-			msgbox("Multiplayer Error: " + error + "\n\nYou can reconnect by clicking 'Join Multiplayer'.","Disconnected from Multiplayer");
+			msgbox("Multiplayer Error: " + error + "\n\nYou can reconnect by clicking 'Join Multiplayer'.","Общий чат отключён");
 			console.log("Failed to access multiplayer status: " + error);
 		});
 	}
@@ -13483,7 +13483,7 @@ Current version indicated by LITEVER below.
 				{
 					//can we find the model that's used? if yes load it, otherwise load the first one
 					if (mdls.length == 0) {
-						msgbox("No models available. Unable to load.");
+						msgbox("Нет доступных моделей. Загрузка невозможна.");
 					}
 					else
 					{
@@ -14331,7 +14331,7 @@ Current version indicated by LITEVER below.
 		{
 			lr += "\n\nResponse:\n" + last_response_streamlog;
 		}
-		msgbox(lr,"Last Request Info",false);
+		msgbox(lr,"Сведения о последнем запросе",false);
 	}
 	function show_last_logprobs()
 	{
@@ -14416,7 +14416,7 @@ Current version indicated by LITEVER below.
 		} else {
 			lastlogprobsstr = "Not Available";
 		}
-		msgbox(lastlogprobsstr,"Token Probability Viewer",true);
+		msgbox(lastlogprobsstr,"Вероятности токенов",true);
 	}
 
 	/* split: src/horde/workers.js */
@@ -15067,7 +15067,7 @@ Current version indicated by LITEVER below.
 							document.getElementById("logitbiastxtarea").value = JSON.stringify(dict, null, 2);
 						}
 					} catch (e) {
-						msgbox("Your inputs or logit bias JSON dictionary was not correctly formatted!");
+						msgbox("Неверный формат ввода или словаря смещений логитов JSON!");
 					}
 				});
 			}
@@ -15082,7 +15082,7 @@ Current version indicated by LITEVER below.
 						document.getElementById("logitbiastxtarea").value = JSON.stringify(dict, null, 2);
 					}
 				} catch (e) {
-					msgbox("Your inputs or logit bias JSON dictionary was not correctly formatted!");
+					msgbox("Неверный формат ввода или словаря смещений логитов JSON!");
 				}
 			}
 
@@ -15149,7 +15149,7 @@ Current version indicated by LITEVER below.
 		//hide msgbox ONLY
 		document.getElementById("msgboxcontainer").classList.add("hidden");
 	}
-	function msgbox(text, title="Error Encountered", isHtml=false, noBtn=false, onDoneFn=null) {
+	function msgbox(text, title="Возникла ошибка", isHtml=false, noBtn=false, onDoneFn=null) {
 		if (!text) { text = ""; }
 		if(isHtml)
 		{
@@ -15655,7 +15655,7 @@ Current version indicated by LITEVER below.
 
 		if(desired_claude_key=="")
 		{
-			msgbox("Claude requires an API key to fetch model list!");
+			msgbox("Для получения списка моделей Claude нужен ключ API!");
 			return;
 		}
 
@@ -15711,12 +15711,12 @@ Current version indicated by LITEVER below.
 				{
 					errmsg = data;
 				}
-				msgbox(JSON.stringify(errmsg),"Error Encountered",false,false);
+				msgbox(JSON.stringify(errmsg),"Возникла ошибка",false,false);
 			}
 		})
 		.catch(error => {
 			console.log("Error: " + error);
-			msgbox("Error: " + error,"Error Encountered",false,false,()=>{
+			msgbox("Error: " + error,"Возникла ошибка",false,false,()=>{
 				hide_msgbox();
 			});
 		});
@@ -15794,7 +15794,7 @@ Current version indicated by LITEVER below.
 		if (desired_oai_ep.toLowerCase().includes("googleapis.com") || desired_oai_ep.toLowerCase().includes("api.mistral.ai") || desired_oai_ep.toLowerCase().includes("api.x.ai")) {
 			if(desired_oai_key=="" || desired_oai_key==dummy_api_key)
 			{
-				msgbox("This API requires an API key to fetch model list!");
+				msgbox("Для получения списка моделей нужен ключ API!");
 				return;
 			}
 		}
@@ -15857,12 +15857,12 @@ Current version indicated by LITEVER below.
 				{
 					errmsg = data;
 				}
-				msgbox(JSON.stringify(errmsg),"Error Encountered",false,false);
+				msgbox(JSON.stringify(errmsg),"Возникла ошибка",false,false);
 			}
 		})
 		.catch(error => {
 			console.log("Error: " + error);
-			msgbox("Error: " + error,"Error Encountered",false,false,()=>{
+			msgbox("Error: " + error,"Возникла ошибка",false,false,()=>{
 				hide_msgbox();
 			});
 		});
@@ -15912,12 +15912,12 @@ Current version indicated by LITEVER below.
 			}
 			else
 			{
-				msgbox("Error fetching credit balance: " + JSON.stringify(data),"Error Encountered");
+				msgbox("Error fetching credit balance: " + JSON.stringify(data),"Возникла ошибка");
 			}
 		})
 		.catch(error => {
 			console.log("Error: " + error);
-			msgbox("Error fetching credit balance: " + error,"Error Encountered",false,false,()=>{
+			msgbox("Error fetching credit balance: " + error,"Возникла ошибка",false,false,()=>{
 				hide_msgbox();
 			});
 		});
@@ -16123,7 +16123,7 @@ Current version indicated by LITEVER below.
 		let key = document.getElementById("custom_oai_key").value.trim();
 		if(endpoint === "")
 		{
-			msgbox("Enter an OpenAI API URL before adding a favorite.", "Missing API URL");
+			msgbox("Введите URL OpenAI API перед добавлением в избранное.", "Не указан URL API");
 			return;
 		}
 		endpoint = transform_oai_ep(endpoint);
@@ -16140,13 +16140,13 @@ Current version indicated by LITEVER below.
 			let name = getInputBoxValue().trim();
 			if(name === "")
 			{
-				msgbox("Favorite name cannot be empty.", "Invalid Favorite Name");
+				msgbox("Имя избранного не может быть пустым.", "Некорректное имя");
 				return;
 			}
 			let favorites = get_oai_favorites();
 			if(favorites.some(favorite => favorite && favorite.name.toLowerCase() === name.toLowerCase()))
 			{
-				msgbox("A favorite with that name already exists.", "Duplicate Favorite Name");
+				msgbox("Запись с таким именем уже существует.", "Повторяющееся имя");
 				return;
 			}
 			favorites.push({name:name, endpoint:endpoint, key:key});
@@ -16164,7 +16164,7 @@ Current version indicated by LITEVER below.
 		{
 			return;
 		}
-		msgboxYesNo("Remove the favorite \"" + favorite.name + "\"?", "Remove API Favorite", () => {
+		msgboxYesNo("Remove the favorite \"" + favorite.name + "\"?", "Удалить избранный API", () => {
 			get_oai_favorites().splice(index, 1);
 			refresh_oai_favorites();
 			autosave();
@@ -16466,14 +16466,14 @@ Current version indicated by LITEVER below.
 					console.log(values);
 					let mdlname = values.result;
 					if (!mdlname) {
-						msgbox("Error at Custom KoboldAI Endpoint!<br><br>The custom endpoint failed to respond correctly.<br><br>You may wish to <a href='#' class='color_blueurl' onclick='hide_popups();force_allow_endpoint_selector();display_endpoint_container();'>try a different URL or API type</a>.","Error Encountered",true);
+						msgbox("Error at Custom KoboldAI Endpoint!<br><br>The custom endpoint failed to respond correctly.<br><br>You may wish to <a href='#' class='color_blueurl' onclick='hide_popups();force_allow_endpoint_selector();display_endpoint_container();'>try a different URL or API type</a>.","Возникла ошибка",true);
 
 						selected_models = [];
 						selected_workers = [];
 						custom_kobold_endpoint = "";
 						render_gametext();
 					} else if (mdlname == "ReadOnly") {
-						msgbox("The custom endpoint is working, but no model was loaded.\n\nPlease select and load a model and try again.");
+						msgbox("Сервер работает, но модель не загружена.\n\nВыберите и загрузите модель, затем повторите попытку.");
 						selected_models = [];
 						selected_workers = [];
 						custom_kobold_endpoint = "";
@@ -16689,21 +16689,21 @@ Current version indicated by LITEVER below.
 									}
 									else if(localflag && koboldcpp_has_txt2img && no_txt_model)
 									{
-										msgboxYesNo("This KoboldCpp instance seems to be running an Image Generation model without any Text Generation model loaded.\n\nWould you like to launch StableUI (Dedicated Image Generation WebUI bundled with KoboldCpp)?\n\nIf unsure, select 'Yes'.","Launch StableUI?", ()=>{
+										msgboxYesNo("This KoboldCpp instance seems to be running an Image Generation model without any Text Generation model loaded.\n\nWould you like to launch StableUI (Dedicated Image Generation WebUI bundled with KoboldCpp)?\n\nIf unsure, select 'Yes'.","Открыть StableUI?", ()=>{
 											go_to_stableui();
 										},()=>{
 										});
 									}
 									else if(localflag && (koboldcpp_has_musicgen||koboldcpp_has_tts) && no_txt_model)
 									{
-										msgboxYesNo("This KoboldCpp instance seems to be running an Music or Speech Generation model without any Text Generation model loaded.\n\nWould you like to launch MusicUI (Dedicated Audio Generation WebUI bundled with KoboldCpp)?\n\nIf unsure, select 'Yes'.","Launch MusicUI?", ()=>{
+										msgboxYesNo("This KoboldCpp instance seems to be running an Music or Speech Generation model without any Text Generation model loaded.\n\nWould you like to launch MusicUI (Dedicated Audio Generation WebUI bundled with KoboldCpp)?\n\nIf unsure, select 'Yes'.","Открыть MusicUI?", ()=>{
 											go_to_musicui();
 										},()=>{
 										});
 									}
 									else if(localflag && no_txt_model && !koboldcpp_has_txt2img && !koboldcpp_has_vision && !koboldcpp_has_whisper && !koboldcpp_has_tts && !is_using_kcpp_with_admin())
 									{
-										msgboxYesNo("This KoboldCpp instance has no models loaded. You can still use the WebUI to edit or view existing stories.<br><br>Would you like to connect to an external API service?","No Models Loaded",
+										msgboxYesNo("This KoboldCpp instance has no models loaded. You can still use the WebUI to edit or view existing stories.<br><br>Would you like to connect to an external API service?","Нет загруженных моделей",
 										()=>{
 											localflag = false;
 											hide_popups();
@@ -16760,7 +16760,7 @@ Current version indicated by LITEVER below.
 					{
 						const connectfailed = function()
 						{
-							msgbox("Failed to connect to Custom KoboldAI Endpoint!<br><br>Please check if KoboldAI is running at the url: " + desiredkoboldendpoint + "<br><br>You can also <a href='#' class='color_blueurl' onclick='hide_popups();force_allow_endpoint_selector();display_endpoint_container();'>try a different URL or API type</a>.","Error Encountered",true);
+							msgbox("Failed to connect to Custom KoboldAI Endpoint!<br><br>Please check if KoboldAI is running at the url: " + desiredkoboldendpoint + "<br><br>You can also <a href='#' class='color_blueurl' onclick='hide_popups();force_allow_endpoint_selector();display_endpoint_container();'>try a different URL or API type</a>.","Возникла ошибка",true);
 							selected_models = [];
 							selected_workers = [];
 							custom_kobold_endpoint = "";
@@ -17091,7 +17091,7 @@ Current version indicated by LITEVER below.
 				basecfgdropdown.remove(option);
 			}
 			var el = document.createElement("option");
-			el.textContent = "Base Config";
+			el.textContent = "Базовая конфигурация";
 			el.value = "";
 			basecfgdropdown.appendChild(el);
 			for(var i=0;i<dropdown.options.length;++i)
@@ -17113,7 +17113,7 @@ Current version indicated by LITEVER below.
 		let targetfile = document.getElementById("adminconfigdropdown").value;
 		if(!targetfile)
 		{
-			msgbox("No config file was selected.");
+			msgbox("Файл конфигурации не выбран.");
 			return;
 		}
 
@@ -17137,7 +17137,7 @@ Current version indicated by LITEVER below.
 		.then(values => {
 			let success = (values && values.success);
 			if (success) {
-				msgbox("KoboldCpp is now restarting!\n\nIt may take some time before the new instance is ready to use.\n\nYour browser should automatically refresh after a few moments...", "KoboldCpp Reload Started", false,true);
+				msgbox("KoboldCpp is now restarting!\n\nIt may take some time before the new instance is ready to use.\n\nYour browser should automatically refresh after a few moments...", "Перезапуск KoboldCpp начат", false,true);
 
 				setInterval(function () {
 					++adminrebootflag;
@@ -17164,7 +17164,7 @@ Current version indicated by LITEVER below.
 				}, 3000);
 
 			} else {
-				msgbox("The request to reload KoboldCpp with a new configuration failed!\n\nPlease check if the feature is enabled, the admin directory is set, and selected config and password are correct.", "KoboldCpp Reload Failed");
+				msgbox("The request to reload KoboldCpp with a new configuration failed!\n\nPlease check if the feature is enabled, the admin directory is set, and selected config and password are correct.", "Ошибка перезапуска KoboldCpp");
 			}
 		}).catch((error) => {
 			console.log("Error: " + error);
@@ -17394,7 +17394,7 @@ Current version indicated by LITEVER below.
 		}).catch((error)=>
 		{
 			console.error('Error:', error);
-			msgbox(`Unable to read saved data: ${error}`,"Save Failed");
+			msgbox(`Unable to read saved data: ${error}`,"Ошибка сохранения");
 		});
 	}
 	function corpo_save_location_changed()
@@ -17500,7 +17500,7 @@ Current version indicated by LITEVER below.
 						save_to_slot(slot,islocal,isscenario,false);
 					}else
 					{
-						msgbox("Unable to save - no space is available for a new save.","Save Storage Full");
+						msgbox("Не удалось сохранить: нет свободного места для нового сохранения.","Хранилище сохранений заполнено");
 					}
 				});
 			}
@@ -17570,7 +17570,7 @@ Current version indicated by LITEVER below.
 								populate_corpo_leftpanel();
 							}
 						}).catch((error)=>{
-							msgbox(`Save Error: ${error}`,"Save Failed");
+							msgbox(`Save Error: ${error}`,"Ошибка сохранения");
 						});
 					});
 				}
@@ -17611,7 +17611,7 @@ Current version indicated by LITEVER below.
 					.then((data) => {
 						if(!data.success)
 						{
-							msgbox(`Save Error: ${data.error}`,"Save Failed",false,false,()=>{
+							msgbox(`Save Error: ${data.error}`,"Ошибка сохранения",false,false,()=>{
 								if(showcontainer) display_saveloadcontainer();
 							});
 						}
@@ -17624,7 +17624,7 @@ Current version indicated by LITEVER below.
 					})
 					.catch((error) => {
 						console.error('Error:', error);
-						msgbox(`Save Error: ${error}`,"Save Failed",false,false,()=>{
+						msgbox(`Save Error: ${error}`,"Ошибка сохранения",false,false,()=>{
 							if(showcontainer) display_saveloadcontainer();
 						});
 					});
@@ -19002,7 +19002,7 @@ Current version indicated by LITEVER below.
 			msgboxYesNo(`Are you sure you want to delete the preset '${samplerpresets[found_idx].preset}'?`, "Delete Preset", () => {
 				p_select.removeChild(p_opt);
 				p_select.value = "9999";
-				document.getElementById("presetsdesc").innerText = "Custom settings with modified settings.";
+				document.getElementById("presetsdesc").innerText = "Пользовательские настройки с изменёнными параметрами.";
 				samplerpresets.splice(found_idx, 1);
 				store_samplerpresets();
 				validate_samplers(true);
@@ -19010,7 +19010,7 @@ Current version indicated by LITEVER below.
 				update_preset_btns();
 			}, () => {});
 		} else {
-			alert("Cannot delete a predefined preset.");
+			alert("Нельзя удалить предустановленный профиль.");
 		}
 	}
 
@@ -19067,7 +19067,7 @@ Current version indicated by LITEVER below.
 	function sampler_setting_tweaked() {
 		var p_select = document.getElementById("samplerpresets");
 		if (p_select.value == 9999) {
-			document.getElementById("presetsdesc").innerText = "Custom settings with modified settings.";
+			document.getElementById("presetsdesc").innerText = "Пользовательские настройки с изменёнными параметрами.";
 			return;
 		}
 		if (p_select.selectedIndex < 0 || p_select.selectedIndex >= p_select.options.length) {
@@ -19115,7 +19115,7 @@ Current version indicated by LITEVER below.
 			if(changed)
 			{
 				document.getElementById("samplerpresets").value = 9999;
-				document.getElementById("presetsdesc").innerText = "Custom settings with modified settings.";
+				document.getElementById("presetsdesc").innerText = "Пользовательские настройки с изменёнными параметрами.";
 				update_preset_btns();
 			}
 		}
@@ -19988,10 +19988,10 @@ Current version indicated by LITEVER below.
 
 		switch(document.getElementById('opmode').value)
 		{
-			case "1": document.getElementById("opmodedesc").innerText = "Let the AI co-write a story."; break;
-			case "2": document.getElementById("opmodedesc").innerText = "Participate in turn-based interactive adventures."; break;
-			case "3": document.getElementById("opmodedesc").innerText = "Roleplay with a virtual chatbot AI."; break;
-			case "4": document.getElementById("opmodedesc").innerText = "Give the AI instructions, questions, or tasks."; break;
+			case "1": document.getElementById("opmodedesc").innerText = "Совместное написание истории с ИИ."; break;
+			case "2": document.getElementById("opmodedesc").innerText = "Пошаговое интерактивное приключение."; break;
+			case "3": document.getElementById("opmodedesc").innerText = "Ролевая игра с виртуальным собеседником."; break;
+			case "4": document.getElementById("opmodedesc").innerText = "Давайте ИИ инструкции, вопросы или задания."; break;
 			default: document.getElementById("opmodedesc").innerText = ""; break;
 		}
 
@@ -20091,7 +20091,7 @@ Current version indicated by LITEVER below.
 	/* split: src/storage/compressed-story.js */
 	//triggers when loading from slot, or when loading from url share
 	function import_compressed_story_prompt_overwrite(compressed_story) {
-		msgboxYesNo("You already have an existing persistent story. Do you want to overwrite it?","Overwrite Story Warning",()=>{
+		msgboxYesNo("Уже существует сохранённая история. Заменить её?","Предупреждение о замене истории",()=>{
 			if (compressed_story && compressed_story != "") {
 				import_compressed_story(compressed_story,false);
 			}
@@ -21612,7 +21612,7 @@ Current version indicated by LITEVER below.
 		document.getElementById("addmediacontainer").classList.add("hidden");
 		document.getElementById("miccontainer").classList.remove("hidden");
 		document.getElementById("micrecbtn").classList.remove("bg_red");
-		document.getElementById("micrecbtn").innerText = "🎙️ Start Recording";
+		document.getElementById("micrecbtn").innerText = "🎙️ Начать запись";
 		captureMicRecording = false;
 		captureMicAborted = false;
 		captureMicChunks = [];
@@ -21633,7 +21633,7 @@ Current version indicated by LITEVER below.
 		if (!captureMicRecording) {
 			navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) { // Request microphone access
 				document.getElementById("micrecbtn").classList.add("bg_red");
-				document.getElementById("micrecbtn").innerText = "🛑 Stop Recording";
+				document.getElementById("micrecbtn").innerText = "🛑 Остановить запись";
 				captureMicAborted = false;
 				captureMicRecorder = new MediaRecorder(stream);
 				captureMicChunks = [];
@@ -24810,7 +24810,7 @@ Current version indicated by LITEVER below.
 							console.error("error occurred in Claude generation");
 							clear_poll_flags();
 							render_gametext();
-							msgbox("Error occurred during text generation: " + format_json_error(data));
+							msgbox("Ошибка генерации текста: " + format_json_error(data));
 							on_error_feedback();
 						}
 					})
@@ -24818,7 +24818,7 @@ Current version indicated by LITEVER below.
 						console.error('Error:', error);
 						clear_poll_flags();
 						render_gametext();
-						msgbox("Error while submitting prompt: " + error);
+						msgbox("Ошибка отправки запроса: " + error);
 						on_error_feedback();
 					});
 			}
@@ -24890,7 +24890,7 @@ Current version indicated by LITEVER below.
 							console.error("error occurred in Cohere generation");
 							clear_poll_flags();
 							render_gametext();
-							msgbox("Error occurred during text generation: " + format_json_error(data));
+							msgbox("Ошибка генерации текста: " + format_json_error(data));
 							on_error_feedback();
 						}
 					})
@@ -24898,7 +24898,7 @@ Current version indicated by LITEVER below.
 						console.error('Error:', error);
 						clear_poll_flags();
 						render_gametext();
-						msgbox("Error while submitting prompt: " + error);
+						msgbox("Ошибка отправки запроса: " + error);
 						on_error_feedback();
 					});
 			}
@@ -24967,7 +24967,7 @@ Current version indicated by LITEVER below.
 					console.error('Error:', error);
 					clear_poll_flags();
 					render_gametext();
-					msgbox("Error while submitting prompt: " + error);
+					msgbox("Ошибка отправки запроса: " + error);
 					on_error_feedback();
 				});
 		}
@@ -25595,7 +25595,7 @@ Current version indicated by LITEVER below.
 		}
 		else
 		{
-			document.getElementById("zoomedimgdesc").innerText = "No Saved Data";
+			document.getElementById("zoomedimgdesc").innerText = "Нет сохранённых данных";
 		}
 
 	}
@@ -27294,11 +27294,11 @@ Current version indicated by LITEVER below.
 				else if(!vals || vals.error)
 				{
 					leave_multiplayer();
-					msgbox("Disconnected from multiplayer due to bad response.\n\nYou can reconnect by clicking 'Join Multiplayer'.","Disconnected from Multiplayer");
+					msgbox("Disconnected from multiplayer due to bad response.\n\nYou can reconnect by clicking 'Join Multiplayer'.","Общий чат отключён");
 				}
 			}).catch(error => {
 				leave_multiplayer();
-				msgbox("Disconnected from multiplayer: " + error +"\n\nYou can reconnect by clicking 'Join Multiplayer'.","Disconnected from Multiplayer");
+				msgbox("Disconnected from multiplayer: " + error +"\n\nYou can reconnect by clicking 'Join Multiplayer'.","Общий чат отключён");
 				console.log("Failed to access multiplayer status: " + error);
 			});
 		}
@@ -31503,7 +31503,7 @@ Current version indicated by LITEVER below.
 		}
 		let currname = is_self?localsettings.chatname:grouplist[index];
 		document.getElementById("groupchataestheticcontainer").classList.remove("hidden");
-		document.getElementById("groupchataesthetictitle").innerText = "Participant Aesthetics - " + currname;
+		document.getElementById("groupchataesthetictitle").innerText = "Оформление участника — " + currname;
 		let portrait = get_groupchat_portrait(currname,is_self);
 		if(is_self)
 		{
@@ -33549,7 +33549,7 @@ Current version indicated by LITEVER below.
 				<div class="settinglabel" style="padding: 4px;">Automatically search and include relevant snippets from a text document or history. Can cause context reprocessing, ensure sufficient context size and speed.</div>
 				<div class="settinglabel" style="padding: 4px;">
 					<div class="justifyleft" title="Выбрать движок TextDB">Выбрать движок TextDB <span class="helpicon">?
-						<span class="helptext">Disabled does not use TextDB. Local TextDB does all searches directly in browser with strings. KoboldCpp Embeddings relies on a loaded Kcpp Embeddings model to generate embeddings. OpenAI Embeddings uses a remote OpenAI API to generate embeddings.</span></span></div>
+						<span class="helptext">Отключено — TextDB не используется. Local TextDB ищет строки прямо в браузере. KoboldCpp Embeddings использует загруженную модель эмбеддингов, OpenAI Embeddings — удалённый API.</span></span></div>
 					<select title="Выбрать движок TextDB" style="width:150px;" class="form-control push-right" onchange="toggle_documentdb_provider()" id="documentdb_provider">
 						<option value="0">Disabled</option>
 						<option value="1">Local TextDB</option>
@@ -33571,8 +33571,8 @@ Current version indicated by LITEVER below.
 
 				<div class="settinglabel" style="padding: 4px;">
 					<div class="justifyleft" title="Добавить документ в TextDB">Добавить документ в TextDB <span class="helpicon">?
-						<span class="helptext">Tries to extract the text from the document, adding (or overwriting) an existing document in the TextDB with the same name.</span></span></div>
-					<button title="Add Document to TextDB" class="btn btn-primary push-right" onclick="addDocumentToTextDB()" style="font-size:12px;">Добавить документ в TextDB</button>
+						<span class="helptext">Извлекает текст документа и добавляет его в TextDB или заменяет документ с тем же именем.</span></span></div>
+					<button title="Добавить документ в TextDB" class="btn btn-primary push-right" onclick="addDocumentToTextDB()" style="font-size:12px;">Добавить документ в TextDB</button>
 				</div>
 
 				<div class="settinglabel" style="padding: 4px;">
@@ -33817,7 +33817,7 @@ Current version indicated by LITEVER below.
 						</div>
 						<div class="settinglabel">
 							<div class="justifyleft">Продолжать сообщения пользователя <span class="helpicon">?<span
-								class="helptext">In instruct mode, allows the AI to continue generating the user's turn when pressing Generate More.</span></span></div>
+								class="helptext">В режиме инструкций позволяет ИИ продолжить сообщение пользователя по кнопке продолжения генерации.</span></span></div>
 							<input title="Старый формат сохранения" type="checkbox" id="allow_continue_user_turn" class="push-right">
 						</div>
 						<div class="settinglabel">
@@ -34588,7 +34588,7 @@ Current version indicated by LITEVER below.
 					<div class="settingitem wide">
 						<h3>Вывод аудио</h3>
 						<div class="settinglabel">
-							<div class="justifyleft">Синтез речи <span class="helpicon">?<span class="helptext">Enable Text-To-Speech to have your story or chat automatically read to you. You can also generate audio clips with this enabled in the Add File menu.</span></span></div>
+							<div class="justifyleft">Синтез речи <span class="helpicon">?<span class="helptext">Включает автоматическое озвучивание истории или чата. Также позволяет создавать аудиоклипы через меню добавления файлов.</span></span></div>
 							<div class="push-right">
 							<select title="Text To Speech" class="form-control" id="ttsselect" onchange="toggle_tts_mode()">
 								<option value="0">Off</option>
@@ -35031,8 +35031,8 @@ Current version indicated by LITEVER below.
 						</div>
 						<div class="settinglabel">
 							<div class="justifyleft">Включить интернет-поиск <span class="helpicon">?<span
-								class="helptext">Search the Web for relevant information when using instruct mode. Requires WebSearch enabled KoboldCpp.</span></span></div>
-							<input title="Enable WebSearch" type="checkbox" id="websearch_enabled" style="margin:0px 0 0 auto;">
+								class="helptext">Ищет информацию в интернете в режиме инструкций. Требуется включить интернет-поиск в KoboldCpp.</span></span></div>
+							<input title="Включить интернет-поиск" type="checkbox" id="websearch_enabled" style="margin:0px 0 0 auto;">
 						</div>
 						<div class="settinglabel">
 							<div class="justifyleft">Несколько проходов поиска <span class="helpicon">?<span
@@ -35800,7 +35800,7 @@ Current version indicated by LITEVER below.
 				</div>
 				<div class="hidden" id="usegeminiwebbox">
 					<input type="checkbox" title="Use Gemini WebSearch" id="usegeminiweb">
-					<div class="box-label">Use WebSearch</div>
+					<div class="box-label">Использовать интернет-поиск</div>
 				</div>
 				<div class="oai-control-row oai-mode-row">
 					<label class="oai-control" for="useoaichatcompl">Режим<select class="form-control" style="height:22px; font-size:10px; padding:3px 5px; width:130px" id="useoaichatcompl" title="OpenAI API Type" onchange="toggleoaichatcompl()">
@@ -35920,7 +35920,7 @@ Current version indicated by LITEVER below.
 				<span class="color_green" style="font-weight: bold;">Please input Cohere API Key.</span><br><br>
 				<input class="form-control" type="password" id="custom_cohere_key" placeholder="Cohere API Key (Required)" value="" onfocus="focus_api_keys()" onblur="blur_api_keys()"><br>
 				<input type="checkbox" title="Use Cohere WebSearch" id="usecohereweb">
-				<div class="box-label">Use WebSearch</div>
+				<div class="box-label">Использовать интернет-поиск</div>
 				<input type="checkbox" title="Use Cohere Preamble" id="useocoherepreamble" onchange="togglecoherepreamble()">
 				<div class="box-label">Use Preamble</div>
 
@@ -35964,7 +35964,7 @@ Current version indicated by LITEVER below.
 				<b class="color_white" style="padding: 5px;">Change Loaded Model / Config:</b><br>
 				<div class="color_white" style="padding: 5px;">
 					<div style="padding-top:3px">
-					Select Base Config (optional): <select title="Base Config" style="padding:4px; width:100%" class="form-control" id="adminbaseconfigdropdown">
+					Select Base Config (optional): <select title="Базовая конфигурация" style="padding:4px; width:100%" class="form-control" id="adminbaseconfigdropdown">
 					</select>
 					</div>
 					<div style="padding-top:3px">
@@ -36025,7 +36025,7 @@ Current version indicated by LITEVER below.
 				<table style="width:90%; margin:8px auto;">
 				<tr><td><span style="vertical-align: middle;">Main Story</span></td><td><input type="checkbox" id="advset_mainstory" style=" vertical-align: top;" checked></td></tr>
 				<tr><td><span style="vertical-align: middle;">Memory and Author's Note</span></td><td><input type="checkbox" id="advset_memanote" style=" vertical-align: top;" checked></td></tr>
-				<tr><td><span style="vertical-align: middle;">World Info and TextDB</span></td><td><input type="checkbox" id="advset_worldinfo" style=" vertical-align: top;" checked></td></tr>
+				<tr><td><span style="vertical-align: middle;">Сведения о мире и TextDB</span></td><td><input type="checkbox" id="advset_worldinfo" style=" vertical-align: top;" checked></td></tr>
 				<tr><td><span style="vertical-align: middle;">Tokens and Regex Settings</span></td><td><input type="checkbox" id="advset_tokens" style=" vertical-align: top;" checked></td></tr>
 				<tr><td><span style="vertical-align: middle;">General Settings</span></td><td><input type="checkbox" id="advset_gensettings" style=" vertical-align: top;" checked></td></tr>
 				<tr><td><span style="vertical-align: middle;">Aesthetic Settings</span></td><td><input type="checkbox" id="advset_aessettings" style=" vertical-align: top;" checked></td></tr>
@@ -36292,7 +36292,7 @@ Current version indicated by LITEVER below.
 				Capture From <button type="button" class="btn btn-primary" onclick="add_img_btn_webcam()">Camera</button> <button type="button" class="btn btn-primary" onclick="add_img_btn_mic()">Microphone</button>
 			</div>
 			<div class="menutext">
-				<button type="button" class="btn btn-primary" onclick="add_img_btn_upload()">Upload a File (Image / Audio)</button>
+				<button type="button" class="btn btn-primary" onclick="add_img_btn_upload()">Загрузить файл (изображение / аудио)</button>
 			</div>
 			<div class="menutext">
 				<button type="button" class="btn btn-primary" onclick="add_img_btn_paste()">Drag Drop / Paste from Clipboard</button>
