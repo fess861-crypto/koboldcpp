@@ -21340,7 +21340,7 @@ Current version indicated by LITEVER below.
 			}
 			return;
 		}
-		inputBoxOkCancel("Enter a custom prompt to generate an image with.","Generate Image Manually","","Enter a Prompt",()=>{
+		inputBoxOkCancel("Введите запрос для генерации изображения.","Создать изображение вручную","","Введите запрос",()=>{
 			let userinput = getInputBoxValue();
 			if(userinput.trim()!="")
 			{
@@ -33140,20 +33140,20 @@ Current version indicated by LITEVER below.
 			</div>
 			<div class="menutext">
 				<div style="padding-bottom: 6px;">
-					Welcome to KoboldAI Lite!<br>Pick a UI Style to get started. You can always change it later in the Settings menu.
+					Добро пожаловать в KoboldAI Lite!<br>Выберите оформление. Позже его можно сменить в настройках.
 				</div>
 				<div class="welcome-theme-selector">
 					<div class="welcome-theme-option">
 						<label><div class="welcome-theme-image welcomeimg1"></div>
-						<input onchange="select_welcome_ui()" type="radio" title="Classic UI Theme" name="welcometheme" value="0" checked> Классический интерфейс </label>
+						<input onchange="select_welcome_ui()" type="radio" title="Классическое оформление" name="welcometheme" value="0" checked> Классический интерфейс </label>
 					</div>
 					<div class="welcome-theme-option">
 						<label><div class="welcome-theme-image welcomeimg2"></div>
-						<input onchange="select_welcome_ui()" type="radio" title="Aesthetic UI Theme" name="welcometheme" value="2"> Современный интерфейс </label>
+						<input onchange="select_welcome_ui()" type="radio" title="Эстетичное оформление" name="welcometheme" value="2"> Современный интерфейс </label>
 					</div>
 					<div class="welcome-theme-option">
 						<label><div class="welcome-theme-image welcomeimg3"></div>
-						<input onchange="select_welcome_ui()" type="radio" title="Corpo UI Theme" name="welcometheme" value="3"> Деловой интерфейс </label>
+						<input onchange="select_welcome_ui()" type="radio" title="Оформление Corpo" name="welcometheme" value="3"> Деловой интерфейс </label>
 					</div>
 				</div>
 
@@ -33161,7 +33161,7 @@ Current version indicated by LITEVER below.
 					<p class="color_lightgray" id="welcomeuidesc"></p>
 					<p>Также можно <a href="#" class="color_blueurl" onclick="close_welcome_panel(false);load_file_button()">Загрузить сохранение</a> or <a href="#" class="color_blueurl" onclick="close_welcome_panel(false);display_scenarios()">Быстрый старт сценария</a></p>
 					<p class="hidden" id="links_to_other_uis2">
-						Or, launch a different WebUI<br>
+						Или откройте другой веб-интерфейс<br>
 						[ <a href="#" class="color_blueurl" onclick="go_to_lcppui()">Открыть llama.cpp UI</a> |
 						<a href="#" class="color_blueurl" onclick="go_to_stableui()">Открыть StableUI</a> |
 						<a href="#" class="color_blueurl" onclick="go_to_musicui()">Открыть MusicUI</a> ]
@@ -33182,7 +33182,7 @@ Current version indicated by LITEVER below.
 		<!-- split: src/ui/top-menu/top-menu.html -->
 		<div id="topmenu" class="topmenu">
 			<div style="width: 100%;">
-				<button title="Main Menu Options" class="navtoggler mainnav" type="button" onclick="toggleTopNav()">
+				<button title="Параметры главного меню" class="navtoggler mainnav" type="button" onclick="toggleTopNav()">
 					<span class="navbar-button-bar"></span>
 					<span class="navbar-button-bar"></span>
 					<span class="navbar-button-bar"></span>
@@ -33256,14 +33256,14 @@ Current version indicated by LITEVER below.
 				<!-- split: src/wordsearch/wordsearch-panel.html -->
 				<div class="hidden" id="wordsearch_panel" style="flex:250px">
 					<div style="display:flex; padding:6px">
-					<input title="Word Search Input" class="form-control menuinput_inline" style="width: calc(100% - 34px); margin-right:2px;" type="text" placeholder="WordSearch" value="" onkeyup="trigger_wordsearch_candidates_key();" id="wordsearch_input">
-					<button title="Perform WordSearch" type="button" class="btn btn-primary" style="width:30px;padding:4px 4px;" onclick="trigger_wordsearch_candidates();">🔎</button>
+					<input title="Текст для поиска" class="form-control menuinput_inline" style="width: calc(100% - 34px); margin-right:2px;" type="text" placeholder="Поиск слов" value="" onkeyup="trigger_wordsearch_candidates_key();" id="wordsearch_input">
+					<button title="Найти слова" type="button" class="btn btn-primary" style="width:30px;padding:4px 4px;" onclick="trigger_wordsearch_candidates();">🔎</button>
 					</div>
 					<div style="display:flex; padding:6px">
 					<p style="margin-right:6px">Сортировка: </p>
-					<select title="Sort" style="padding:2px; font-size:14px; height:24px; width: calc(100% - 50px);" class="form-control" id="wordsearch_sort">
-						<option value="0">Frequency</option>
-						<option value="1">Alphabetical</option>
+					<select title="Сортировка" style="padding:2px; font-size:14px; height:24px; width: calc(100% - 50px);" class="form-control" id="wordsearch_sort">
+						<option value="0">По частоте</option>
+						<option value="1">По алфавиту</option>
 					</select>
 					</div>
 					<div id="wordsearch_results" style="height:calc(100% - 98px);overflow-y: auto;"></div>
@@ -33292,11 +33292,11 @@ Current version indicated by LITEVER below.
 		<div>
 			<div id="inputrow">
 				<div style="position: relative; padding-right: 4px;">
-					<button title="Toggle Adventure Mode" type="button" class="btn btn-primary hidden mainnav" style="line-height: 1.2; padding: 2px 6px;" id="btnmode_adventure" onclick="btn_adventure_mode()">
+					<button title="Переключить режим приключений" type="button" class="btn btn-primary hidden mainnav" style="line-height: 1.2; padding: 2px 6px;" id="btnmode_adventure" onclick="btn_adventure_mode()">
 						<img id="adventure_mode_img" class="input_story">
 						<br><b id="adventure_mode_txt" style="font-size: 10px;">История</b>
 					</button>
-					<button title="Show Groupchat Selection" type="button" class="btn btn-primary mainnav actbtnbtm" style="line-height: 1.2; padding: 2px 6px;" id="btnmode_chat" onclick="show_groupchat_select()">
+					<button title="Показать выбор участников чата" type="button" class="btn btn-primary mainnav actbtnbtm" style="line-height: 1.2; padding: 2px 6px;" id="btnmode_chat" onclick="show_groupchat_select()">
 						<img class="input_chat">
 						<br><b style="font-size: 10px;">Группа</b>
 					</button>
@@ -33308,7 +33308,7 @@ Current version indicated by LITEVER below.
 				<div style="position: relative; padding-right: 2px;">
 					<button type="button" class="btn btn-primary wait mainnav actbtnbtm" id="btnsend" disabled
 						onclick="submit_generation_button(false)" onpointerdown="ptt_start()" onpointerup="ptt_end()">Загрузка</button>
-						<a href="#" id="abortgen" class="hidden bg_black mainnav" style="text-align: center;color: #ffaaaa;" onclick="abort_generation()"><b style="display: block;">[ABORT]</b></a>
+						<a href="#" id="abortgen" class="hidden bg_black mainnav" style="text-align: center;color: #ffaaaa;" onclick="abort_generation()"><b style="display: block;">[ПРЕРВАТЬ]</b></a>
 						<span id="searchingtxt" class="hidden bg_black mainnav" style="text-align: center;color: #49a8e4; font-size: 9px;"><b style="display: block;">Поиск в интернете...</b></span>
 				</div>
 			</div>
@@ -33341,8 +33341,8 @@ Current version indicated by LITEVER below.
 
 				<div class="cht_inp_hold_outer">
 					<div class="cht_inp_hold">
-					<button title="Show Groupchat Selection" onclick="show_groupchat_select()" id="chat_btnmode_chat" class="chat_btnmode_chat hidden mainnav" type="button"></button>
-					<button title="Toggle Adventure Mode" onclick="btn_adventure_mode()" id="chat_btnmode_adventure" class="chat_btnmode_adventure actionmode hidden mainnav" type="button"></button>
+					<button title="Показать выбор участников чата" onclick="show_groupchat_select()" id="chat_btnmode_chat" class="chat_btnmode_chat hidden mainnav" type="button"></button>
+					<button title="Переключить режим приключений" onclick="btn_adventure_mode()" id="chat_btnmode_adventure" class="chat_btnmode_adventure actionmode hidden mainnav" type="button"></button>
 					<div id="cht_inp_bg" class="cht_inp_bg">
 					<div class="cht_inp_bg_inner" id="cht_inp_lengthtester" style="white-space: nowrap; visibility: hidden; height: 0px; position:absolute; width: auto;"></div>
 					<textarea title="Ввод пользователя" class="cht_inp_bg_inner mainnav" id="cht_inp" name="chtchtinp"  role="presentation" autocomplete="noppynop" spellcheck="true" rows="1" wrap="on" placeholder="Введите сообщение" oninput="update_submit_button();chat_resize_input();" onpaste="return img_paste_event(event)" onkeypress="return chat_handle_typing(event)"></textarea>
@@ -33363,15 +33363,15 @@ Current version indicated by LITEVER below.
 		<div id="corpointerface" class="hidden">
 			<div class="corpostyle">
 				<div id="corpo_leftpanel" class="corpoleftpanel">
-					<button title="Hide Corpo Side Panel" class="corpo_leftpanel_close mainnav" onclick="show_corpo_leftpanel(false)">&times;</button>
+					<button title="Скрыть боковую панель Corpo" class="corpo_leftpanel_close mainnav" onclick="show_corpo_leftpanel(false)">&times;</button>
 					<div id="corpoleftpanelitems" class="corpoleftpanelitems">
 					<div class="corpoleftpanelitemstopper" id="corpoleftpanelitemstopper"></div>
 					<div style="display:flex;align-items:center;gap:6px;margin:12px 4px 2px 8px;">
 						<div style="font-size:var(--main_font_size);font-weight:600;line-height:1.1;white-space:nowrap;">Сохранить / загрузить</div>
 						<select title="Выбрать место сохранения" class="form-control" id="corposavelocationdropdown" onchange="corpo_save_location_changed()" style="width:auto;height:24px;margin-left:auto;font-size:var(--main_font_size);padding:1px 4px;">
-							<option value="1">Local</option>
-							<option value="2" id="corpokcppsaveavailable" hidden disabled>Server</option>
-							<option value="3">Scenario</option>
+							<option value="1">Локально</option>
+							<option value="2" id="corpokcppsaveavailable" hidden disabled>Сервер</option>
+							<option value="3">Сценарий</option>
 						</select>
 						<button type="button" title="Начать новый сеанс" aria-label="Начать новый сеанс" class="btn btn-primary bg_green mainnav" onclick="closeTopNav();display_newgame()" style="width:24px;height:24px;padding:0;margin-left:6px;font-size:18px;font-weight:bold;line-height:20px;flex:0 0 24px;">+</button>
 					</div>
@@ -33383,7 +33383,7 @@ Current version indicated by LITEVER below.
 					</div>
 					</div>
 				</div>
-				<button title="Show Corpo Side Panel" class="corpo_leftpanel_open mainnav" onclick="show_corpo_leftpanel(true)"><div class="corpo_arrow_right"></div></button>
+				<button title="Показать боковую панель Corpo" class="corpo_leftpanel_open mainnav" onclick="show_corpo_leftpanel(true)"><div class="corpo_arrow_right"></div></button>
 				<div id="corporightpanel" class="corporightpanel">
 					<div style="height:100%" id="corpo_welcome"></div>
 					<div id="corpostylemain" class="corpostylemain">
@@ -33438,13 +33438,13 @@ Current version indicated by LITEVER below.
 			<div class="context_tab_container" id="memory_tab_container">
 				<div class="settinglabel">
 					<span class="justifyleft">Память <span class="helpicon">?<span
-						class="helptext">Put the information you want the AI to always remember. It will be inserted into the top of every request sent to the AI. Placeholder tags can be used.</span></span>
+						class="helptext">Введите сведения, которые модель должна помнить. Этот текст добавляется в начало каждого запроса. Подстановочные теги поддерживаются.</span></span>
 						<button type="button" class="btn btn-primary" style="margin-left:4px;" onclick="memory_add_instruction()">Добавить инструкцию</button>
 					</span>
 					<span class="justifyright push-right" >
 						<div class="settinglabel">
-							<div class="justifyleft" title="Add newline after injecting memory text">Перенос строки после памяти </div>
-						<input type="checkbox" title="Add Newline After Memory" id="newlineaftermemory" style="margin:0px 0px 0px 3px;" checked>
+							<div class="justifyleft" title="Добавлять перенос строки после текста памяти">Перенос строки после памяти </div>
+						<input type="checkbox" title="Перенос строки после памяти" id="newlineaftermemory" style="margin:0px 0px 0px 3px;" checked>
 						</div>
 					</span>
 				</div>
@@ -33452,7 +33452,7 @@ Current version indicated by LITEVER below.
 					placeholder="Память, отправляемая с каждым запросом ИИ."></textarea>
 				<div class="settinglabel">
 					<div class="justifyleft"><br>Заметка автора <span class="helpicon">?<span
-						class="helptext">Similar to Memory, but inserted near the end of the text instead of the start. A good way to control the mood/behavior of the AI.</span></span></div>
+						class="helptext">Как память, но добавляется ближе к концу контекста. Помогает задать тон и поведение модели.</span></span></div>
 					<span class="justifyright push-right" >
 						<button type="button" class="btn btn-primary" style="margin-top:3px;" id="btnnotes" onclick="set_personal_notes()">Заметки</button>
 						<button type="button" class="btn btn-primary" style="margin-top:3px;" id="btnautogenmem" onclick="autogenerate_summary_memory()">Автосоздание памяти</button>
@@ -33465,17 +33465,17 @@ Current version indicated by LITEVER below.
 					<span class="justifyleft">Шаблон заметки автора <span class="helpicon">?<span
 						class="helptext">A placeholder, will be inserted with the author's note replacing the &lt;|&gt;. You generally don't need to change this.</span></span></span>
 					<span class="justifyright push-right" >Сила заметки <span class="helpicon">?<span
-							class="helptext">Controls how far back to insert the Author's Note. Notes injected closer to the end have a stronger effect.</span></span>
+							class="helptext">Задаёт место заметки автора в контексте. Чем ближе к концу, тем сильнее её влияние.</span></span>
 					</span>
 				</div>
 				<div style="display: flex; column-gap: 4px;">
 				<input title="Шаблон заметки автора" class="form-control menuinput_inline" type="text"
 					placeholder="(the &lt;|&gt; will be replaced with the Author's Note text)" value="" id="anotetemplate">
-					<select title="Author's Note Strength" style="padding:4px; display: inline;	width: 94px; padding: 6px 3px;" class="form-control" id="anote_strength">
-						<option value="480">Weak</option>
-						<option value="320">Medium</option>
-						<option value="160">Strong</option>
-						<option value="0">Immediate</option>
+					<select title="Сила заметки автора" style="padding:4px; display: inline;	width: 94px; padding: 6px 3px;" class="form-control" id="anote_strength">
+						<option value="480">Слабая</option>
+						<option value="320">Средняя</option>
+						<option value="160">Сильная</option>
+						<option value="0">В самом конце</option>
 					</select>
 				</div>
 			</div>
@@ -33489,7 +33489,7 @@ Current version indicated by LITEVER below.
 				<span class="helpicon" style="margin:2px;margin-top:5px;margin-bottom:5px;">?<span
 					class="helptext">WorldInfo Groups can be used to segment data, e.g. entries for a specific place, person or event. Each entire group can be toggled on/off on demand.</span></span>
 				<span class="justifyright push-right">
-				<button type="button" style="padding:4px;margin:2px;margin-top:4px;margin-bottom:4px;" class="btn bluebtn widelbtn" id="wiadd" onclick="add_wi()">[+Entry]</button>
+				<button type="button" style="padding:4px;margin:2px;margin-top:4px;margin-bottom:4px;" class="btn bluebtn widelbtn" id="wiadd" onclick="add_wi()">[+Запись]</button>
 				</span>
 				</div>
 				<div class="wilist" id="wilist">
@@ -33497,32 +33497,32 @@ Current version indicated by LITEVER below.
 
 				<div style="float:right;">
 					<div class="settinglabel">
-						<button type="button" class="btn purplebtn widelbtn" style="padding:4px;margin:2px;margin-top:4px;margin-bottom:4px;font-size:8px" onclick="wi_group_export()">[Edit Group]</button>
-						<button type="button" class="btn purplebtn widelbtn" style="padding:4px;margin:2px;margin-top:4px;margin-bottom:4px;font-size:8px" onclick="export_wi_to_file()">[Export All]</button>
-						<button type="button" class="btn purplebtn widelbtn" style="padding:4px;margin:2px;margin-top:4px;margin-bottom:4px;font-size:8px" onclick="import_wi_from_file()">[Import All]</button>
+						<button type="button" class="btn purplebtn widelbtn" style="padding:4px;margin:2px;margin-top:4px;margin-bottom:4px;font-size:8px" onclick="wi_group_export()">[Изменить группу]</button>
+						<button type="button" class="btn purplebtn widelbtn" style="padding:4px;margin:2px;margin-top:4px;margin-bottom:4px;font-size:8px" onclick="export_wi_to_file()">[Экспортировать всё]</button>
+						<button type="button" class="btn purplebtn widelbtn" style="padding:4px;margin:2px;margin-top:4px;margin-bottom:4px;font-size:8px" onclick="import_wi_from_file()">[Импортировать всё]</button>
 					</div>
 					<div style="float:right;">
 						<div class="settinglabel" style="padding: 4px;">
 							<div class="justifyleft" title="Toggles all entries in entire group on/off">Переключить группу </div>
-							<input title="Toggle Entire Group" type="checkbox" id="toggle_wi_group" style="margin:0px 0px 0px 3px;" onchange="toggle_wi_group_enabled()" checked>
+							<input title="Включить или выключить всю группу" type="checkbox" id="toggle_wi_group" style="margin:0px 0px 0px 3px;" onchange="toggle_wi_group_enabled()" checked>
 						</div>
-						<input title="World Info Quick Search" class="settinglabel miniinput" style="margin: 3px; width: 110px;" type="text" placeholder="Быстрый поиск" value="" id="wiquicksearch" oninput="wi_quick_search()">
+						<input title="Быстрый поиск по сведениям о мире" class="settinglabel miniinput" style="margin: 3px; width: 110px;" type="text" placeholder="Быстрый поиск" value="" id="wiquicksearch" oninput="wi_quick_search()">
 					</div>
 				</div>
 
 				<div class="settinglabel" style="padding: 4px;">
 					<div class="justifyleft">Место вставки сведений <span class="helpicon">?<span
 						class="helptext">Определяет место вставки сведений о мире.</span></span></div>
-				<select title="World Info Insert Location" style="margin:0px 4px 0; width:120px;" class="form-control" id="wi_insertlocation">
-					<option value="0">After Memory</option>
-					<option value="1">Before A/N</option>
+				<select title="Куда добавлять сведения о мире" style="margin:0px 4px 0; width:120px;" class="form-control" id="wi_insertlocation">
+					<option value="0">После памяти</option>
+					<option value="1">Перед заметкой автора</option>
 				</select></div>
 
 				<div class="settinglabel" style="padding: 4px;">
 					<div class="justifyleft">Глубина поиска сведений <span class="helpicon">?<span
 						class="helptext">Определяет глубину поиска ключей сведений о мире в тексте.</span></span></div>
-				<select title="World Info Search Depth" style="margin:0px 4px 0; width:120px;" class="form-control" id="wi_searchdepth">
-					<option value="0">Full Context</option>
+				<select title="Глубина поиска сведений о мире" style="margin:0px 4px 0; width:120px;" class="form-control" id="wi_searchdepth">
+					<option value="0">Весь контекст</option>
 					<option value="16384">Last 16384</option>
 					<option value="8192">Last 8192</option>
 					<option value="4096">Last 4096</option>
@@ -33534,39 +33534,39 @@ Current version indicated by LITEVER below.
 
 				<div class="settinglabel" style="padding: 4px;">
 					<div class="justifyleft">Учитывать регистр <span class="helpicon">?<span class="helptext">Определяет, учитывается ли регистр при поиске ключей.</span></span></div>
-					<input title="World Info Case Sensitive" type="checkbox" id="case_sensitive_wi" style="margin:0px 0px 0px 3px;">
+					<input title="Учитывать регистр" type="checkbox" id="case_sensitive_wi" style="margin:0px 0px 0px 3px;">
 				</div>
 
 				<div class="settinglabel" style="padding: 4px;">
 					<div class="justifyleft">Только целые слова <span class="helpicon">?<span class="helptext">If enabled, single-word keys only match whole words (e.g. 'Ward' won't match 'toward'). Multi-word keys still match anywhere. Not recommended for languages that attach prefixes to words or don't use spaces.</span></span></div>
-					<input title="World Info Match Whole Words" type="checkbox" id="whole_words_wi" style="margin:0px 0px 0px 3px;">
+					<input title="Только целые слова" type="checkbox" id="whole_words_wi" style="margin:0px 0px 0px 3px;">
 				</div>
 			</div>
 			<!-- /split: src/world-info/world-info-tab.html -->
 
 			<!-- split: src/textdb/textdb-tab.html -->
 			<div class="context_tab_container" id="documentdb_tab_container">
-				<div class="settinglabel" style="padding: 4px;">Automatically search and include relevant snippets from a text document or history. Can cause context reprocessing, ensure sufficient context size and speed.</div>
+				<div class="settinglabel" style="padding: 4px;">Автоматически подставляет подходящие фрагменты документа или истории. Может потребоваться повторная обработка контекста.</div>
 				<div class="settinglabel" style="padding: 4px;">
 					<div class="justifyleft" title="Выбрать движок TextDB">Выбрать движок TextDB <span class="helpicon">?
 						<span class="helptext">Отключено — TextDB не используется. Local TextDB ищет строки прямо в браузере. KoboldCpp Embeddings использует загруженную модель эмбеддингов, OpenAI Embeddings — удалённый API.</span></span></div>
 					<select title="Выбрать движок TextDB" style="width:150px;" class="form-control push-right" onchange="toggle_documentdb_provider()" id="documentdb_provider">
-						<option value="0">Disabled</option>
-						<option value="1">Local TextDB</option>
-						<option value="2">KoboldCpp Embeddings</option>
-						<option value="3">OpenAI API Embeddings</option>
+						<option value="0">Выключено</option>
+						<option value="1">Локальная текстовая база</option>
+						<option value="2">Эмбеддинги KoboldCpp</option>
+						<option value="3">Эмбеддинги через API OpenAI</option>
 					</select>
 					<div id="documentdb_oai_buttons" style="display: flex;">
 						<button type="button" class="btn btn-primary" style="margin:0px; padding:0px; padding-left:2px;padding-right:2px;font-size:12px;margin-right:2px;margin-left:2px;" onclick="set_oai_embd_url()">Указать URL</button>
 						<button type="button" class="btn btn-primary" style="margin:0px; padding:0px; padding-left:2px;padding-right:2px;font-size:12px;" onclick="set_oai_embd_key()">Указать ключ</button>
-						<input type="text" title="Select OpenAI Embed Model" id="oai_embd_model" style="margin:0px 4px 0; width:150px;" placeholder="Введите модель эмбеддингов" value="text-embedding-3-small"/>
+						<input type="text" title="Выберите модель эмбеддингов OpenAI" id="oai_embd_model" style="margin:0px 4px 0; width:150px;" placeholder="Введите модель эмбеддингов" value="text-embedding-3-small"/>
 					</div>
 				</div>
 
 				<div class="settinglabel" style="padding: 4px;">
 					<div class="justifyleft" title="Удалить кэш эмбеддингов">Удалить кэш эмбеддингов <span class="helpicon">?
 						<span class="helptext">When embeddings are enabled, they get generated by the KCPP server and then are cached in the web browser. This button clears the browser cache.</span></span></div>
-					<button title="Delete Embedding cache" class="btn btn-primary push-right" onclick="DBClearEmbeddings()" style="font-size:12px;">Удалить кэш</button>
+					<button title="Очистить кэш эмбеддингов" class="btn btn-primary push-right" onclick="DBClearEmbeddings()" style="font-size:12px;">Удалить кэш</button>
 				</div>
 
 				<div class="settinglabel" style="padding: 4px;">
@@ -33578,7 +33578,7 @@ Current version indicated by LITEVER below.
 				<div class="settinglabel" style="padding: 4px;">
 					<div class="justifyleft" title="Искать также в истории">Искать также в истории <span class="helpicon">?
 						<span class="helptext">При включении вся история чата используется как документ для поиска.</span></span></div>
-					<input title="Search Context History" type="checkbox" id="documentdb_searchhistory" class="push-right">
+					<input title="Искать по истории контекста" type="checkbox" id="documentdb_searchhistory" class="push-right">
 				</div>
 
 				<div class="settingitem" style="width: unset;">
@@ -33588,7 +33588,7 @@ Current version indicated by LITEVER below.
 						<input title="Число результатов поиска" inputmode="numeric" class="justifyright" style="margin-left:3px" id="documentdb_numresults" oninput="
 						document.getElementById('documentdb_numresults_slide').value = this.value; estimate_and_show_textDB_usage();">
 					</div>
-					<div><input title="Number of Search Results Slider" type="range" min="1" max="10" step="1" id="documentdb_numresults_slide" oninput="
+					<div><input title="Количество результатов поиска" type="range" min="1" max="10" step="1" id="documentdb_numresults_slide" oninput="
 						document.getElementById('documentdb_numresults').value = this.value; estimate_and_show_textDB_usage();"></div>
 					<div class="settingminmax">
 						<div class="justifyleft">1</div>
@@ -33602,7 +33602,7 @@ Current version indicated by LITEVER below.
 						<input title="Дополнительный текст поиска" inputmode="numeric" class="justifyright" style="margin-left:3px" id="documentdb_searchrange" oninput="
 						document.getElementById('documentdb_searchrange_slide').value = this.value;">
 					</div>
-					<div><input title="Extra Text For Search Slider" type="range" min="50" max="1000" step="10" id="documentdb_searchrange_slide" oninput="
+					<div><input title="Дополнительный текст для поиска" type="range" min="50" max="1000" step="10" id="documentdb_searchrange_slide" oninput="
 						document.getElementById('documentdb_searchrange').value = this.value;"></div>
 					<div class="settingminmax">
 						<div class="justifyleft">50</div>
@@ -33616,7 +33616,7 @@ Current version indicated by LITEVER below.
 						<input title="Размер фрагмента" inputmode="numeric" class="justifyright" style="margin-left:3px" id="documentdb_chunksize" oninput="
 						document.getElementById('documentdb_chunksize_slide').value = this.value; estimate_and_show_textDB_usage();">
 					</div>
-					<div><input title="Snippet Size Slider" type="range" min="100" max="4000" step="50" id="documentdb_chunksize_slide" oninput="
+					<div><input title="Размер фрагмента" type="range" min="100" max="4000" step="50" id="documentdb_chunksize_slide" oninput="
 						document.getElementById('documentdb_chunksize').value = this.value; estimate_and_show_textDB_usage();"></div>
 					<div class="settingminmax">
 						<div class="justifyleft">100</div>
@@ -33642,7 +33642,7 @@ Current version indicated by LITEVER below.
 				<button type="button" class="btn btn-primary" onclick="confirm_memory();save_wi();commit_wi_changes();render_gametext();sync_multiplayer(true);hide_popups()">Применить</button>
 			</div>
 		</div>
-		<div id="memory_panel_handle" class="panel-handle left hidden" title="Toggle Right Panel" onclick="toggle_sidepanel_right()"></div>
+		<div id="memory_panel_handle" class="panel-handle left hidden" title="Переключить правую панель" onclick="toggle_sidepanel_right()"></div>
 	</div>
 	<!-- /split: src/memory/context-popup.html -->
 
@@ -33673,24 +33673,24 @@ Current version indicated by LITEVER below.
 							<div class="settinglabel">
 								<div class="justifyleft">Режим работы <span class="helpicon">?<span class="helptext">Story Mode is best for novel-style writing. Adventure Mode is best for Interactive Fiction RPGs. Chat Mode is best for chat conversations with the AI. Instruct mode is for giving the AI ChatGPT-styled tasks.</span></span></div>
 								<div style="margin:0px 0 0 auto;">
-								<select title="Usage Mode Selection" class="form-control" id="opmode" onchange="toggle_opmode()">
-									<option value="4">Instruct Mode</option>
-									<option value="1">Story Mode</option>
-									<option value="2">Adventure Mode</option>
-									<option value="3">Chat Mode</option>
+								<select title="Выбор режима работы" class="form-control" id="opmode" onchange="toggle_opmode()">
+									<option value="4">Режим инструкций</option>
+									<option value="1">Режим рассказа</option>
+									<option value="2">Режим приключений</option>
+									<option value="3">Режим чата</option>
 								</select>
 								</div>
 							</div>
 							<div id="opmodedesc" class="settingsdesctxt justifyright"></div>
 						</div>
 						<div id="uipicker" class="settinglabel">
-							<div class="justifyleft">Стиль интерфейса <span class="helpicon">?<span class="helptext">Select your preferred UI style, which affects text formatting and display. Some UIs are only available for specific modes.</span></span></div>
+							<div class="justifyleft">Стиль интерфейса <span class="helpicon">?<span class="helptext">Оформление меняет форматирование и отображение текста. Некоторые темы доступны только в отдельных режимах.</span></span></div>
 							<div class="push-right">
-							<select title="UI Style Selection" id="gui_type" class="form-control push-right" onchange="toggle_uistyle(true)">
-								<option id="uipicker_classic" value="0">Classic Theme</option>
-								<option id="uipicker_messenger" value="1">Messenger Theme</option>
-								<option id="uipicker_aesthetic" value="2">Aesthetic Theme</option>
-								<option id="uipicker_corpo" value="3">Corpo Theme</option>
+							<select title="Выбор оформления" id="gui_type" class="form-control push-right" onchange="toggle_uistyle(true)">
+								<option id="uipicker_classic" value="0">Классическая тема</option>
+								<option id="uipicker_messenger" value="1">Тема мессенджера</option>
+								<option id="uipicker_aesthetic" value="2">Эстетичная тема</option>
+								<option id="uipicker_corpo" value="3">Тема Corpo</option>
 							</select></div>
 							<button type="button" class="btn btn-primary" id="btn_aesthetics" onclick="openAestheticUISettingsMenu()" style="border-color: #bbbbbb; width: 28px; margin-left: 3px; padding-top: 2px; padding-left: 1px; padding-right: 1px; padding-bottom: 2px;">⚙️</button>
 						</div>
@@ -33719,12 +33719,12 @@ Current version indicated by LITEVER below.
 							<div class="settinglabel">
 								<div class="justifyleft">Вводная инструкция чата <span class="helpicon">?<span
 									class="helptext">Добавляет токены в контекст для улучшения новых чатов.</span></span> </div>
-								<input type="checkbox" title="Chat Pre-Prompt" id="chat_context_mod" class="push-right">
+								<input type="checkbox" title="Вводная инструкция для чата" id="chat_context_mod" class="push-right">
 							</div>
 							<div class="settinglabel">
 								<div class="justifyleft">Любое имя в режиме чата <span class="helpicon">?<span
 								class="helptext">In Chat Mode, try to match formatting against any detected name, instead of only directly specified chat names. Does not apply to instruct mode.</span></span></div>
-								<input type="checkbox" title="Chat Match Any Name" id="chat_match_any_name" class="push-right">
+								<input type="checkbox" title="Распознавать любые имена в чате" id="chat_match_any_name" class="push-right">
 							</div>
 						</div>
 
@@ -33733,7 +33733,7 @@ Current version indicated by LITEVER below.
 							<div class="settinglabel">
 								<div class="justifyleft">Вводная инструкция приключения <span class="helpicon">?<span
 									class="helptext">Добавляет токены в контекст для улучшения новых приключений.</span></span> </div>
-								<input type="checkbox" title="Adventure PrePrompt" id="adventure_context_mod" class="push-right">
+								<input type="checkbox" title="Вводная инструкция для приключения" id="adventure_context_mod" class="push-right">
 							</div>
 							<div class="settinglabel">
 								<div class="justifyleft" title="Adventure Roll Modifier">Adventure roll modifer&nbsp;<span class="helpicon">?<span
@@ -33745,9 +33745,9 @@ Current version indicated by LITEVER below.
 						<div id="instructtagsection">
 							<h3>Настройки инструкций</h3>
 							<div class="settinglabel" style="margin-top: 4px;">
-								<div class="justifyleft">Шаблон тегов инструкций <span class="helpicon">?<span class="helptext">Quickly select between common instruct tag formats. Different models are trained with different tags.</span></span></div>
+								<div class="justifyleft">Шаблон тегов инструкций <span class="helpicon">?<span class="helptext">Выберите готовый формат тегов инструкций. Разные модели обучены с разными тегами.</span></span></div>
 								<div class="push-right">
-									<select title="Instruct Tag Preset" class="form-control" id="instruct_tag_format"  onchange="toggle_instruct_tag_format()">
+									<select title="Шаблон тегов инструкций" class="form-control" id="instruct_tag_format"  onchange="toggle_instruct_tag_format()">
 									</select>
 								</div>
 							</div>
@@ -33757,7 +33757,7 @@ Current version indicated by LITEVER below.
 									<div style="width:120px">Системный тег <span class="helpicon">?<span class="helptext">Последовательность начала системной инструкции.</span></span></div>
 									<div style="width:calc(100% - 100px); display:flex; gap:2px">
 									<input class="settinglabel miniinput" title="Системный тег" style="width:100%" type="text" placeholder="(Не используется)" value="" id="instruct_systag" onchange="edit_instruct_tag_format()">
-									<input class="settinglabel miniinput" title="System Tag End" style="width:100%" type="text" placeholder="(Не используется)" value="" id="instruct_systag_end" onchange="edit_instruct_tag_format()">
+									<input class="settinglabel miniinput" title="Закрывающий тег системы" style="width:100%" type="text" placeholder="(Не используется)" value="" id="instruct_systag_end" onchange="edit_instruct_tag_format()">
 									</div>
 								</div>
 								<div class="justifyleft" style="display: flex; width: 100%; margin:2px; min-height: 24px; max-height: 150px;">
@@ -33768,27 +33768,27 @@ Current version indicated by LITEVER below.
 									<div style="width:120px">Тег пользователя <span class="helpicon">?<span class="helptext">Последовательность начала запроса.</span></span></div>
 									<div style="width:calc(100% - 100px); display:flex; gap:2px">
 									<input class="settinglabel miniinput" title="Тег пользователя" style="width:100%" type="text" placeholder="(Instruct Start)" value="" id="instruct_starttag" onchange="edit_instruct_tag_format()">
-									<input class="settinglabel miniinput" title="User Tag End" style="width:100%" type="text" placeholder="(Instruct End)" value="" id="instruct_starttag_end" onchange="edit_instruct_tag_format()">
+									<input class="settinglabel miniinput" title="Закрывающий тег пользователя" style="width:100%" type="text" placeholder="(Instruct End)" value="" id="instruct_starttag_end" onchange="edit_instruct_tag_format()">
 									</div>
 								</div>
 								<div class="justifyleft" style="display: flex; width: 100%; margin:2px">
 									<div style="width:120px">Тег ассистента <span class="helpicon">?<span class="helptext">Последовательность начала ответа.</span></span></div>
 									<div style="width:calc(100% - 100px); display:flex; gap:2px">
 									<input class="settinglabel miniinput" title="Тег ассистента" style="width:100%" type="text" placeholder="(Response Start)" value="" id="instruct_endtag" onchange="edit_instruct_tag_format()">
-									<input class="settinglabel miniinput" title="Assistant Tag End" style="width:100%" type="text" placeholder="(Response End)" value="" id="instruct_endtag_end" onchange="edit_instruct_tag_format()">
+									<input class="settinglabel miniinput" title="Закрывающий тег ассистента" style="width:100%" type="text" placeholder="(Response End)" value="" id="instruct_endtag_end" onchange="edit_instruct_tag_format()">
 									</div>
 								</div>
 								<div class="justifyleft" style="display: flex; width: 100%; margin:2px">
 									<div style="width:120px">Тег генерации <span class="helpicon">?<span class="helptext">Начало финального ответа ассистента. Если не уверены, оставьте пустым.</span></span></div>
 									<div style="width:calc(100% - 100px); display:flex; gap:2px">
-									<input class="settinglabel miniinput" title="Assistant Final Tag" style="width:100%" type="text" placeholder="(Final Gen Start)" value="" id="instruct_tag_gen" onchange="edit_instruct_tag_format()">
+									<input class="settinglabel miniinput" title="Тег начала итогового ответа" style="width:100%" type="text" placeholder="(Final Gen Start)" value="" id="instruct_tag_gen" onchange="edit_instruct_tag_format()">
 									</div>
 								</div>
 							</div>
 							<div class="settinglabel">
 								<div class="justifyleft">Отдельные конечные теги <span class="helpicon">?<span
 									class="helptext">Allows using separate Instruction and Response End Tags, instead of combining them with the start tag. Don't change this halfway through a story!</span></span></div>
-								<input type="checkbox" title="Separate End Tags" id="separate_end_tags" class="push-right" onchange="toggle_separate_end_tags()">
+								<input type="checkbox" title="Отдельные закрывающие теги" id="separate_end_tags" class="push-right" onchange="toggle_separate_end_tags()">
 							</div>
 							<div class="settinglabel">
 								<div class="justifyleft">Доп. инструкция ассистента <span class="helpicon">?<span
@@ -33799,7 +33799,7 @@ Current version indicated by LITEVER below.
 							<div class="settinglabel">
 								<div class="justifyleft">Вставлять имена участников <span class="helpicon">?<span
 									class="helptext">Добавляет имена после каждого тега инструкций.</span></span></div>
-								<input type="checkbox" title="Inject Chat Names" id="inject_chatnames_instruct" class="push-right" onchange="toggle_include_chatnames()">
+								<input type="checkbox" title="Добавлять имена участников чата" id="inject_chatnames_instruct" class="push-right" onchange="toggle_include_chatnames()">
 							</div>
 						</div>
 
@@ -33809,7 +33809,7 @@ Current version indicated by LITEVER below.
 								class="helptext">Показывать ответ по мере генерации. Рекомендуется SSE.</span></span></div>
 							<div class="push-right">
 								<select title="Потоковая генерация" class="form-control" id="tokenstreammode">
-								<option value="0">Off</option>
+								<option value="0">Выкл.</option>
 								<option value="1">Poll</option>
 								<option value="2">SSE</option>
 								</select>
@@ -33834,8 +33834,8 @@ Current version indicated by LITEVER below.
 						<div id="idlesection" class="settinglabel">
 							<div class="justifyleft" >Ответы при бездействии <span class="helpicon">?<span
 								class="helptext">Разрешает ИИ отправлять дополнительные ответы при бездействии.</span></span></div>
-							<select title="Idle Responses" style="width: 7ch; margin-right: 5px;" class="form-control push-right" id="idle_responses">
-								<option value="0">Off</option>
+							<select title="Ответы при бездействии" style="width: 7ch; margin-right: 5px;" class="form-control push-right" id="idle_responses">
+								<option value="0">Выкл.</option>
 								<option value="1">1x</option>
 								<option value="2">2x</option>
 								<option value="3">3x</option>
@@ -33846,7 +33846,7 @@ Current version indicated by LITEVER below.
 								<option value="30">30x</option>
 								<option value="50">50x</option>
 							</select>
-							<select title="Idle Responses Duration" style="width: 60px;" class="form-control" id="idle_duration">
+							<select title="Задержка до ответа при бездействии" style="width: 60px;" class="form-control" id="idle_duration">
 								<option value="5">5s</option>
 								<option value="15">15s</option>
 								<option value="30">30s</option>
@@ -33854,7 +33854,7 @@ Current version indicated by LITEVER below.
 								<option value="120">2m</option>
 								<option value="300">5m</option>
 								<option value="600">10m</option>
-								<option value="-1">Auto</option>
+								<option value="-1">Авто</option>
 							</select>
 						</div>
 
@@ -33862,24 +33862,24 @@ Current version indicated by LITEVER below.
 						<div class="settinglabel">
 							<div class="justifyleft">Отправлять по Enter <span class="helpicon">?<span
 								class="helptext">Enter отправляет текст вместо переноса строки.</span></span></div>
-							<input title="Submit on Enter" type="checkbox" id="entersubmit" class="push-right">
+							<input title="Отправлять по Enter" type="checkbox" id="entersubmit" class="push-right">
 						</div>
 
 						<h3>Форматирование</h3>
 						<div class="settinglabel">
 							<div class="justifyleft">Обрезать незаконченные предложения <span class="helpicon">?<span
 								class="helptext">Удаляет незавершённые предложения из ответа.</span></span></div>
-							<input type="checkbox" title="Trim Sentences" id="trimsentences" class="push-right">
+							<input type="checkbox" title="Обрезать незаконченные предложения" id="trimsentences" class="push-right">
 						</div>
 						<div class="settinglabel">
 							<div class="justifyleft">Удалять лишние пробелы <span class="helpicon">?<span
 								class="helptext">Удаляет пробелы в конце ответа.</span></span></div>
-							<input type="checkbox" title="Trim White Space" id="trimwhitespace" class="push-right">
+							<input type="checkbox" title="Убирать пробелы по краям" id="trimwhitespace" class="push-right">
 						</div>
 						<div class="settinglabel">
 							<div class="justifyleft">Сжимать переносы строк <span class="helpicon">?<span
 								class="helptext">Заменяет несколько переносов строки одним.</span></span></div>
-							<input type="checkbox" title="Compress Newlines" id="compressnewlines" class="push-right">
+							<input type="checkbox" title="Убирать лишние переносы строк" id="compressnewlines" class="push-right">
 						</div>
 						<div class="settinglabel">
 							<div class="justifyleft">Не экранировать HTML <span class="helpicon">?<span
@@ -33889,7 +33889,7 @@ Current version indicated by LITEVER below.
 						<div class="settinglabel">
 							<div class="justifyleft">Добавлять отметки времени <span class="helpicon">?<span
 								class="helptext">Injects timestamps into context (Chat/Instruct), allowing the AI to have a sense of time.</span></span></div>
-							<input type="checkbox" title="Inject Timestamps" id="inject_timestamps" class="push-right">
+							<input type="checkbox" title="Добавлять отметки времени" id="inject_timestamps" class="push-right">
 						</div>
 						<div class="settinglabel">
 							<div class="justifyleft">Исправлять утечки Alpaca <span class="helpicon">?<span
@@ -33907,13 +33907,13 @@ Current version indicated by LITEVER below.
 					<div class="settingitem wide">
 						<h3 style="margin-top: 4px;">Внешний вид</h3>
 						<div id="uipicker2" class="settinglabel">
-							<div class="justifyleft">Стиль интерфейса <span class="helpicon">?<span class="helptext">Select your preferred UI style, which affects text formatting and display. Some UIs are only available for specific modes.</span></span></div>
+							<div class="justifyleft">Стиль интерфейса <span class="helpicon">?<span class="helptext">Оформление меняет форматирование и отображение текста. Некоторые темы доступны только в отдельных режимах.</span></span></div>
 							<div class="push-right">
-							<select title="UI Style Selection" id="gui_type2" class="form-control push-right" onchange="toggle_uistyle(false)">
-								<option id="uipicker2_classic" value="0">Classic Theme</option>
-								<option id="uipicker2_messenger" value="1">Messenger Theme</option>
-								<option id="uipicker2_aesthetic" value="2">Aesthetic Theme</option>
-								<option id="uipicker2_corpo" value="3">Corpo Theme</option>
+							<select title="Выбор оформления" id="gui_type2" class="form-control push-right" onchange="toggle_uistyle(false)">
+								<option id="uipicker2_classic" value="0">Классическая тема</option>
+								<option id="uipicker2_messenger" value="1">Тема мессенджера</option>
+								<option id="uipicker2_aesthetic" value="2">Эстетичная тема</option>
+								<option id="uipicker2_corpo" value="3">Тема Corpo</option>
 							</select></div>
 							<button type="button" class="btn btn-primary" id="btn_aesthetics2" onclick="openAestheticUISettingsMenu()" style="border-color: #bbbbbb; width: 28px; margin-left: 3px; padding-top: 2px; padding-left: 1px; padding-right: 1px; padding-bottom: 2px;">⚙️</button>
 						</div>
@@ -33923,7 +33923,7 @@ Current version indicated by LITEVER below.
 							<div class="justifyleft">Цветовая схема <span class="helpicon">?<span
 								class="helptext">Цветовая схема интерфейса. Не применяется к деловой теме.</span></span></div>
 								<div class="push-right">
-								<select title="Color Scheme" class="form-control" id="colortheme">
+								<select title="Цветовая схема" class="form-control" id="colortheme">
 								<option value="0">Modern</option>
 								<option value="1">Nostalgia</option>
 								<option value="2">Tako</option>
@@ -33945,17 +33945,17 @@ Current version indicated by LITEVER below.
 						<div class="settinglabel">
 							<div class="justifyleft">Включить Markdown <span class="helpicon">?<span
 								class="helptext">Разрешает форматирование Markdown: цитаты, блоки кода и другое.</span></span></div>
-								<input type="checkbox" title="Enabled Markdown" id="instruct_has_markdown" class="push-right">
+								<input type="checkbox" title="Включить Markdown" id="instruct_has_markdown" class="push-right">
 						</div>
 						<div class="settinglabel">
 							<div class="justifyleft">Markdown при генерации <span class="helpicon">?<span
 								class="helptext">Attempt to render Markdown when streaming. May result in wonky output or lag on older devices.</span></span></div>
-							<input title="Show Local Endpoint Selector" type="checkbox" id="render_streaming_markdown" class="push-right">
+							<input title="Показывать выбор локального сервера" type="checkbox" id="render_streaming_markdown" class="push-right">
 						</div>
 						<div class="settinglabel">
 							<div class="justifyleft">Включить LaTeX <span class="helpicon">?<span
 								class="helptext">Отображает формулы LaTeX внутри Markdown.</span></span></div>
-								<input type="checkbox" title="Enable LaTeX (Needs Markdown)" id="instruct_has_latex" class="push-right">
+								<input type="checkbox" title="Включить LaTeX (нужен Markdown)" id="instruct_has_latex" class="push-right">
 						</div>
 						<div class="settinglabel">
 							<div class="justifyleft">Показывать имена <span class="helpicon">?<span
@@ -33965,7 +33965,7 @@ Current version indicated by LITEVER below.
 						<div class="settinglabel">
 							<div class="justifyleft">Автопрокрутка <span class="helpicon">?<span
 								class="helptext">Прокручивает окно вниз при появлении нового текста.</span></span></div>
-							<input title="Autoscroll Text" type="checkbox" id="autoscroll" class="push-right">
+							<input title="Автопрокрутка текста" type="checkbox" id="autoscroll" class="push-right">
 						</div>
 						<div class="settinglabel">
 							<div class="justifyleft">Ширина окна <span class="helpicon">?<span
@@ -33983,34 +33983,34 @@ Current version indicated by LITEVER below.
 						<div class="settinglabel">
 							<div class="justifyleft">Снять ограничение высоты <span class="helpicon">?<span
 								class="helptext">Unlocks the text viewport, allowing for infinite height without scrolling</span></span></div>
-							<input title="Unlock Scroll Height" type="checkbox" id="printer_view" class="push-right">
+							<input title="Снять ограничение по высоте" type="checkbox" id="printer_view" class="push-right">
 						</div>
 						<div class="settinglabel">
-							<div class="justifyleft">Max Displayed Text Characters&nbsp;<span class="helpicon">?<span
+							<div class="justifyleft">Максимум видимых символов&nbsp;<span class="helpicon">?<span
 								class="helptext">If set above 0, will limit the number of text characters rendered to display. (Any earlier text will still be submitted but stay hidden.)</span></span></div>
-							<input class="push-right" title="Max Displayed Text Characters" type="text" inputmode="decimal" value="0" style="width:10ch" id="max_display_chars">
+							<input class="push-right" title="Максимум видимых символов" type="text" inputmode="decimal" value="0" style="width:10ch" id="max_display_chars">
 						</div>
 						<div class="settinglabel">
 							<input type="file" id="loadbgimg" accept="image/*" onchange="load_bg_img(event)" style="display:none;">
 							<div class="justifyleft">Фоновое изображение <span class="helpicon">?<span
 								class="helptext">Set an image as a decorative background. Stored locally.</span></span></div>
-							<button title="Set Background Image" type="button" class="btn btn-primary push-right" onclick="load_bgimg_button()">Установить</button>
-							<button title="Remove Background Image" type="button" class="btn btn-primary bg_red" style="margin:0px 0px 0px 1px;" onclick="clear_bg_img()">Очистить</button>
+							<button title="Выбрать фоновое изображение" type="button" class="btn btn-primary push-right" onclick="load_bgimg_button()">Установить</button>
+							<button title="Убрать фоновое изображение" type="button" class="btn btn-primary bg_red" style="margin:0px 0px 0px 1px;" onclick="clear_bg_img()">Очистить</button>
 						</div>
 						<div class="settinglabel">
 							<div class="justifyleft">Инверсия цветов <span class="helpicon">?<span
 								class="helptext">Inverts all colors, simple light mode</span></span></div>
-							<input title="Inverted Colors" type="checkbox" id="invert_colors" class="push-right">
+							<input title="Инвертировать цвета" type="checkbox" id="invert_colors" class="push-right">
 						</div>
 						<div class="settinglabel">
 							<div class="justifyleft">Режим боковой панели <span class="helpicon">?<span
 								class="helptext">Displays the settings and context panels permanently on the sides, instead of as popups. Not available on Mobile displays.</span></span></div>
-							<input title="Inverted Colors" type="checkbox" id="sidepanel_mode" class="push-right">
+							<input title="Инвертировать цвета" type="checkbox" id="sidepanel_mode" class="push-right">
 						</div>
 						<div id="classicmodeoptions" class="hidden">
 							<div class="settinglabel">
 								<div class="justifyleft">Анализ частоты слов <span class="helpicon">?<span class="helptext">Shows a tool that displays word frequency and locations, inspired by trincadev MyGhostWriter. Counts across newlines may be inaccurate.</span></span></div>
-									<input title="WordSearch Tool" type="checkbox" id="wordsearch_toggle" class="push-right">
+									<input title="Инструмент поиска слов" type="checkbox" id="wordsearch_toggle" class="push-right">
 							</div>
 						</div>
 						<div class="settinglabel">
@@ -34045,7 +34045,7 @@ Current version indicated by LITEVER below.
 									<input title="Размер контекста" inputmode="numeric" class="justifyright push-right" id="max_context_length" style="width: 8ch;" oninput="
 									document.getElementById('max_context_length_slide').value = this.value;">
 								</div>
-								<div><input title="Context Size Slider" type="range" min="512" max="16384" step="8" id="max_context_length_slide" oninput="
+								<div><input title="Размер контекста" type="range" min="512" max="16384" step="8" id="max_context_length_slide" oninput="
 									document.getElementById('max_context_length').value = this.value;"></div>
 								<div class="settingminmax">
 									<div class="justifyleft">512</div>
@@ -34053,7 +34053,7 @@ Current version indicated by LITEVER below.
 								</div>
 								<div id="auto_ctxlen_panel" class="settinglabel">
 									<div class="justifyleft" title="Automatically lowers settings if incompatible with existing workers">Автоподбор лимитов </div>
-									<input title="Auto-Adjust Context Limits" type="checkbox" id="auto_ctxlen" style="margin:0px 0px 0px 4px;">
+									<input title="Автоподбор лимита контекста" type="checkbox" id="auto_ctxlen" style="margin:0px 0px 0px 4px;">
 								</div>
 							</div>
 
@@ -34064,7 +34064,7 @@ Current version indicated by LITEVER below.
 									<input title="Макс. длина ответа" inputmode="numeric" class="justifyright push-right" id="max_length" oninput="
 									document.getElementById('max_length_slide').value = this.value;">
 								</div>
-								<div><input title="Max Output Slider" type="range" min="16" max="2048" step="2"	id="max_length_slide" oninput="
+								<div><input title="Максимальная длина ответа" type="range" min="16" max="2048" step="2"	id="max_length_slide" oninput="
 									document.getElementById('max_length').value = this.value;"></div>
 								<div class="settingminmax">
 									<div class="justifyleft">16</div>
@@ -34072,7 +34072,7 @@ Current version indicated by LITEVER below.
 								</div>
 								<div id="auto_genamt_panel" class="settinglabel">
 									<div class="justifyleft" title="Automatically lowers settings if incompatible with existing workers">Автоподбор лимитов </div>
-									<input title="Auto-Adjust Length Limits" type="checkbox" id="auto_genamt" style="margin:0px 0px 0px 4px;">
+									<input title="Автоподбор лимита длины" type="checkbox" id="auto_genamt" style="margin:0px 0px 0px 4px;">
 								</div>
 							</div>
 						</div>
@@ -34319,7 +34319,7 @@ Current version indicated by LITEVER below.
 												<div title="Mirostat Type 0/1/2" class="justifyleft" style="width:100%">Режим</div>
 												<div class="justifyleft" style="width:100%">
 												<select title="Mirostat Mode" style="padding:1px; height:auto; appearance: none;" class="form-control" id="miro_type">
-													<option value="0">Off</option>
+													<option value="0">Выкл.</option>
 													<option value="1">1</option>
 													<option value="2">2</option>
 												</select>
@@ -34389,8 +34389,8 @@ Current version indicated by LITEVER below.
 						<div class="settinglabel">
 							<div class="justifyleft">Движок изображений <span class="helpicon">?<span class="helptext">Use the AI Horde or a local KoboldCpp / Forge / A1111 instance to insert AI generated images into your story.</span></span></div>
 							<div class="push-right">
-								<select title="Generate Images" class="form-control" id="generate_images_mode" onchange="toggle_generate_images_mode(true)">
-									<option value="0">[Disabled]</option>
+								<select title="Генерировать изображения" class="form-control" id="generate_images_mode" onchange="toggle_generate_images_mode(true)">
+									<option value="0">[Выключено]</option>
 									<option value="1">AI Horde</option>
 									<option value="2">KCPP / Forge / A1111</option>
 									<option value="3">OpenAI Compatible Img</option>
@@ -34402,13 +34402,13 @@ Current version indicated by LITEVER below.
 						<div id="generate_images_model_container" class="hidden settingsbox">
 							<div class="settinglabel" style="display: flex;">
 								<div class="justifyleft">Модель</div>
-								<select class="form-control push-right" id="generate_images_model" style="width:calc(100% - 58px);" onblur="validate_sd_model()" title="Stable Diffusion Model Selection">
+								<select class="form-control push-right" id="generate_images_model" style="width:calc(100% - 58px);" onblur="validate_sd_model()" title="Выбор модели Stable Diffusion">
 								</select>
 								<button id="generate_images_horde_setkey" type="button" class="btn btn-primary" style="width:52px; padding: 2px 2px; margin-left: 3px; font-size:12px;" onclick="set_horde_key()">Указать ключ</button>
 							</div>
 							<div class="settinglabel">
 								<div class="justifyleft"  title="If NSFW is disabled, explicit images will be censored">Разрешить NSFW </div>
-								<input title="Allow NSFW Images" type="checkbox" id="img_allownsfw" class="push-right">
+								<input title="Разрешить изображения для взрослых" type="checkbox" id="img_allownsfw" class="push-right">
 							</div>
 						</div>
 
@@ -34416,8 +34416,8 @@ Current version indicated by LITEVER below.
 							<div class="settinglabel">
 								<div style="display: flex; width:calc(100% - 58px)">
 								<div class="justifyleft">Модель</div>
-								<select title="Select Image Model" class="form-control push-right" id="generate_images_local_model">
-									<option value="">[None]</option>
+								<select title="Выбрать модель изображений" class="form-control push-right" id="generate_images_local_model">
+									<option value="">[Нет]</option>
 								</select>
 								</div>
 								<button type="button" class="btn btn-primary" onclick="set_a1111_endpoint()"
@@ -34432,8 +34432,8 @@ Current version indicated by LITEVER below.
 						<div id="generate_images_comfy_container" class="settinglabel hidden settingsbox">
 							<div class="settinglabel" style="display: flex; width: 100%">
 							<div class="justifyleft">Модель</div>
-							<select title="Select Image Model" class="form-control push-right" id="generate_images_comfy_model" style="width:calc(100% - 170px)">
-								<option value="">[None]</option>
+							<select title="Выбрать модель изображений" class="form-control push-right" id="generate_images_comfy_model" style="width:calc(100% - 170px)">
+								<option value="">[Нет]</option>
 							</select>
 							<button type="button" class="btn btn-primary" onclick="set_comfy_endpoint()" style="width:52px; padding: 2px 2px; margin-left: 3px; font-size:12px;">Указать URL</button>
 							<button type="button" class="btn btn-primary" onclick="set_comfy_key()" style="width:52px; padding: 2px 2px; margin-left: 3px; font-size:12px;">Указать ключ</button>
@@ -34441,7 +34441,7 @@ Current version indicated by LITEVER below.
 							<div class="settinglabel" style="display: flex; width: 100%">
 							<div class="justifyleft">LoRA</div>
 							<select id="generate_images_comfy_lora" class="form-control push-right">
-								<option value="" disabled selected>No Lora Found</option>
+								<option value="" disabled selected>LoRA не найдены</option>
 							</select>
 							</div>
 						</div>
@@ -34457,7 +34457,7 @@ Current version indicated by LITEVER below.
 						<div id="generate_images_pollinations_container" class="settinglabel hidden settingsbox">
                             <div class="settinglabel" style="display: flex; width: 100%">
                             <div class="justifyleft">Модель</div>
-                            <select title="Select Image Model" class="form-control push-right" id="generate_images_pollinations_model">
+                            <select title="Выбрать модель изображений" class="form-control push-right" id="generate_images_pollinations_model">
                                 <option value="turbo" selected>turbo</option>
 								<option value="flux">flux</option>
                             </select>
@@ -34467,24 +34467,24 @@ Current version indicated by LITEVER below.
 						<div>
 							<div class="settinglabel">
 								<div class="justifyleft">Добавить позитивный запрос</div>
-								<input class="push-right" title="Style Tags" type="text" placeholder="(E.g. Sketch, Realistic, Anime, 3D)" style="width: calc(100% - 140px);" value="" id="imagestyleinput">
+								<input class="push-right" title="Метки стиля" type="text" placeholder="Например: эскиз, реализм, аниме, 3D" style="width: calc(100% - 140px);" value="" id="imagestyleinput">
 							</div>
 
 							<div class="settinglabel">
 								<div class="justifyleft">Добавить негативный запрос</div>
-								<input class="push-right" title="Negative Prompt" type="text" placeholder="(E.g. Ugly, Censored, Blurry, Watermark)" style="width: calc(100% - 140px);" value="" id="negpromptinput">
+								<input class="push-right" title="Негативный запрос" type="text" placeholder="Например: размытие, водяной знак" style="width: calc(100% - 140px);" value="" id="negpromptinput">
 							</div>
 
 							<div class="settinglabel">
 								<div class="justifyleft">Число шагов <span class="helpicon">?<span class="helptext">Число шагов диффузии. Больше шагов — дольше генерация.</span></span></div>
 								<div class="push-right">
-									<input title="Number of Steps" type="text" inputmode="decimal" id="img_steps">
+									<input title="Количество шагов" type="text" inputmode="decimal" id="img_steps">
 								</div>
 							</div>
 							<div class="settinglabel">
 								<div class="justifyleft">Масштаб CFG <span class="helpicon">?<span class="helptext">CFG Scale to use for image generation, affects prompt adherence.</span></span></div>
 								<div class="push-right">
-									<input title="Cfg. Scale" type="text" inputmode="decimal" id="img_cfgscale">
+									<input title="Сила CFG" type="text" inputmode="decimal" id="img_cfgscale">
 								</div>
 							</div>
 							<div class="settinglabel">
@@ -34518,7 +34518,7 @@ Current version indicated by LITEVER below.
 									<span class="helptext">Changing resolution will affect the aspect ratio used to generate. This may impact quality or memory usage.</span>
 								</span></div>
 								<div class="push-right">
-									<select title="Resolution" class="form-control" id="img_aspect">
+									<select title="Разрешение" class="form-control" id="img_aspect">
 										<option value="0">512 x 512</option>
 										<option value="1">512 x 768</option>
 										<option value="2">768 x 512</option>
@@ -34535,7 +34535,7 @@ Current version indicated by LITEVER below.
 							<div class="settinglabel">
 								<div class="justifyleft">Пропуск CLIP <span class="helpicon">?<span class="helptext">Clip skip used in some image models, -1 to disable.</span></span></div>
 								<div class="push-right">
-									<input title="Clip Skip" type="text" inputmode="decimal" id="img_clipskip">
+									<input title="Пропуск слоёв CLIP" type="text" inputmode="decimal" id="img_clipskip">
 								</div>
 							</div>
 
@@ -34544,7 +34544,7 @@ Current version indicated by LITEVER below.
 									<span class="helptext">Higher values lead to a more different image.</span>
 								</span></div>
 								<div class="push-right">
-									<input title="Img2Img Strength" type="text" inputmode="decimal" id="img_img2imgstr">
+									<input title="Сила изменения Img2Img" type="text" inputmode="decimal" id="img_img2imgstr">
 								</div>
 							</div>
 
@@ -34553,34 +34553,34 @@ Current version indicated by LITEVER below.
 							<div class="settinglabel">
 								<div class="justifyleft">Автогенерация изображений <span class="helpicon">?<span class="helptext">Allows the AI to generate images on its own. Basic automatically generates images at fixed intervals as you write. Smart mode lets the AI itself choose when to generate images.</span></span></div>
 								<div class="push-right">
-								<select title="Autogenerate Images" class="form-control" id="img_autogen_type">
-									<option value="0">Off</option>
-									<option value="1">Basic</option>
-									<option value="2">Smart</option>
+								<select title="Автогенерация изображений" class="form-control" id="img_autogen_type">
+									<option value="0">Выкл.</option>
+									<option value="1">Базовый</option>
+									<option value="2">Умный</option>
 								</select>
 								</div>
 							</div>
 							<div class="settinglabel">
 								<div class="justifyleft">Распознавать инструкции генерации изображений <span class="helpicon">?<span class="helptext">Parse user input text in instruct mode, and trigger image generation if requested (E.g. generate image of a cat)</span></span></div>
-								<input title="Detect ImgGen Instructions" type="checkbox" id="img_gen_from_instruct" class="push-right">
+								<input title="Распознавать команды генерации изображений" type="checkbox" id="img_gen_from_instruct" class="push-right">
 							</div>
 							<div class="settinglabel">
 								<div class="justifyleft">Обрезать изображения <span class="helpicon">?
 									<span class="helptext">If enabled, oversized imported images will be cropped to fit. If disabled, images will be letterboxed instead.</span>
 								</span></div>
-								<input title="Crop Images" type="checkbox" id="img_crop" class="push-right">
+								<input title="Обрезать изображения" type="checkbox" id="img_crop" class="push-right">
 							</div>
 							<div class="settinglabel">
 								<div class="justifyleft">Изображения отдельным сообщением <span class="helpicon">?
 									<span class="helptext">If enabled, images will be added in a new turn message instead of the existing one.</span>
 								</span> </div>
-								<input title="Insert Images as New Message" type="checkbox" id="img_newturn" class="push-right">
+								<input title="Вставлять изображения отдельным сообщением" type="checkbox" id="img_newturn" class="push-right">
 							</div>
 							<div class="settinglabel">
 								<div class="justifyleft">Изображения рядом <span class="helpicon">?
 									<span class="helptext">If enabled, multiple images can stack horizontally on the same row.</span>
 								</span></div>
-								<input title="Stack Images Horizontally" type="checkbox" id="img_stacking" class="push-right">
+								<input title="Располагать изображения в ряд" type="checkbox" id="img_stacking" class="push-right">
 							</div>
 						</div>
 					</div>
@@ -34590,9 +34590,9 @@ Current version indicated by LITEVER below.
 						<div class="settinglabel">
 							<div class="justifyleft">Синтез речи <span class="helpicon">?<span class="helptext">Включает автоматическое озвучивание истории или чата. Также позволяет создавать аудиоклипы через меню добавления файлов.</span></span></div>
 							<div class="push-right">
-							<select title="Text To Speech" class="form-control" id="ttsselect" onchange="toggle_tts_mode()">
-								<option value="0">Off</option>
-								<option value="1">Browser Inbuilt TTS</option>
+							<select title="Озвучивание текста" class="form-control" id="ttsselect" onchange="toggle_tts_mode()">
+								<option value="0">Выкл.</option>
+								<option value="1">Встроенная озвучка браузера</option>
 								<option value="2">KoboldCpp TTS API</option>
 								<option value="3">XTTS API Server</option>
 								<option value="4">AllTalk API Server</option>
@@ -34631,7 +34631,7 @@ Current version indicated by LITEVER below.
 									<div class="justifyleft">RVC voice </div>
 									<div class="push-right">
 									<select class="form-control" id="alltalk_rvc_voice">
-									<option value="Disabled">Disabled</option>
+									<option value="Disabled">Выключено</option>
 									</select>
 									</div>
 								</div>
@@ -34699,29 +34699,29 @@ Current version indicated by LITEVER below.
 							</div>
 							<div class="settinglabel">
 								<div class="justifyleft" style="margin-top:4px">Скорость речи браузера </div>
-								<input title="Browser Narration Speed" type="text" inputmode="decimal" value="1" id="tts_speed" class="push-right">
+								<input title="Скорость озвучки в браузере" type="text" inputmode="decimal" value="1" id="tts_speed" class="push-right">
 							</div>
 						</div>
 						<div class="settinglabel" id="narratetargetsdiv">
 							<div class="justifyleft" title="Who should narration be triggered for?">Озвучивать </div>
-							<select title="Select Narrated Turns" id="narrate_targets" style="width: 80px;" class="form-control push-right">
-								<option value="0">Nobody</option>
-								<option value="1" selected>AI Only</option>
-								<option value="2">Both Sides</option>
+							<select title="Какие реплики озвучивать" id="narrate_targets" style="width: 80px;" class="form-control push-right">
+								<option value="0">Никого</option>
+								<option value="1" selected>Только ИИ</option>
+								<option value="2">Обе стороны</option>
 							</select>
 						</div>
 						<div class="settinglabel" id="narratedialogdiv">
 							<div class="justifyleft"  title="If unchecked, only speak AI replies, not other text.">Озвучивать только диалог </div>
-							<input title="Narrate Only Dialog" type="checkbox" id="narrate_only_dialog" class="push-right">
+							<input title="Озвучивать только диалог" type="checkbox" id="narrate_only_dialog" class="push-right">
 						</div>
 						<div class="settinglabel" id="savenarrationsdiv">
 							<div class="justifyleft"  title="Try to save and embed TTS narration files into story if possible. Does not work for internal browser TTS. Not recommend due to large size.">Сохранять озвучку </div>
-							<input title="Save Narrations" type="checkbox" id="embed_narrations" class="push-right">
+							<input title="Сохранять озвучку" type="checkbox" id="embed_narrations" class="push-right">
 						</div>
 						<div class="settinglabel" id="narratestreamingdiv">
 							<div class="justifyleft">Потоковая озвучка <span class="helpicon">?<span class="helptext">Break up the narration into multiple chunks so they can be generated while speaking. Does not work well with TTS embedding or downloading.</span></span></div>
 							<div class="push-right">
-							<input title="Narration Streaming" type="checkbox" id="tts_stream">
+							<input title="Потоковая озвучка" type="checkbox" id="tts_stream">
 							</div>
 						</div>
 
@@ -34732,11 +34732,11 @@ Current version indicated by LITEVER below.
 						<div class="settinglabel" style="margin-top: 4px;">
 							<div class="justifyleft" style="margin-top: 4px;">Голосовой ввод <span class="helpicon">?<span class="helptext">Requires KoboldCpp with Whisper model loaded. Enables Speech-To-Text voice input. Automatically listens for speech in 'On' mode (Voice Detection), or use Push-To-Talk (PTT).</span></span></div>
 							<div class="push-right">
-							<select title="Speech To Text Mode" class="form-control" id="voice_typing_mode">
-								<option value="0">Off</option>
-								<option value="1">Detect Voice</option>
-								<option value="2">Push-To-Talk</option>
-								<option value="3">Toggle-To-Talk</option>
+							<select title="Режим распознавания речи" class="form-control" id="voice_typing_mode">
+								<option value="0">Выкл.</option>
+								<option value="1">Распознавать голос</option>
+								<option value="2">Удерживать для записи</option>
+								<option value="3">Нажать для начала и остановки</option>
 							</select>
 							</div>
 						</div>
@@ -34747,13 +34747,13 @@ Current version indicated by LITEVER below.
 						<div class="settinglabel">
 							<div class="justifyleft" style="padding:2px">Язык <span class="helpicon">?<span class="helptext">Language Code used for transcription e.g. EN.</span></span></div>
 							<div class="push-right">
-							<input title="Language Code" class="settinglabel" type="text" placeholder="en" value="auto" id="voice_langcode">
+							<input title="Код языка" class="settinglabel" type="text" placeholder="en" value="auto" id="voice_langcode">
 							</div>
 						</div>
 						<div class="settinglabel">
 							<div class="justifyleft" style="padding:3px">Задержка <span class="helpicon">?<span class="helptext">How much delay to add before audio stops recording.</span></span></div>
 							<div class="push-right">
-							<input title="Voice Delay Milliseconds" type="text" inputmode="decimal" value="300" id="voice_end_delay">
+							<input title="Задержка остановки записи, мс" type="text" inputmode="decimal" value="300" id="voice_end_delay">
 							</div>
 						</div>
 						<div class="settinglabel">
@@ -34770,10 +34770,10 @@ Current version indicated by LITEVER below.
 							<div class="justifyleft">Уведомлять о завершении <span class="helpicon">?<span class="helptext">Triggers alerts when a generation is completed.</span></span></div>
 							<div class="push-right">
 							<select title="On imagegen completion" class="form-control" id="beep_notify_mode">
-								<option value="0">No Alerts</option>
-								<option value="1">Beep</option>
-								<option value="2">Notify</option>
-								<option value="3">Beep + Notify</option>
+								<option value="0">Без уведомлений</option>
+								<option value="1">Звук</option>
+								<option value="2">Уведомление</option>
+								<option value="3">Звук и уведомление</option>
 							</select>
 							</div>
 						</div>
@@ -34803,7 +34803,7 @@ Current version indicated by LITEVER below.
 						<div class="justifyleft">Дополнительные стоп-последовательности <span class="helpicon">?<span
 							class="helptext">If you want multiple sequences, separate them with the following delimiter: ||$||</span></span>
 						</div>
-						<input title="Дополнительные стоп-последовательности" class="menuinput_inline" style="width:calc(100% - 84px)" type="text" placeholder="None" value="" id="extrastopseq">
+						<input title="Дополнительные стоп-последовательности" class="menuinput_inline" style="width:calc(100% - 84px)" type="text" placeholder="Нет" value="" id="extrastopseq">
 						<button type="button" class="btn btn-primary" style="width:80px;padding:2px;" onclick="add_stop_seq()">Добавить</button>
 						</div>
 					</div>
@@ -34818,9 +34818,9 @@ Current version indicated by LITEVER below.
 						<div><a href='https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create' target='_blank' class='color_blueurl'>Input is a JSON object, reference here.</a><br></div>
 						<textarea class="menuinput_multiline" style="width:100%;height: 80px;line-height:1.1;padding:4px;" id="logitbiastxtarea" placeholder="" rows="5"></textarea>
 						<div style="display: flex; column-gap: 4px; margin-bottom: 4px;">
-						<input class="menuinput_inline hidden" inputmode="text" type="text" placeholder="Token String" value="" id="newlogitbiasstring">
-						<input class="menuinput_inline" inputmode="numeric" type="text" placeholder="Token ID" value="" id="newlogitbiasid">
-						<input class="menuinput_inline" inputmode="text" type="text" placeholder="Bias Value" value="" id="newlogitbiasval">
+						<input class="menuinput_inline hidden" inputmode="text" type="text" placeholder="Текст токена" value="" id="newlogitbiasstring">
+						<input class="menuinput_inline" inputmode="numeric" type="text" placeholder="Идентификатор токена" value="" id="newlogitbiasid">
+						<input class="menuinput_inline" inputmode="text" type="text" placeholder="Смещение вероятности" value="" id="newlogitbiasval">
 						<button type="button" class="btn btn-primary" style="width:90px;padding:2px;height:24px" onclick="add_logit_bias()">Добавить</button>
 						</div>
 						<div class="settinglabel hidden" id="newlogitbiasstringtogglesection">
@@ -34838,7 +34838,7 @@ Current version indicated by LITEVER below.
 					<div id="expandtokenbans" class="settingsbox hidden">
 						<div class="color_red hidden" id="notokenbans">Phrase banning may be unavailable.</div>
 						<div style="display: flex; column-gap: 4px; margin-bottom: 4px;">
-						<input class="menuinput_inline" type="text" placeholder="None" value="" id="tokenbans">
+						<input class="menuinput_inline" type="text" placeholder="Нет" value="" id="tokenbans">
 						<button type="button" class="btn btn-primary" style="width:90px;padding:2px;height:24px" onclick="add_token_ban()">Добавить</button>
 						</div>
 					</div>
@@ -34877,7 +34877,7 @@ Current version indicated by LITEVER below.
 							<div class="justifyleft">Отображение размышлений <span class="helpicon">?<span
 							class="helptext">Controls the visibility of chain-of-thought thinking sections in the UI. Does not affect submitted thinking tags.</span></span></div>
 							<div class="push-right" >
-							<select title="Chain-Of-Thought Display" id="thinking_action" class="form-control">
+							<select title="Показ хода рассуждений" id="thinking_action" class="form-control">
 								<option value="0">Display</option>
 								<option value="1" selected>Collapse</option>
 								<option value="2">Hide</option>
@@ -34888,10 +34888,10 @@ Current version indicated by LITEVER below.
 							<div class="justifyleft">Передача размышлений <span class="helpicon">?<span
 							class="helptext">Controls which thinking tags are submitted to the AI.</span></span></div>
 							<div class="push-right" >
-							<select title="Chain-Of-Thought Submitted" id="strip_thinking_mode" class="form-control">
-							<option value="0">Include All Thinking</option>
-							<option value="1" selected>Only Newest Thinking</option>
-							<option value="2">Exclude All Thinking</option>
+							<select title="Передача хода рассуждений" id="strip_thinking_mode" class="form-control">
+							<option value="0">Передавать все рассуждения</option>
+							<option value="1" selected>Только последние рассуждения</option>
+							<option value="2">Не передавать рассуждения</option>
 							</select>
 							</div>
 						</div>
@@ -35101,7 +35101,7 @@ Current version indicated by LITEVER below.
 							class="helptext">Allow the End-Of-Stream (EOS) token and potentially other restricted special tokens to be generated.</span></span></div>
 							<div class="push-right">
 							<select title="EOS Token Banning Behavior" class="form-control push-right" id="eos_ban_mode">
-							<option value="0">Auto</option>
+							<option value="0">Авто</option>
 							<option value="1">Unban</option>
 							<option value="2">Ban</option>
 							<option value="3">Bypass</option>
@@ -35153,7 +35153,7 @@ Current version indicated by LITEVER below.
 						<div class="settinglabel">
 							<div class="justifyleft">Всегда показывать выбор сервера <span class="helpicon">?<span
 								class="helptext">Allows you to change the connected custom endpoint at runtime even in local mode.</span></span></div>
-							<input title="Show Local Endpoint Selector" type="checkbox" id="show_endpoint_selector" class="push-right">
+							<input title="Показывать выбор локального сервера" type="checkbox" id="show_endpoint_selector" class="push-right">
 						</div>
 						<div class="settinglabel">
 							<div class="justifyleft">Не предупреждать о несохранённых изменениях <span class="helpicon">?<span
@@ -35289,7 +35289,7 @@ Current version indicated by LITEVER below.
 									<div class="ui-settings-inline">
 										<div style="margin-right:17px;">Стиль аватара: </div>
 										<select class="form-control" id="instructBorderStyle" style="width:70px;height:16px;padding:0; font-size: 10px;">
-											<option value="None">None</option>
+											<option value="None">Нет</option>
 											<option value="Circle">Circle</option>
 											<option value="Rounded">Rounded</option>
 											<option value="Rect">Rect</option>
@@ -36280,10 +36280,10 @@ Current version indicated by LITEVER below.
 		<div class="popupbg flex"></div>
 		<div class="nspopup flexsizevsmall high">
 			<div class="popuptitlebar">
-				<div class="popuptitletext">Add Audio or Image</div>
+				<div class="popuptitletext">Добавить аудио или изображение</div>
 			</div>
 			<div class="menutext">
-				Generate Image <button type="button" class="btn btn-primary" id="btn_inner_genimg_auto" onclick="add_img_btn_auto()">Automatic</button> <button type="button" class="btn btn-primary" id="btn_inner_genimg_custom" onclick="add_img_btn_custom()">From Prompt</button>
+				Создать изображение <button type="button" class="btn btn-primary" id="btn_inner_genimg_auto" onclick="add_img_btn_auto()">Automatic</button> <button type="button" class="btn btn-primary" id="btn_inner_genimg_custom" onclick="add_img_btn_custom()">From Prompt</button>
 			</div>
 			<div class="menutext">
 				Generate Speech <button type="button" class="btn btn-primary" id="btn_inner_genspeech_custom" onclick="manual_tts()">From Prompt</button>

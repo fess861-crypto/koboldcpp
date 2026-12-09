@@ -10163,6 +10163,12 @@ def show_gui():
     # Set KCPP_GUI_LANG=en before launch to restore English.
     gui_ru_enabled = os.environ.get("KCPP_GUI_LANG", "ru").lower() == "ru"
     gui_ru = {
+        "No Results Found": "Ничего не найдено",
+        "Search found no results": "По этому запросу ничего не найдено.",
+        "Invalid Config": "Не удалось открыть настройки",
+        "Could not load config '{path}': {error}": "Не удалось загрузить настройки из «{path}»: {error}",
+        "No Models Selected": "Модель не выбрана",
+        "Error: You need to load at least one AI model to continue.\n\nDo you want help finding a model?": "Чтобы продолжить, выберите хотя бы одну модель.\n\nПомочь найти модель?",
         "Quick Launch": "Быстрый старт",
         "Hardware": "Оборудование",
         "Context": "Контекст",
@@ -11099,7 +11105,7 @@ def show_gui():
                             searchedmodels.append(m["id"])
 
                 if len(searchedmodels)==0:
-                    messagebox.showinfo("No Results Found", "Search found no results")
+                    messagebox.showinfo(gui_tr("No Results Found"), gui_tr("Search found no results"))
                 searchbox1.configure(values=searchedmodels)
                 if len(searchedmodels)>0:
                     modelsearch1_var.set(searchedmodels[0])
@@ -11196,7 +11202,7 @@ def show_gui():
             try:
                 config = read_config_file(filepath)
             except (OSError, ValueError) as ex:
-                show_gui_msgbox("Invalid Config", f"Could not load config '{filepath}': {ex}")
+                show_gui_msgbox(gui_tr("Invalid Config"), gui_tr("Could not load config '{path}': {error}").format(path=filepath, error=ex))
                 return
             import_vars(config)
 
@@ -12054,7 +12060,7 @@ def show_gui():
     def guilaunch():
         if model_var.get() == "" and sd_model_var.get() == "" and whisper_model_var.get() == "" and tts_model_var.get() == "" and embeddings_model_var.get() == "" and musicdiffusion_var.get() == "" and musicllm_var.get() == "" and nomodel.get()!=1 and rpcmode_var.get()!="host":
             # prevent launch without at least one valid model
-            givehelp = show_gui_yesnobox("No Models Selected","Error: You need to load at least one AI model to continue.\n\nDo you want help finding a model?")
+            givehelp = show_gui_yesnobox(gui_tr("No Models Selected"), gui_tr("Error: You need to load at least one AI model to continue.\n\nDo you want help finding a model?"))
             if givehelp == 'yes':
                 display_help()
             return
@@ -12680,7 +12686,7 @@ def show_gui():
         try:
             config = read_config_file(filename)
         except (OSError, ValueError) as ex:
-            show_gui_msgbox("Invalid Config", f"Could not load config '{filename}': {ex}")
+            show_gui_msgbox(gui_tr("Invalid Config"), gui_tr("Could not load config '{path}': {error}").format(path=filename, error=ex))
             return
         import_vars(config)
         pass

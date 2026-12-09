@@ -200,8 +200,8 @@ select{
 
 <div class="panel">
 <div style="display:flex; gap:8px; margin-bottom:10px;">
-  <button class="secondary" onclick="switchTab('music')" id="tab_music">🎵 Create Music</button>
-  <button class="secondary" onclick="switchTab('tts')" id="tab_tts">🗣 Create TTS</button>
+  <button class="secondary" onclick="switchTab('music')" id="tab_music">🎵 Создать музыку</button>
+  <button class="secondary" onclick="switchTab('tts')" id="tab_tts">🗣 Синтезировать речь</button>
   <button class="secondary" onclick="switchTab('transcribe')" id="tab_transcribe">Распознать</button>
 </div>
 <div id="musicTab">
@@ -227,9 +227,9 @@ select{
     <div class="yue2-only hidden">
       <label for="cot" title="Choose YuE2's symbolic planning route. Full uses an ABC score with harmony, Melody uses melody-only ABC for cover-like guidance, and Off generates semantic tokens directly without an ABC score.">Режим партитуры YuE2</label>
       <select id="cot" title="Режим символьного планирования YuE2">
-        <option value="full">Full Score</option>
-        <option value="melody">Melody / Cover</option>
-        <option value="off">Direct / No Score</option>
+        <option value="full">Полная партитура</option>
+        <option value="melody">Мелодия / кавер</option>
+        <option value="off">Без партитуры</option>
       </select>
     </div>
   </div>
@@ -259,8 +259,8 @@ select{
     <div style="flex:1; min-width:0;">
       <label for="planner" title="Choose the model used to plan song details. Music LLM uses the loaded native music planner; Main LLM uses the general text model and can produce better lyrics when a capable model is loaded.">Планировщик текста</label>
       <select id="planner" title="Планировщик песни" onchange="updatePlannerOptions()">
-        <option value="music_lm">Music LLM</option>
-        <option value="main_llm">Main LLM</option>
+        <option value="music_lm">Музыкальная модель</option>
+        <option value="main_llm">Основная модель</option>
       </select>
     </div>
     <div id="gen_codes_option" class="acestep-only" style="padding:8px 0;">
@@ -416,7 +416,7 @@ select{
 
   <div style="margin-top:10px">
     <label for="transcribe_language" title="Optional spoken-language code, such as en, zh, ja, or es. Leave blank to let Whisper detect the language automatically.">Язык (необязательно)</label>
-    <input title="Transcription Language" id="transcribe_language" placeholder="e.g. en (leave blank to auto-detect)">
+    <input title="Язык расшифровки" id="transcribe_language" placeholder="Например, ru (пусто — автоопределение)">
   </div>
 
   <div style="margin-top:10px">
@@ -442,10 +442,10 @@ select{
 
   <div style="margin-top:14px">
     <label for="transcribe_baseUrl" title="Send capability checks and transcription requests to this server instead of the current origin. Do not include a trailing slash.">URL API (необязательно)</label>
-    <input title="Custom Transcription API URL" id="transcribe_baseUrl" placeholder="http://localhost:5001">
+    <input title="Адрес API расшифровки" id="transcribe_baseUrl" placeholder="http://localhost:5001">
     <label for="transcribe_baseUrlKey" title="Optional bearer token sent in the Authorization header to the selected transcription API server.">Ключ API (необязательно)</label>
     <div style="display:flex; gap:6px;">
-      <input title="Custom Transcription API Key" type="password" id="transcribe_baseUrlKey" placeholder="(Введите ключ)">
+      <input title="Ключ API расшифровки" type="password" id="transcribe_baseUrlKey" placeholder="(Введите ключ)">
     </div>
   </div>
 
@@ -457,11 +457,11 @@ select{
   </div>
   <div id="transcribeLoading" class="actions hidden">
     <button class="danger" onclick="abortRequest()">Остановить</button>
-    <div title="Please Wait, Transcription In Progress" id="inlineSpinner3" class="inline-spinner"></div>
+    <div title="Идёт расшифровка, пожалуйста, подождите" id="inlineSpinner3" class="inline-spinner"></div>
   </div>
 
   <p style="font-size:14px;margin-top:10px">
-    Transcriptions are temporary and are not saved to your library.
+    Расшифровки временные и не сохраняются в библиотеке.
   </p>
 
 </div>
