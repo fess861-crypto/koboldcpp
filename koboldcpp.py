@@ -10159,6 +10159,248 @@ def show_gui():
         pass
 
     import customtkinter as ctk
+    # IRON RU: translate presentation only; preserve internal settings and API values.
+    # Set KCPP_GUI_LANG=en before launch to restore English.
+    gui_ru_enabled = os.environ.get("KCPP_GUI_LANG", "ru").lower() == "ru"
+    gui_ru = {
+        "Quick Launch": "Быстрый старт",
+        "Hardware": "Оборудование",
+        "Context": "Контекст",
+        "Loaded Files": "Файлы",
+        "Network": "Сеть",
+        "Online Worker": "Онлайн-узел",
+        "Image Gen": "Изображения",
+        "Audio": "Аудио",
+        "Agent": "Агент",
+        "Admin": "Управление",
+        "Extra": "Дополнительно",
+        "Backend:": "Движок:",
+        "GPU ID:": "Номер GPU:",
+        "GPU Layers:": "Слои GPU:",
+        "Use MMQ": "Использовать MMQ",
+        "Context Size:": "Размер контекста:",
+        "GGUF Text Model:": "Модель GGUF:",
+        "No KV offload": "KV-кэш на CPU",
+        "SplitMode: ": "Деление: ",
+        "Autofit Padding (MB):": "Резерв (МБ):",
+        "Tensor Split:": "Доли тензоров:",
+        "Main GPU:": "Главный GPU:",
+        "Threads:": "Потоки CPU:",
+        "Batch Threads:": "Потоки пакета:",
+        "Device Override": "Выбор устройств",
+        "Batch Size:": "Размер пакета:",
+        "Physical Batch Size:": "Физ. размер пакета:",
+        "Use FlashAttention": "FlashAttention",
+        "Force AutoFit": "Автоподбор",
+        "Use SmartContext": "SmartContext",
+        "Use ContextShift": "Сдвиг контекста",
+        "Use FastForwarding": "Повторное исп. кэша",
+        "Allow SWA": "Разрешить SWA",
+        "SWA Padding Tokens:": "Резерв SWA:",
+        "Use SmartCache": "SmartCache",
+        "CacheSlots:": "Слоты кэша:",
+        "Default Gen Amt:": "Длина ответа:",
+        "Prompt Limit:": "Лимит запроса:",
+        "Default Params:": "Параметры:",
+        "Override": "Заменить",
+        "Override Native Context:": "Исходный контекст:",
+        "RoPE Scale:": "Масштаб RoPE:",
+        "Base:": "База:",
+        "Manual Rope Scale": "Ручной масштаб RoPE",
+        "Custom RoPE Config": "Настроить RoPE",
+        "(Note: QuantKV works best with flash attention)": "(QuantKV лучше работает с FlashAttention)",
+        "Quantize KV Cache:": "Квантизация KV:",
+        "No BOS Token": "Без токена BOS",
+        "Enable Guidance": "Включить Guidance",
+        "Use Jinja": "Шаблон Jinja",
+        "Jinja Thinking:": "Размышление:",
+        "Jinja Kwargs:": "Аргументы Jinja:",
+        "Think Effort:": "Усилие:",
+        "MoE Experts:": "Эксперты MoE:",
+        "MoE CPU Layers:": "Слои MoE на CPU:",
+        "FFN CPU Layers:": "FFN на CPU:",
+        "Override KV:": "Замена KV:",
+        "Override Tensors:": "Замена тензоров:",
+        "Lazy Tensors:": "Ленивые тензоры:",
+        "MoE Cache MiB:": "Кэш MoE, МиБ:",
+        "Text Model:": "Модель текста:",
+        "Text Lora:": "LoRA текста:",
+        "Multiplier: ": "Множитель: ",
+        "Multiplier:": "Множитель:",
+        "Mmproj File:": "Файл mmproj:",
+        "Vision MaxRes:": "Макс. размер:",
+        "V.Min/Max Tok:": "Мин./макс. ток.:",
+        "V.Force CPU": "Vision на CPU",
+        "Draft Model:": "Черновая модель:",
+        "Draft Amount: ": "Черновик: ",
+        "Splits: ": "Доли: ",
+        "Layers: ": "Слои: ",
+        "Use MTP": "Использовать MTP",
+        "Embeds Model:": "Эмбеддинги:",
+        "ECtx: ": "Контекст: ",
+        "Preload Story:": "Загрузка чата:",
+        "SaveData File:": "Файл данных:",
+        "Enable Server Side SaveData File": "Сохранять данные на сервере",
+        "Chat Adapter:": "Адаптер чата:",
+        "Jinja Template:": "Шаблон Jinja:",
+        "Download Dir:": "Папка загрузок:",
+        "Allow Launch Without Models": "Запуск без моделей",
+        "Host: ": "Хост: ",
+        "Port: ": "Порт: ",
+        "Remote Tunnel": "Удалённый туннель",
+        "Quiet Mode": "Тихий режим",
+        "NoCertify Mode (Insecure)": "Без проверки TLS (риск)",
+        "Shared Multiplayer": "Общий чат",
+        "Enable WebSearch": "Поиск в интернете",
+        "SSL Cert:": "Сертификат SSL:",
+        "SSL Key:": "Ключ SSL:",
+        "Password: ": "Пароль: ",
+        "Queue Limit:": "Лимит очереди:",
+        "Max Req. Size (MB):": "Макс. запрос (МБ):",
+        "IP Rate Limiter (s):": "Интервал IP (с):",
+        "Request Timeout (s):": "Таймаут (с):",
+        "Parallel Requests:": "Паралл. запросы:",
+        "Parallel Total Context:": "Общий контекст:",
+        "RPC Mode:": "Режим RPC:",
+        "RPC is disabled and will not be used": "RPC отключён",
+        "RPC Endpoints: ": "Адреса RPC: ",
+        "RPC Host IP: ": "IP хоста RPC: ",
+        "RPC Host Port: ": "Порт RPC: ",
+        "RPC Devices: ": "Устройства RPC: ",
+        "RPC Cache:": "Кэш RPC:",
+        "AI Horde Worker:": "Узел AI Horde:",
+        "Horde Model Name:": "Имя модели:",
+        "Gen. Length:": "Длина ответа:",
+        "Max Context:": "Макс. контекст:",
+        "AI Horde API Key:": "Ключ AI Horde:",
+        "Horde Worker Name:": "Имя узла Horde:",
+        "Register AI Horde API Key": "Получить ключ AI Horde",
+        "Configure for Horde": "Включить Horde",
+        "BeaverNet Worker:": "Узел BeaverNet:",
+        "BeaverNet API Key:": "Ключ BeaverNet:",
+        "Register BeaverNet API Key": "Получить ключ BeaverNet",
+        "Enable BeaverNet Worker": "Включить BeaverNet",
+        "Image Model:": "Модель изображений:",
+        "Clamp Resolution (Hard):": "Жёсткий лимит:",
+        "(Soft):": "Мягкий:",
+        "Runtime LoRAs": "Динамические LoRA",
+        "ImgThreads:": "Потоки:",
+        "ImgGPU:": "GPU:",
+        "Compress Weights: ": "Сжать веса: ",
+        "Image LoRAs:": "LoRA изображений:",
+        "LoRA Dir:": "Папка LoRA:",
+        "Image LLM:": "LLM изображений:",
+        "Clip-1 File:": "Файл CLIP-1:",
+        "Clip-2 File:": "Файл CLIP-2:",
+        "Upscaler:": "Апскейлер:",
+        "Image VAE:": "VAE изображений:",
+        "Audio VAE:": "VAE аудио:",
+        "Automatic VAE (TAE SD)": "Авто VAE (TAE SD)",
+        "VAE Tiling Threshold:": "Порог плиток VAE:",
+        "Model Offload": "Выгрузка модели",
+        "VAE dev:": "VAE на:",
+        "CLIP dev:": "CLIP на:",
+        "VRAM Limiter (MB):": "Лимит VRAM (МБ):",
+        "Transcriber:": "Распознавание:",
+        "STT Aligner:": "Выравнивание STT:",
+        "TTS Model:": "Модель TTS:",
+        "TTS Threads:": "Потоки TTS:",
+        "TTS Max Words:": "Лимит слов TTS:",
+        "TTS Use GPU": "TTS на GPU",
+        "TTS Extra Model (Required for some models):": "Доп. модель TTS (при необходимости):",
+        "TTS Voices Dir:": "Папка голосов:",
+        "MusicLLM:": "LLM музыки:",
+        "MusicEmbeds:": "Эмбеддинги музыки:",
+        "MusicDiffuser:": "Диффузия музыки:",
+        "MusicVAE:": "VAE музыки:",
+        "Music Low VRAM": "Экономия VRAM",
+        "Launch KoboldCpp Agent": "Запустить агент KoboldCpp",
+        "Load Agent Session:": "Сессия агента:",
+        "Enable Model Administration": "Управление моделями",
+        "Admin Password:": "Пароль админа:",
+        "Config Directory (Required):": "Папка конфигов (обязательно):",
+        "Base config .kcpps (Optional, for reloading):": "Базовый .kcpps (необязательно):",
+        "Auto Unload Timeout:": "Таймаут выгрузки:",
+        "SingleInstance Mode": "Один экземпляр",
+        "Router Mode": "Маршрутизатор",
+        "Autoswap Mode": "Автосмена модели",
+        "Autoswap Threshold (MB):": "Порог смены (МБ):",
+        "Extract KoboldCpp Files": "Извлечение файлов",
+        "Export as .kcppt template": "Экспорт .kcppt",
+        "Analyze GGUF/Safetensors File": "Анализ GGUF/Safetensors",
+        "File Extensions Handler": "Ассоциации файлов",
+        "Use Classic FilePicker": "Обычный выбор файла",
+        "Spawn Terminal Logs": "Журнал терминала",
+        "Launch Browser": "Открыть браузер",
+        "Use MMAP": "Использовать mmap",
+        "High Priority": "Высокий приоритет",
+        "Use mlock": "Использовать mlock",
+        "Debug Mode": "Режим отладки",
+        "Keep Foreground": "На переднем плане",
+        "CLI Terminal Only": "Только терминал",
+        "No Op offload": "Операции на CPU",
+        "Browse": "Обзор",
+        "HF Search": "Поиск HF",
+        "Run Benchmark": "Тест скорости",
+        "Pick Premade": "Из шаблонов",
+        "Unpack KoboldCpp To Folder": "Распаковать в папку",
+        "Generate LaunchTemplate": "Создать шаблон",
+        "Analyze Model": "Анализ модели",
+        "Register": "Связать",
+        "Unregister": "Отвязать",
+        "Spawn Terminal": "Терминал",
+        "Launch": "Запуск",
+        "Update": "Обновить",
+        "Save Config": "Сохранить",
+        "Load Config": "Загрузить",
+        "Get Help": "Помощь",
+        "Enter Search String:": "Строка поиска:",
+        "Search Huggingface": "Поиск Hugging Face",
+        "Selected Model:": "Выбранная модель:",
+        "Selected Quant:": "Квантизация:",
+        "Confirm Selection": "Подтвердить",
+        "Helpful Newbie Resources": "Справка для начинающих",
+        "Read the Wiki": "Читать Wiki",
+        "Read Starter Guides": "Руководства",
+        "Search Model on Hugginface": "Найти модель на HF",
+        "Or, Pick an Easy Template for Newbies": "Или выберите простой шаблон",
+        "Load Template": "Загрузить шаблон",
+        "Model File Browser": "Поиск модели",
+        "Select GGUF or GGML Model File": "Выберите модель GGUF/GGML",
+        "Select Lora File": "Выберите LoRA",
+        "Select Audio or Vision mmproj File": "Выберите mmproj для аудио или изображений",
+        "Select a mcp.json configuration file": "Выберите конфигурацию MCP JSON",
+        "Select Embeddings Model File": "Выберите модель эмбеддингов",
+        "Select directory to store all model downloads": "Выберите папку загрузки моделей",
+        "Select a KoboldCpp Agent JSON save file": "Выберите сохранённую сессию агента",
+        "(Set -1 for Auto)": "(-1 — авто)",
+        "(dGPUs only, tensor split sets ratio)": "(дискретные GPU, доли задают пропорции)",
+        "Select a backend to use.\nCUDA runs on Nvidia GPUs, and is much faster.\nVulkan works on all GPUs but is somewhat slower.\nOtherwise, runs on CPU only.\nNoAVX2 and Failsafe modes support older PCs.": "Выберите движок вычислений. CUDA — для совместимых NVIDIA.\nVulkan — для совместимых видеокарт. CPU — без GPU.\nNoAVX2 и Failsafe предназначены для старых ПК.",
+        "Which GPU ID to load the model with.\nNormally your main GPU is #1, but it can vary for multi GPU setups.": "Номер видеокарты для загрузки модели.\nПри нескольких GPU номер может отличаться.",
+        "How many layers to offload onto the GPU.\nUsage varies based on model type and increases with model and context size.\nRequires some trial and error to find the best fit value.\n\nNote: The auto estimation is often inaccurate! Please set layers yourself for best results!": "Число слоёв модели на GPU. 0 — слои на CPU.\nПотребление VRAM зависит от модели и контекста.\nАвтоподбор может ошибаться: проверьте значение вручную.",
+        "How many threads to use.\nRecommended value is your CPU core count, defaults are usually OK.": "Количество потоков CPU.\nНачните с числа физических ядер, затем сравните скорость.",
+        "How many threads to use during batched processing.\nIf left blank, uses same value as regular thread count.": "Потоки для пакетной обработки запроса.\nПустое поле — обычное число потоков.",
+        "How many tokens to process at once per batch.\nLarger values use more memory.": "Число токенов в пакете. Большие значения требуют больше памяти.",
+        "How many tokens to process at once in each physical batch.\nThe default matches Batch Size. Smaller values may use less memory.": "Число токенов в физическом пакете.\nПо умолчанию равно размеру пакета. Уменьшение экономит память.",
+        "What is the maximum context size to support. Model specific. You cannot exceed it.\nLarger contexts require more memory, and not all models support it.": "Максимальный размер контекста в токенах.\nБольшой контекст расходует больше памяти. Учитывайте предел модели.",
+        "Select a GGUF or GGML model file on disk to be loaded.": "Выберите файл модели GGUF или GGML на диске.",
+        "Enable flash attention for GGUF models.": "Включить FlashAttention для моделей GGUF.",
+        "Use mmap to load models if enabled, model will not be unloadable": "Использовать отображение файла модели в память (mmap).\nВ этом режиме выгрузка модели ограничена.",
+        "Launches your default browser after model loading is complete": "Открывает браузер после загрузки модели.",
+        "Uses Context Shifting to reduce reprocessing.\nRecommended. Check the wiki for more info.": "Сдвиг контекста уменьшает повторную обработку.\nРекомендуется. Подробнее в Wiki.",
+        "Use fast forwarding to recycle previous context (always reprocess if disabled).\nRecommended.": "Повторное использование предыдущего контекста.\nРекомендуется.",
+        "Automatically attempt to fit the model in the best possible way. Overrides everything else.\nNot recommended for multi model setups. Experimental.": "Автоматически подбирает размещение модели, переопределяя другие настройки.\nЭкспериментально; не рекомендуется для нескольких моделей.",
+        "Creates a trycloudflare tunnel.\nAllows you to access koboldcpp from other devices over an internet URL.": "Создаёт туннель trycloudflare для доступа из интернета.\nНе включайте без необходимости.",
+        "Prevents all generation related terminal output from being displayed.": "Скрывает вывод генерации в терминале.",
+        "Enables using jinja chat template formatting for chat completions endpoint. Other endpoints are unaffected.": "Использует шаблон Jinja для chat completions. Другие API не меняются.",
+        "Enables mlock, preventing the RAM used to load the model from being paged out.": "Блокирует память модели, препятствуя её вытеснению в файл подкачки.",
+        "How to split the model across multiple GPUs. Layer split is default.": "Способ распределения модели между GPU. По умолчанию — по слоям.",
+        "How much spare allowance in MB should autofit reserve? If it's too little, the load might fail.": "Резерв памяти для автоподбора в МБ. Слишком малый резерв может вызвать ошибку загрузки.",
+    }
+
+    def gui_tr(value):
+        return gui_ru.get(value, value) if gui_ru_enabled and isinstance(value, str) else value
+
     nextstate = 0 #0=exit, 1=launch
     original_windowwidth = int(590)
     original_windowheight = int(590)
@@ -10258,6 +10500,7 @@ def show_gui():
     # trigger empty tooltip then remove it
     def show_tooltip(event, tooltip_text=None):
         nonlocal gtooltip_box, gtooltip_label
+        tooltip_text = gui_tr(tooltip_text)
         if not gtooltip_box and not gtooltip_label:
             gtooltip_box = ctk.CTkToplevel(root)
             gtooltip_box.configure(fg_color="#ffffe0")
@@ -10500,9 +10743,9 @@ def show_gui():
         tabcontent[name].grid_propagate(False)
         if idx == 0:
             tabcontent[name].grid(row=idx, sticky="nsew")
-        ctk.CTkLabel(tabcontent[name], text= name, font=ctk.CTkFont(None, 14, 'bold')).grid(row=0, padx=12, pady = 5, stick='nw')
+        ctk.CTkLabel(tabcontent[name], text=gui_tr(name), font=ctk.CTkFont(None, 14, 'bold')).grid(row=0, padx=12, pady = 5, stick='nw')
 
-        navbuttons[name] = ctk.CTkButton(navbuttonframe, text=name, width = 100, corner_radius=0 , command = lambda d=name:tabbuttonaction(d), hover_color="#868a94" )
+        navbuttons[name] = ctk.CTkButton(navbuttonframe, text=gui_tr(name), width = 100, corner_radius=0 , command = lambda d=name:tabbuttonaction(d), hover_color="#868a94" )
         navbuttons[name].grid(row=idx)
 
     tabbuttonaction(tabnames[0])
@@ -10511,7 +10754,7 @@ def show_gui():
 
     # helper functions
     def makecheckbox(parent, text, variable=None, row=0, column=0, command=None, padx=8,tooltiptxt=""):
-        temp = ctk.CTkCheckBox(parent, text=text,variable=variable, onvalue=1, offvalue=0)
+        temp = ctk.CTkCheckBox(parent, text=gui_tr(text),variable=variable, onvalue=1, offvalue=0)
         if command is not None and variable is not None:
             variable.trace_add("write", command)
         temp.grid(row=row,column=column, padx=padx, pady=1, stick="nw")
@@ -10532,7 +10775,7 @@ def show_gui():
         return combo, label
 
     def makelabel(parent, text, row, column=0, tooltiptxt="", columnspan=1, padx=8):
-        temp = ctk.CTkLabel(parent, text=text)
+        temp = ctk.CTkLabel(parent, text=gui_tr(text))
         temp.grid(row=row, column=column, padx=padx, pady=1, stick="nw", columnspan=columnspan)
         if tooltiptxt!="":
             temp.bind("<Enter>", lambda event: show_tooltip(event, tooltiptxt))
@@ -10540,7 +10783,7 @@ def show_gui():
         return temp
 
     def makehyperlink(parent, text, url, row, column=0, columnspan=1):
-        link = ctk.CTkLabel(parent, text=text, text_color="#3B8ED0", font=ctk.CTkFont(underline=True), cursor="hand2")
+        link = ctk.CTkLabel(parent, text=gui_tr(text), text_color="#3B8ED0", font=ctk.CTkFont(underline=True), cursor="hand2")
         link.grid(row=row, column=column, columnspan=columnspan, padx=8, pady=1, sticky="nw")
         link.bind("<Button-1>", lambda event: LaunchWebbrowser(url, f"Could not open {url} in a browser."))
         return link
@@ -10548,7 +10791,7 @@ def show_gui():
     def makeslider(parent, label, options, var, row=0, width=160, height=12, set=0, tooltip=""):
         slider_row = ctk.CTkFrame(parent, fg_color="transparent")
         slider_row.grid(row=row, column=0, columnspan=2, padx=8, sticky="w")
-        titleLabel = ctk.CTkLabel(slider_row, text=label)
+        titleLabel = ctk.CTkLabel(slider_row, text=gui_tr(label))
         titleLabel.grid(row=0, column=0, padx=(0, 8), sticky="w")
         if tooltip:
             titleLabel.bind("<Enter>", lambda event: show_tooltip(event, tooltip))
@@ -10599,7 +10842,7 @@ def show_gui():
                 if onchoosefile:
                     onchoosefile(var.get())
         entry = ctk.CTkEntry(parent, width, textvariable=var)
-        button = ctk.CTkButton(parent, 50, text="Browse", command= lambda a=var,b=searchtext:getfilename(a,b))
+        button = ctk.CTkButton(parent, 50, text=gui_tr("Browse"), command= lambda a=var,b=gui_tr(searchtext):getfilename(a,b))
         if singlerow:
             if singlecol:
                 entry.grid(row=row, column=0, padx=((94)+8), pady=2, stick="w")
@@ -10624,7 +10867,7 @@ def show_gui():
         fileinfotxt_var = ctk.StringVar(value="")
         # Create popup window
         popup = ctk.CTkToplevel(root)
-        popup.title("Model File Browser")
+        popup.title(gui_tr("Model File Browser"))
         popup.geometry("400x400")
         searchedmodels = []
         searchedsizes = []
@@ -10729,24 +10972,24 @@ def show_gui():
                 fileinfotxt_var.set("")
                 print(f"Error: {e}")
 
-        ctk.CTkLabel(popup, text="Enter Search String:").pack(pady=(10, 0))
+        ctk.CTkLabel(popup, text=gui_tr("Enter Search String:")).pack(pady=(10, 0))
         model_search = ctk.CTkEntry(popup, width=300)
         model_search.pack(pady=5)
         model_search.insert(0, "")
 
-        ctk.CTkButton(popup, text="Search Huggingface", command=fetch_search_models).pack(pady=5)
+        ctk.CTkButton(popup, text=gui_tr("Search Huggingface"), command=fetch_search_models).pack(pady=5)
 
-        ctk.CTkLabel(popup, text="Selected Model:").pack(pady=(10, 0))
+        ctk.CTkLabel(popup, text=gui_tr("Selected Model:")).pack(pady=(10, 0))
         searchbox1 = ctk.CTkComboBox(popup, values=[], width=340, variable=modelsearch1_var, state="readonly")
         searchbox1.pack(pady=5)
-        ctk.CTkLabel(popup, text="Selected Quant:").pack(pady=(10, 0))
+        ctk.CTkLabel(popup, text=gui_tr("Selected Quant:")).pack(pady=(10, 0))
         searchbox2 = ctk.CTkComboBox(popup, values=[], width=340, variable=modelsearch2_var, state="readonly")
         searchbox2.pack(pady=5)
         modelsearch1_var.trace_add("write", fetch_search_quants)
         modelsearch2_var.trace_add("write", update_search_quant_file_size)
         ctk.CTkLabel(popup, text="", textvariable=fileinfotxt_var, text_color="#ffff00").pack(pady=(10, 0))
-        ctk.CTkButton(popup, text="Confirm Selection", command=confirm_search_model_choice).pack(pady=5)
-        ctk.CTkButton(popup, text="Get Help", fg_color="#992222", hover_color="#bb3333", command=hfsearch_get_help).pack(pady=5)
+        ctk.CTkButton(popup, text=gui_tr("Confirm Selection"), command=confirm_search_model_choice).pack(pady=5)
+        ctk.CTkButton(popup, text=gui_tr("Get Help"), fg_color="#992222", hover_color="#bb3333", command=hfsearch_get_help).pack(pady=5)
 
         popup.transient(root)
 
@@ -10857,8 +11100,8 @@ def show_gui():
             quick_layercounter_label.configure(text=f"(Auto) ({max_gpu_layers} Total Layers)")
             layercounter_label.configure(text=f"(Auto) ({max_gpu_layers} Total Layers)")
         elif gpu_be and gpulayers_var.get()=="":
-            quick_layercounter_label.configure(text="(Set -1 for Auto)")
-            layercounter_label.configure(text="(Set -1 for Auto)")
+            quick_layercounter_label.configure(text=gui_tr("(Set -1 for Auto)"))
+            layercounter_label.configure(text=gui_tr("(Set -1 for Auto)"))
         else:
             layercounter_label.grid_remove()
             quick_layercounter_label.grid_remove()
@@ -10884,8 +11127,8 @@ def show_gui():
             except Exception:
                 pass
         else:
-            quick_gpuname_label.configure(text="(dGPUs only, tensor split sets ratio)")
-            gpuname_label.configure(text="(dGPUs only, tensor split sets ratio)")
+            quick_gpuname_label.configure(text=gui_tr("(dGPUs only, tensor split sets ratio)"))
+            gpuname_label.configure(text=gui_tr("(dGPUs only, tensor split sets ratio)"))
 
     gpu_choice_var.trace_add("write", changed_gpu_choice_var)
     gpulayers_var.trace_add("write", changed_gpulayers_estimate)
@@ -11071,7 +11314,7 @@ def show_gui():
     # load model
     makefileentry(quick_tab, "GGUF Text Model:", "Select GGUF or GGML Model File", model_var, 50, 280, onchoosefile=on_picked_model_file,tooltiptxt="Select a GGUF or GGML model file on disk to be loaded.")
     model_var.trace_add("write", gui_changed_modelfile)
-    ctk.CTkButton(quick_tab, width=70, text = "HF Search", command = model_searcher ).grid(row=51,column=1, stick="sw", padx=184, pady=2)
+    ctk.CTkButton(quick_tab, width=70, text = gui_tr("HF Search"), command = model_searcher ).grid(row=51,column=1, stick="sw", padx=184, pady=2)
 
     # Hardware Tab
     hardware_tab = tabcontent["Hardware"]
@@ -11144,7 +11387,7 @@ def show_gui():
     makecheckbox(hardware_tab, "Use FlashAttention", flashattention_var, 100, command=toggleflashattn,  tooltiptxt="Enable flash attention for GGUF models.")
 
     makecheckbox(hardware_tab, "Force AutoFit", autofit_var, 100,0,command=changed_autofit,padx=160, tooltiptxt="Automatically attempt to fit the model in the best possible way. Overrides everything else.\nNot recommended for multi model setups. Experimental.")
-    ctk.CTkButton(hardware_tab , text = "Run Benchmark", command = guibench ).grid(row=110,column=0, stick="nw", padx= 8, pady=2)
+    ctk.CTkButton(hardware_tab , text = gui_tr("Run Benchmark"), command = guibench ).grid(row=110,column=0, stick="nw", padx= 8, pady=2)
 
 
     # Context Tab
@@ -11271,7 +11514,7 @@ def show_gui():
     model_tab = tabcontent["Loaded Files"]
 
     makefileentry(model_tab, "Text Model:", "Select GGUF or GGML Model File", model_var, 1,width=205,singlerow=True, onchoosefile=on_picked_model_file,tooltiptxt="Select a GGUF or GGML model file on disk to be loaded.")
-    ctk.CTkButton(model_tab, width=70, text = "HF Search", command = model_searcher ).grid(row=1,column=0, stick="nw", padx=(370), pady=2)
+    ctk.CTkButton(model_tab, width=70, text = gui_tr("HF Search"), command = model_searcher ).grid(row=1,column=0, stick="nw", padx=(370), pady=2)
     makefileentry(model_tab, "Text Lora:", "Select Lora File",lora_var, 3,width=160,singlerow=True,tooltiptxt="Select an optional GGML Text LoRA adapter to use.\nLeave blank to skip.")
     makelabelentry(model_tab, "Multiplier: ", loramult_var, 3, 50,padx=(390),singleline=True,tooltip="Scale multiplier for Text LoRA Strength. Default is 1.0", labelpadx=(330))
     makefileentry(model_tab, "Mmproj File:", "Select Audio or Vision mmproj File", mmproj_var, 7,width=280,singlerow=True,tooltiptxt="Select a mmproj file to use for multimodal models for vision and audio recognition.\nLeave blank to skip.")
@@ -11326,7 +11569,7 @@ def show_gui():
         fnam = zentk_askopenfilename(title="Pick Premade ChatCompletions Adapter",filetypes=[("JSON Adapter", "*.json")], initialdir=initialDir)
         if fnam:
             chatcompletionsadapter_var.set(fnam)
-    ctk.CTkButton(model_tab, 64, text="Pick Premade", command=pickpremadetemplate).grid(row=24, column=0, padx=(350), pady=2, stick="nw")
+    ctk.CTkButton(model_tab, 64, text=gui_tr("Pick Premade"), command=pickpremadetemplate).grid(row=24, column=0, padx=(350), pady=2, stick="nw")
     makefileentry(model_tab, "Jinja Template:", "Select a custom Jinja chat template", jinjatemplate_var, 30, width=280, filetypes=[("Jinja Template", "*.jinja")], singlerow=True, tooltiptxt="Select a custom Jinja chat template, will overwrite model jinja chat template")
 
     mmproj_var.trace_add("write", gui_changed_modelfile)
@@ -11605,15 +11848,15 @@ def show_gui():
     # extra tab
     extra_tab = tabcontent["Extra"]
     makelabel(extra_tab, "Extract KoboldCpp Files", 3, 0,tooltiptxt="Unpack KoboldCpp to a local directory to modify its files. You can also launch via koboldcpp.py for faster startup.")
-    ctk.CTkButton(extra_tab , text = "Unpack KoboldCpp To Folder", command = unpack_to_dir ).grid(row=3,column=0, stick="w", padx=(210), pady=2)
+    ctk.CTkButton(extra_tab , text = gui_tr("Unpack KoboldCpp To Folder"), command = unpack_to_dir ).grid(row=3,column=0, stick="w", padx=(210), pady=2)
     makelabel(extra_tab, "Export as .kcppt template", 4, 0,tooltiptxt="Creates a KoboldCpp launch template for others to use.\nEmbeds JSON files directly into exported file when saving.\nWhen loaded, forces the backend to be automatically determined.\nWarning! Not recommended for beginners!")
-    ctk.CTkButton(extra_tab , text = "Generate LaunchTemplate", command = kcpp_export_template ).grid(row=4,column=0, stick="w", padx=(210), pady=2)
+    ctk.CTkButton(extra_tab , text = gui_tr("Generate LaunchTemplate"), command = kcpp_export_template ).grid(row=4,column=0, stick="w", padx=(210), pady=2)
     makelabel(extra_tab, "Analyze GGUF/Safetensors File", 6, 0,tooltiptxt="Reads the metadata, weight types and tensor names in any GGUF or safetensors file.")
-    ctk.CTkButton(extra_tab , text = "Analyze Model", command = analyze_gguf_model_wrapper ).grid(row=6,column=0, stick="w", padx=(210), pady=2)
+    ctk.CTkButton(extra_tab , text = gui_tr("Analyze Model"), command = analyze_gguf_model_wrapper ).grid(row=6,column=0, stick="w", padx=(210), pady=2)
     if os.name == 'nt':
         makelabel(extra_tab, "File Extensions Handler", 10, 0,tooltiptxt="Makes KoboldCpp the default handler for .kcpps, .kcppt, .ggml and .gguf files.")
-        ctk.CTkButton(extra_tab , text = "Register", width=90, command = register_koboldcpp ).grid(row=10,column=0, stick="w", padx= (210), pady=2)
-        ctk.CTkButton(extra_tab , text = "Unregister", width=90, command = unregister_koboldcpp ).grid(row=10,column=0, stick="w", padx= (304), pady=2)
+        ctk.CTkButton(extra_tab , text = gui_tr("Register"), width=90, command = register_koboldcpp ).grid(row=10,column=0, stick="w", padx= (210), pady=2)
+        ctk.CTkButton(extra_tab , text = gui_tr("Unregister"), width=90, command = unregister_koboldcpp ).grid(row=10,column=0, stick="w", padx= (304), pady=2)
     if sys.platform == "linux":
         def togglezenity(a,b,c):
             global zenity_permitted
@@ -11647,7 +11890,7 @@ def show_gui():
             print(f"Spawn Extra Terminal Failed: {e}")
     if sys.platform == "linux":
         makelabel(extra_tab, "Spawn Terminal Logs", 12, 0,tooltiptxt="A simple terminal logger that duplicates the command line output.")
-        ctk.CTkButton(extra_tab , text = "Spawn Terminal", command = showtermlogs ).grid(row=12,column=0, stick="w", padx= 210, pady=2)
+        ctk.CTkButton(extra_tab , text = gui_tr("Spawn Terminal"), command = showtermlogs ).grid(row=12,column=0, stick="w", padx= 210, pady=2)
 
     # refresh
     runopts_var.trace_add("write", changerunmode)
@@ -12359,16 +12602,16 @@ def show_gui():
             if data is not None:
                 import_vars(data)
             popup.destroy()
-        ctk.CTkLabel(popup, text="Helpful Newbie Resources").pack(pady=(5, 0))
-        ctk.CTkButton(popup, text="Read the Wiki", command=display_wiki).pack(pady=5)
-        ctk.CTkButton(popup, text="Read Starter Guides", command=display_starter_guides).pack(pady=5)
-        ctk.CTkButton(popup, text="Search Model on Hugginface", command=display_hf).pack(pady=5)
-        ctk.CTkLabel(popup, text="Or, Pick an Easy Template for Newbies").pack(pady=(12, 0))
+        ctk.CTkLabel(popup, text=gui_tr("Helpful Newbie Resources")).pack(pady=(5, 0))
+        ctk.CTkButton(popup, text=gui_tr("Read the Wiki"), command=display_wiki).pack(pady=5)
+        ctk.CTkButton(popup, text=gui_tr("Read Starter Guides"), command=display_starter_guides).pack(pady=5)
+        ctk.CTkButton(popup, text=gui_tr("Search Model on Hugginface"), command=display_hf).pack(pady=5)
+        ctk.CTkLabel(popup, text=gui_tr("Or, Pick an Easy Template for Newbies")).pack(pady=(12, 0))
         templatecatbox = ctk.CTkComboBox(popup, values=[NEWB_TEMPLATE_LBL,POPULAR_TEMPLATE_LBL], width=280, variable=templatecatbox_var, state="readonly")
         templatecatbox.pack(pady=5)
         templatechoicebox = ctk.CTkComboBox(popup, values=[], width=280, variable=templatedchoice_var, state="readonly")
         templatechoicebox.pack(pady=5)
-        ctk.CTkButton(popup, text="Load Template", command=load_easy_template).pack(pady=5)
+        ctk.CTkButton(popup, text=gui_tr("Load Template"), command=load_easy_template).pack(pady=5)
         newbdesc1 = ctk.CTkLabel(popup, text="LowSpec = Recommend 6GB VRAM\nMidSpec = Recommend 12GB VRAM\nHighSpec = Recommend 24GB VRAM")
         newbdesc1.pack(pady=(10, 0))
         newbdesc2 = ctk.CTkLabel(popup, text="Quickly get started with basic templates.\nSelect your desired use case.")
@@ -12388,12 +12631,12 @@ def show_gui():
     def display_updates():
         LaunchWebbrowser("https://github.com/LostRuins/koboldcpp/releases/latest","Cannot launch updates in browser.")
 
-    ctk.CTkButton(tabs , text = "Launch", fg_color="#2f8d3c", hover_color="#2faa3c", command = guilaunch, width=100, height = 35 ).grid(row=1,column=1, stick="se", padx=(25), pady=5)
+    ctk.CTkButton(tabs , text = gui_tr("Launch"), fg_color="#2f8d3c", hover_color="#2faa3c", command = guilaunch, width=100, height = 35 ).grid(row=1,column=1, stick="se", padx=(25), pady=5)
 
-    ctk.CTkButton(tabs , text = "Update", fg_color="#9900cc", hover_color="#aa11dd", command = display_updates, width=90, height = 35 ).grid(row=1,column=0, stick="sw", padx= 5, pady=5)
-    ctk.CTkButton(tabs , text = "Save Config", fg_color="#084a66", hover_color="#085a88", command = save_config_gui, width=60, height = 35 ).grid(row=1,column=1, stick="sw", padx= 5, pady=5)
-    ctk.CTkButton(tabs , text = "Load Config", fg_color="#084a66", hover_color="#085a88", command = load_config_gui, width=60, height = 35 ).grid(row=1,column=1, stick="sw", padx= (92), pady=5)
-    ctk.CTkButton(tabs , text = "Get Help", fg_color="#992222", hover_color="#bb3333", command = display_help, width=70, height = 35 ).grid(row=1,column=1, stick="sw", padx= (180), pady=5)
+    ctk.CTkButton(tabs , text = gui_tr("Update"), fg_color="#9900cc", hover_color="#aa11dd", command = display_updates, width=90, height = 35 ).grid(row=1,column=0, stick="sw", padx= 5, pady=5)
+    ctk.CTkButton(tabs , text = gui_tr("Save Config"), fg_color="#084a66", hover_color="#085a88", command = save_config_gui, width=60, height = 35 ).grid(row=1,column=1, stick="sw", padx= 5, pady=5)
+    ctk.CTkButton(tabs , text = gui_tr("Load Config"), fg_color="#084a66", hover_color="#085a88", command = load_config_gui, width=60, height = 35 ).grid(row=1,column=1, stick="sw", padx= (92), pady=5)
+    ctk.CTkButton(tabs , text = gui_tr("Get Help"), fg_color="#992222", hover_color="#bb3333", command = display_help, width=70, height = 35 ).grid(row=1,column=1, stick="sw", padx= (180), pady=5)
 
     # start a thread that tries to get actual gpu names and layer counts
     gpuinfo_thread = threading.Thread(target=auto_set_backend_gui)
