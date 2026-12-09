@@ -3083,6 +3083,25 @@ Current version indicated by LITEVER below.
 		background-position: 8px;
 		background-size: 24px;
 	}
+	.corpo_save_actions
+	{
+		margin-top: auto;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+		padding: 2px 6px 2px 2px;
+	}
+	.corpo_save_actions .corpo_leftpanel_btn
+	{
+		width: auto;
+		flex: 1 0 auto;
+		margin: 0;
+		min-height: 28px;
+		padding: 3px 6px 3px 28px;
+		background-size: 16px;
+		background-position: 7px center;
+		font-size: 14px;
+	}
 	.corporightpanel
 	{
 		width: 100%;
@@ -17506,7 +17525,7 @@ Current version indicated by LITEVER below.
 			}
 			else
 			{
-				msgbox("Nothing to save - Current session is empty.","Not Saved");
+				msgbox("Текущий сеанс пуст. Сохранять нечего.","Не сохранено");
 			}
 		}
 		else
@@ -29795,31 +29814,31 @@ Current version indicated by LITEVER below.
 	function populate_corpo_leftpanel_topper()
 	{
 		let panel = document.getElementById('corpoleftpanelitemstopper');
-		let panelitems = `<div onclick="btn_memory()" class="corpo_leftpanel_btn" type="button" style="background-image: var(--img_gear); padding-left: 44px;">Context</div>
-		<div onclick="btn_editmode()" class="corpo_leftpanel_btn" type="button" style="background-image: var(--img_corpo_edit); padding-left: 44px;">Raw Editor</div>
-		<div onclick="update_toggle_lightmode(true)" class="corpo_leftpanel_btn" type="button" style="background-image: var(--img_corpo_theme); padding-left: 44px;">Light / Dark Mode</div>`;
+		let panelitems = `<div onclick="btn_memory()" class="corpo_leftpanel_btn" type="button" style="background-image: var(--img_gear); padding-left: 44px;">Контекст</div>
+		<div onclick="btn_editmode()" class="corpo_leftpanel_btn" type="button" style="background-image: var(--img_corpo_edit); padding-left: 44px;">Редактор текста</div>
+		<div onclick="update_toggle_lightmode(true)" class="corpo_leftpanel_btn" type="button" style="background-image: var(--img_corpo_theme); padding-left: 44px;">Светлая / тёмная тема</div>`;
 
 		if(localsettings.opmode==3||localsettings.opmode==4)
 		{
-			panelitems += `<div onclick="show_groupchat_select()" class="corpo_leftpanel_btn" type="button" style="background-image: var(--img_chat_mono); padding-left: 44px;">Chat Select</div>`;
+			panelitems += `<div onclick="show_groupchat_select()" class="corpo_leftpanel_btn" type="button" style="background-image: var(--img_chat_mono); padding-left: 44px;">Выбор чата</div>`;
 		}
 		else if(localsettings.opmode==2)
 		{
-			let amode = (localsettings.adventure_switch_mode==0?"Story Mode":(localsettings.adventure_switch_mode==1?"Action Mode":"Dice Mode"))
-			panelitems += `<div onclick="btn_adventure_mode()" class="corpo_leftpanel_btn" type="button" >Adventure: ${amode}</div>`;
+			let amode = (localsettings.adventure_switch_mode==0?"История":(localsettings.adventure_switch_mode==1?"Действия":"Бросок кубика"))
+			panelitems += `<div onclick="btn_adventure_mode()" class="corpo_leftpanel_btn" type="button" >Приключение: ${amode}</div>`;
 		}
 		let mini_toggles = [];
 		if(is_using_kcpp_with_websearch())
 		{
-			mini_toggles.push(`<div onclick="toggle_websearch_minibtn()" class="corpo_leftpanel_btn" type="button" style="background-image: var(--img_websearch_mono); padding-left: 36px; flex: 1 1 0; min-width: 0;">${localsettings.websearch_enabled?"<span class='color_green'>On</span>":"<span class='color_gray'>Off</span>"}</div>`);
+			mini_toggles.push(`<div onclick="toggle_websearch_minibtn()" class="corpo_leftpanel_btn" type="button" style="background-image: var(--img_websearch_mono); padding-left: 36px; flex: 1 1 0; min-width: 0;">${localsettings.websearch_enabled?"<span class='color_green'>Вкл.</span>":"<span class='color_gray'>Выкл.</span>"}</div>`);
 		}
 		if(is_using_kcpp_with_tts())
 		{
-			mini_toggles.push(`<div onclick="toggle_tts_minibtn()" class="corpo_leftpanel_btn" type="button" style="background-image: var(${localsettings.tts_mode>0?"--img_sound":"--img_mute"}); padding-left: 36px; flex: 1 1 0; min-width: 0;">${localsettings.tts_mode>0?"<span class='color_green'>On</span>":"<span class='color_gray'>Off</span>"}</div>`);
+			mini_toggles.push(`<div onclick="toggle_tts_minibtn()" class="corpo_leftpanel_btn" type="button" style="background-image: var(${localsettings.tts_mode>0?"--img_sound":"--img_mute"}); padding-left: 36px; flex: 1 1 0; min-width: 0;">${localsettings.tts_mode>0?"<span class='color_green'>Вкл.</span>":"<span class='color_gray'>Выкл.</span>"}</div>`);
 		}
 		if(is_using_kcpp_with_whisper())
 		{
-			mini_toggles.push(`<div onclick="toggle_voice_input_minibtn()" class="corpo_leftpanel_btn" type="button" style="background-image: var(${localsettings.voice_typing_mode>0?"--img_mic":"--img_mic_off"}); padding-left: 36px; flex: 1 1 0; min-width: 0;">${localsettings.voice_typing_mode>0?"<span class='color_green'>On</span>":"<span class='color_gray'>Off</span>"}</div>`);
+			mini_toggles.push(`<div onclick="toggle_voice_input_minibtn()" class="corpo_leftpanel_btn" type="button" style="background-image: var(${localsettings.voice_typing_mode>0?"--img_mic":"--img_mic_off"}); padding-left: 36px; flex: 1 1 0; min-width: 0;">${localsettings.voice_typing_mode>0?"<span class='color_green'>Вкл.</span>":"<span class='color_gray'>Выкл.</span>"}</div>`);
 		}
 		panelitems += `<div style="display: flex; width: 100%;">${mini_toggles.join("")}</div>`;
 		panel.innerHTML = panelitems;
@@ -29844,8 +29863,8 @@ Current version indicated by LITEVER below.
 		}
 		locationdropdown.value = corpo_save_location;
 		populate_corpo_leftpanel_topper();
-		let itemname = (corpo_save_location===SAVE_LOCATION_SCENARIO?"scenario":"save");
-		panel.innerHTML = `<div class="color_gray" style="padding:6px;">Loading ${itemname}s...</div>`;
+		const isScenario = corpo_save_location === SAVE_LOCATION_SCENARIO;
+		panel.innerHTML = `<div class="color_gray" style="padding:6px;">${isScenario ? "Загрузка сценариев…" : "Загрузка сохранений…"}</div>`;
 
 		let request = ++corpo_slotlist_request;
 		let render_slotlabels = function(labels)
@@ -29865,7 +29884,7 @@ Current version indicated by LITEVER below.
 			}
 			if(panel.childElementCount==0)
 			{
-				panel.innerHTML = `<div class="color_gray" style="padding:6px;">No ${itemname}s.</div>`;
+				panel.innerHTML = `<div class="color_gray" style="padding:6px;">${isScenario ? "Нет сценариев." : "Нет сохранений."}</div>`;
 			}
 		};
 		if(slotlabels!==null)
@@ -29877,7 +29896,7 @@ Current version indicated by LITEVER below.
 		{
 			if(request!==corpo_slotlist_request) return;
 			console.error('Error:', error);
-			panel.innerHTML = `<div class="color_red" style="padding:6px;">Unable to load ${itemname}s.</div>`;
+			panel.innerHTML = `<div class="color_red" style="padding:6px;">${isScenario ? "Не удалось загрузить сценарии." : "Не удалось загрузить сохранения."}</div>`;
 		});
 	}
 
@@ -33377,9 +33396,9 @@ Current version indicated by LITEVER below.
 					</div>
 					<hr style="margin-top:4px;margin-bottom:6px" />
 					<div class="corpoleftpanelitemsinner" id="corpoleftpanelitemsinner"></div>
-					<div style="margin-top: auto; margin-bottom:2px; width: 230px; display:flex">
-					<div><button onclick="quicksave()" class="corpo_leftpanel_btn" type="button" style="width:110px;padding-left: 28px;display:inline-block;background-image: var(--img_save_mono);">Сохранить</button></div>
-					<div><button onclick="quickdelete()" class="corpo_leftpanel_btn" type="button" style="width:110px;padding-left: 28px;display:inline-block;background-image: var(--img_delete_mono);">Удалить</button></div>
+					<div class="corpo_save_actions">
+						<button onclick="quicksave()" class="corpo_leftpanel_btn" type="button" style="background-image: var(--img_save_mono);">Сохранить</button>
+						<button onclick="quickdelete()" class="corpo_leftpanel_btn" type="button" style="background-image: var(--img_delete_mono);">Удалить</button>
 					</div>
 					</div>
 				</div>
@@ -36400,14 +36419,14 @@ Current version indicated by LITEVER below.
 		<div class="popupbg flex"></div>
 		<div class="nspopup flexsizesmall">
 			<div class="popuptitlebar">
-				<div class="popuptitletext">Chat Selectors</div>
+				<div class="popuptitletext">Выбор участников чата</div>
 			</div>
 			<div class="menutext">
 				<div id="groupselectitems">
 				</div>
 			</div>
 			<div class="popupfooter">
-				<button type="button" class="btn btn-primary" onclick="confirm_groupchat_select()">Ok</button>
+				<button type="button" class="btn btn-primary" onclick="confirm_groupchat_select()">ОК</button>
 				<button type="button" class="btn btn-primary" onclick="cancel_groupchat_select()">Отмена</button>
 			</div>
 		</div>
