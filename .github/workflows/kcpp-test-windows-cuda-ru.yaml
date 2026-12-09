@@ -59,7 +59,13 @@ jobs:
         run: |
           nvcc --version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          cmake -S . -B build-cuda-ru -G "Visual Studio 17 2022" -A x64 -T "cuda=12.8" -DLLAMA_CUBLAS=ON -DKCPP_CUDA_EXPECTED_VERSION=12.8 "-DCMAKE_CUDA_ARCHITECTURES=61-real"
+          $configure = @(
+            '-S', '.', '-B', 'build-cuda-ru',
+            '-G', 'Visual Studio 17 2022', '-A', 'x64', '-T', 'cuda=12.8',
+            '-DLLAMA_CUBLAS=ON', '-DKCPP_CUDA_EXPECTED_VERSION=12.8',
+            '-DCMAKE_CUDA_ARCHITECTURES=61-real'
+          )
+          & cmake @configure
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cmake --build build-cuda-ru --config Release --target koboldcpp_cublas -j 2
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
